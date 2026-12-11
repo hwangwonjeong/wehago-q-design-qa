@@ -105,11 +105,11 @@
 .qn-lb{display:block;margin:12px 0 6px;font-size:13px;font-weight:500;line-height:1.5;color:#333}
 .qn-lb:first-child{margin-top:0}
 .qn-lb span{font-weight:400;color:#777}
-.qn-form .qn-in{height:36px}
+.qn-form .qn-in{height:36px;padding:0 10px}
 .qn-tin{margin-top:8px}
 .qn-form .qn-in input{font-size:14px}
 .qn-dd{position:relative}
-.qn-ddb{width:100%;height:36px!important;padding:0 12px!important;border-radius:8px!important;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-ddb{width:100%;height:36px!important;padding:0 10px!important;border-radius:8px!important;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
 .qn-ddb .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qn-ddb .v.ph{color:#b4b4b4}
 .qn-ddb svg{flex:none;width:12px;height:12px;color:#777;transform:rotate(180deg)}
@@ -122,7 +122,7 @@
 .qn-ddm button.on{color:#105aff}
 .qn-ddm .ck{flex:none;width:18px;height:18px;color:#105aff}
 .qn-ddm hr{margin:4px 0;border:0;border-top:1px solid #ededed}
-.qn-sb{height:36px;gap:4px;padding:0 12px;border-radius:8px}
+.qn-sb{height:36px;gap:4px;padding:0 10px;border-radius:8px}
 .qn-sb input{font-size:14px}
 .qn-list{box-sizing:border-box;border:1px solid #d3d3d3;border-radius:8px;padding:4px}
 .qn-list::-webkit-scrollbar{width:12px}
