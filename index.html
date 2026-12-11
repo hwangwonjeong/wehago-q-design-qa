@@ -5288,7 +5288,7 @@ const QA_HIST=[
             });
             if(comp&&db&&canW!==false){
               const w=el('div','hc-in'), ta=el('textarea'); ta.rows=1; ta.placeholder='코멘트를 입력하세요'; ta.setAttribute('aria-label','코멘트'); ta.value=draft['n:'+e.id]||'';
-              const go=el('button','go','남기기'); go.type='button'; go.disabled=!ta.value.trim();
+              const go=el('button','go','등록'); go.type='button'; go.disabled=!ta.value.trim();
               ta.addEventListener('input',()=>{draft['n:'+e.id]=ta.value; go.disabled=!ta.value.trim();});
               const send=async()=>{const v=ta.value.trim(); if(!v||busy) return; busy=true; go.disabled=true; const id=newId(), doc={e:e.id,t:v.slice(0,1000),by:me||'',at:Date.now()};
                 try{await db.doc('hcom/'+id).set(doc); CM[id]=doc; delete draft['n:'+e.id]; busy=false; compose=null; openC.add(e.id); render();}catch(x){busy=false; go.disabled=false; err(w,x);}};
@@ -5447,5 +5447,10 @@ button,input,textarea,select{letter-spacing:inherit}
 .hist-pn{--mute:#777;--sub:#777;--line:#ededed;--line2:#d3d3d3}
 .hc-ed textarea:focus,.hc-in textarea:focus,.hc-c textarea:focus{border-color:#4a4a4a}
 .hc-ed textarea::placeholder,.hc-in textarea::placeholder,.hc-c textarea::placeholder{color:#b4b4b4}
+/* 히스토리 코멘트 입력: 입력칸·버튼 높이 36 (DSG Button Primary Large) */
+.hc-in textarea{height:36px;min-height:36px;padding:7px 12px;line-height:20px}
+.hc-in .go{flex:none;height:36px;padding:0 16px;border-radius:6px;background:#105aff;font-size:14px;font-weight:700}
+.hc-in .go:hover:not(:disabled){background:#0943c6}
+.hc-in .go:disabled{opacity:1;background:#d3d3d3}
 </style>
 </body></html>
