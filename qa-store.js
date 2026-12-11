@@ -128,7 +128,7 @@
 .qn-list::-webkit-scrollbar{width:12px}
 .qn-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border:4px solid transparent;border-radius:999px;background-clip:padding-box}
 .qn-list::-webkit-scrollbar-track{background:none}
-.qn-empty{padding:16px 12px!important}
+.qn-empty{display:flex;align-items:center;justify-content:center;height:100%;box-sizing:border-box;padding:0 12px!important;font-size:14px!important}
 .qn-sb .qn-clr,.qn-sb:not(.has) .qn-clr{display:none}
 .qn-sb.has:focus-within .qn-clr{display:grid}
 .qn-sic{flex:none;width:18px;height:18px;color:#777}
