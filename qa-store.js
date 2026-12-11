@@ -93,7 +93,7 @@
 .qn-row button:hover{border-color:#4a4a4a}
 .qn-row button.ok:hover{background:#0943c6;border-color:#0943c6}
 .qn-in input[type=search]::-webkit-search-cancel-button{display:none}
-.qn-list{margin-top:8px;height:min(320px,45vh);overflow-y:auto;padding:2px 0}
+.qn-list{margin-top:8px;height:min(240px,40vh);overflow-y:auto;padding:2px 0}
 .qn-g{padding:10px 8px 4px;font-size:12px;font-weight:400;line-height:1.5;color:#777}
 .qn-o{display:flex;align-items:center;width:100%;height:36px;padding:0 8px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
 .qn-o:hover{background:rgba(0,0,0,.05)}
