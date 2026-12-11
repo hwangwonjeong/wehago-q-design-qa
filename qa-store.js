@@ -44,9 +44,14 @@
   css.textContent = `.qn-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line,#dfe2e7);border-radius:999px;background:var(--card,#fff);color:var(--sub,#565c69);font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .qn-chip b{color:var(--fg,#1d1f24);font-weight:600}
 .qn-chip.in-dock{position:static;box-shadow:none;right:auto;bottom:auto;z-index:auto}
-.qn-me{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;margin-left:-8px;padding:0 11px 0 9px;border:1px solid var(--line2,#d9dce2);border-radius:8px;background:var(--card,#fff);box-sizing:border-box;font:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--fg,#1d1f24);cursor:pointer;white-space:nowrap}
+.qn-me{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;margin-left:-8px;padding:0 11px 0 9px;border:1px solid var(--line2,#d9dce2);border-radius:8px;background:var(--card,#fff);box-sizing:border-box;font:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--fg,#1d1f24);cursor:pointer;white-space:nowrap}
 .qn-me svg{width:14px;height:14px;color:var(--mute,#868c99)}
 .qn-me:hover{background:var(--panel,#f1f3f5)}
+/* 위쪽 버튼 크기 (GitHub 버전): 높이 32, 아이콘 14 */
+html body .tl .proc-b{height:32px}
+html body .wrap .tl-meta{height:32px}
+html body .tl-meta .hist-b{height:24px}
+html body .tl-meta .hist-b svg{width:14px;height:14px}
 .qn-chip.in-dock .lb{max-width:6em;overflow:hidden;text-overflow:ellipsis}
 .qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
