@@ -46,7 +46,7 @@
 .qn-chip.in-dock{position:static;box-shadow:none;right:auto;bottom:auto;z-index:auto}
 .qn-me{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;margin-left:-8px;padding:0 11px 0 9px;border:1px solid var(--line2,#d9dce2);border-radius:8px;background:var(--card,#fff);box-sizing:border-box;font:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--fg,#1d1f24);cursor:pointer;white-space:nowrap}
 .qn-me svg{width:14px;height:14px;color:var(--mute,#868c99)}
-.qn-me:hover{background:var(--panel,#f1f3f5)}
+.qn-me:hover{color:var(--fg,#1d1f24);border-color:var(--mute,#868c99)}
 .qn-chip.in-dock .lb{max-width:6em;overflow:hidden;text-overflow:ellipsis}
 .qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
