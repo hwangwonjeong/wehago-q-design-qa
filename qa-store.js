@@ -51,10 +51,10 @@
 .qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
 .qn-box{width:min(340px,100%);background:var(--card,#fff);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.qn-box h4{margin:0 0 4px;font-size:16px;color:var(--fg,#1d1f24)}
-.qn-box p{margin:0 0 12px;font-size:13px;color:var(--sub,#565c69);line-height:1.5}
+.qn-box h4{margin:0 0 4px;text-align:center;font-size:16px;color:var(--fg,#1d1f24)}
+.qn-box p{margin:0 0 12px;text-align:center;font-size:13px;color:var(--sub,#565c69);line-height:1.5}
 .qn-box input{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line2,#d9dce2);border-radius:8px;font:inherit;font-size:14px}
-.qn-row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.qn-row{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .qn-row button{padding:7px 14px;border-radius:8px;border:1px solid var(--line2,#d9dce2);background:var(--card,#fff);font:inherit;font-size:13px;cursor:pointer}
 .qn-row button.ok{background:var(--blue,#105aff);border-color:var(--blue,#105aff);color:#fff}`;
   document.head.appendChild(css);
