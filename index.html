@@ -5137,7 +5137,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     const pin=document.querySelector('.cm-pin[data-id="'+id+'"]'); if(!pin) return; pin.classList.add('on');
     pop=el('div','cm-pop'); pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','코멘트 '+pin.textContent);
     const tb0=threadBody(id); tb0.dataset.sig=threadSig(id); pop.append(tb0);
-    if(canW!==false){const {f}=form('답글 달기',async v=>{const rid=newId(), d={cid:id,text:v.slice(0,2000),by:me||'',at:Date.now()}; await db.doc('creplies/'+rid).set(d); RP[rid]=RP[rid]||d; refreshPop();}); pop.appendChild(f);}
+    if(canW!==false){const {f}=form('답글을 입력해주세요.',async v=>{const rid=newId(), d={cid:id,text:v.slice(0,2000),by:me||'',at:Date.now()}; await db.doc('creplies/'+rid).set(d); RP[rid]=RP[rid]||d; refreshPop();}); pop.appendChild(f);}
     else pop.appendChild(el('div','ro','코멘트를 남길 권한이 없어요'));
     document.body.appendChild(pop); place(pin);
   }
@@ -5403,5 +5403,9 @@ button,input,textarea,select{letter-spacing:inherit}
 .qn-me:hover{border-color:transparent;background:rgba(0,0,0,.03)}
 .qn-me.unset,.qn-chip.unset{color:#777}
 .qn-me.unset svg,.qn-chip.unset svg{color:#777}
+/* 코멘트 창: 이름 14 Regular #333, 시간 #777, 입력칸 세로 가운데 */
+.cm-pop .mh{color:#777}
+.cm-pop .mh .who{font-size:14px;font-weight:400;color:#333}
+.cm-pop textarea{box-sizing:border-box;height:28px;padding:5px 0}
 </style>
 </body></html>
