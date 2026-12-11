@@ -1,0 +1,7 @@
+.git
+.git/**
+wrangler.jsonc
+.assetsignore
+supabase-setup.sql
+README.md
+node_modules
