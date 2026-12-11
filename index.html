@@ -5481,6 +5481,11 @@ button,input,textarea,select{letter-spacing:inherit}
 .hc-act .go:disabled{opacity:1;background:#d3d3d3}
 /* 히스토리 댓글 위 구분선 제거 */
 .hc-cm{border-top:0;padding-top:0}
+/* 히스토리 댓글: 이름 왼쪽, 날짜·⋯ 오른쪽 (⋯는 호버 시 날짜 옆에) */
+.hc-ch>b+span{margin-left:auto}
+.hc-ch .hc-ca{margin-left:0;gap:0}
+.hc-cmore{width:0;overflow:hidden;transition:opacity .12s,width .12s}
+.hc-c:hover .hc-cmore,.hc-cmore:focus-visible,.hc-cmore[aria-expanded="true"]{width:24px;margin-left:4px}
 </style>
 <script id="hist-autogrow">
 (()=>{const fit=t=>{t.style.height='auto'; t.style.height=Math.min(160,t.scrollHeight+2)+'px';};
