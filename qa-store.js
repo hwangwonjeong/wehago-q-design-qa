@@ -43,6 +43,8 @@
   const css = document.createElement('style');
   css.textContent = `.qn-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line,#dfe2e7);border-radius:999px;background:var(--card,#fff);color:var(--sub,#565c69);font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .qn-chip b{color:var(--fg,#1d1f24);font-weight:600}
+.qn-chip.in-dock{position:static;box-shadow:none;right:auto;bottom:auto;z-index:auto}
+.qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
 .qn-box{width:min(340px,100%);background:var(--card,#fff);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
 .qn-box h4{margin:0 0 4px;font-size:16px;color:var(--fg,#1d1f24)}
@@ -55,10 +57,28 @@
 
   const chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'qn-chip';
-  const paintChip = () => { chip.innerHTML = myName ? '작성자 <b></b>' : '이름 설정'; if(myName) chip.querySelector('b').textContent = myName; };
+  const PERSON = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 16.5c.9-2.9 3.2-4.4 6-4.4s5.1 1.5 6 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const paintChip = () => {
+    chip.innerHTML = PERSON + '<span class="lb"></span>';
+    chip.querySelector('.lb').textContent = myName || '이름 설정';
+    chip.title = myName ? '작성자 이름 바꾸기' : '작성자 이름 설정';
+    chip.setAttribute('aria-label', myName ? '작성자 ' + myName + ', 이름 바꾸기' : '작성자 이름 설정');
+  };
   paintChip();
-  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(chip));
-  if(document.body) document.body.appendChild(chip);
+  /* 오른쪽 아래 코멘트 도구 막대가 생기면 그 안으로 넣어요 (겹침 방지) */
+  const dockIn = () => {
+    const d = document.querySelector('.cm-dock');
+    if(!d || chip.parentNode === d) return !!d;
+    const sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden','true');
+    chip.classList.add('in-dock'); d.append(sep, chip); return true;
+  };
+  const place = () => {
+    if(dockIn()) return;
+    if(document.body && !chip.parentNode) document.body.appendChild(chip);
+    const mo = new MutationObserver(() => { if(dockIn()) mo.disconnect(); });
+    mo.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  };
+  if(document.body) place(); else document.addEventListener('DOMContentLoaded', place);
 
   let asking = null;
   const askName = () => asking || (asking = new Promise(res => {
