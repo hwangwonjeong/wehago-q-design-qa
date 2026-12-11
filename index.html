@@ -5243,7 +5243,7 @@ const QA_HIST=[
           if(menuOpen===e.id){
             const m=el('div','hc-menu'); m.setAttribute('role','menu');
             const add=(label,fn)=>{const x=el('button',null,label); x.type='button'; x.setAttribute('role','menuitem'); x.addEventListener('click',ev=>{ev.stopPropagation(); menuOpen=null; fn();}); m.appendChild(x);};
-            add('코멘트 달기',()=>{compose=e.id; editC=null; render(); const ta=l.querySelector('.hc[data-id="'+e.id+'"] .hc-in textarea'); if(ta) ta.focus();});
+            add('댓글 달기',()=>{compose=e.id; editC=null; render(); const ta=l.querySelector('.hc[data-id="'+e.id+'"] .hc-in textarea'); if(ta) ta.focus();});
             if(canE) add('내역 수정',()=>{editE=e.id; render(); const ta=l.querySelector('.hc[data-id="'+e.id+'"] .hc-ed textarea'); if(ta){ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);}});
             top.appendChild(m);
           }
@@ -5267,13 +5267,20 @@ const QA_HIST=[
         const open=openC.has(e.id), comp=compose===e.id;
         if(cs.length||comp){
           const box=el('div','hc-cm');
-          if(cs.length){const tg=el('button','hc-tg','코멘트 '+cs.length); tg.type='button'; tg.setAttribute('aria-expanded',open); tg.addEventListener('click',()=>{open?openC.delete(e.id):openC.add(e.id); render();}); box.appendChild(tg);}
+          if(cs.length){const tg=el('button','hc-tg','댓글 '+cs.length); tg.type='button'; tg.setAttribute('aria-expanded',open); tg.addEventListener('click',()=>{open?openC.delete(e.id):openC.add(e.id); render();}); box.appendChild(tg);}
           if(open) cs.forEach(([cid,c])=>{
               const it=el('div','hc-c'), h=el('div','hc-ch'); h.append(el('b',null,nm(c.by)),el('span',null,tLab(c.at)+(c.ed?' (수정됨)':'')));
               const mine=me&&c.by===me;
               if(db&&canW!==false&&(mine||canE)){const acts=el('span','hc-ca');
-                if(mine){const eb=el('button','qa-lk','수정'); eb.type='button'; eb.addEventListener('click',()=>{editC=cid; render();}); acts.appendChild(eb);}
-                const db2=el('button','qa-lk','삭제'); db2.type='button'; db2.addEventListener('click',async()=>{db2.disabled=true; try{await db.doc('hcom/'+cid).delete(); delete CM[cid]; render();}catch(x){db2.disabled=false; err(it,x);}}); acts.appendChild(db2); h.appendChild(acts);}
+                const cm=el('button','hc-cmore'); cm.type='button'; cm.setAttribute('aria-label','더보기'); cm.setAttribute('aria-haspopup','menu'); cm.setAttribute('aria-expanded','false');
+                cm.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/></svg>';
+                const closeCM=()=>{const m=acts.querySelector('.hc-cmenu'); if(m) m.remove(); cm.setAttribute('aria-expanded','false'); document.removeEventListener('click',closeCM);};
+                cm.addEventListener('click',ev=>{ev.stopPropagation(); if(acts.querySelector('.hc-cmenu')){closeCM(); return;}
+                  const mn=el('div','hc-cmenu'); mn.setAttribute('role','menu');
+                  if(mine){const eb=el('button',null,'수정'); eb.type='button'; eb.setAttribute('role','menuitem'); eb.addEventListener('click',e2=>{e2.stopPropagation(); closeCM(); editC=cid; render();}); mn.appendChild(eb);}
+                  const db2=el('button','del','삭제'); db2.type='button'; db2.setAttribute('role','menuitem'); db2.addEventListener('click',async e2=>{e2.stopPropagation(); db2.disabled=true; try{await db.doc('hcom/'+cid).delete(); delete CM[cid]; closeCM(); render();}catch(x){db2.disabled=false; closeCM(); err(it,x);}}); mn.appendChild(db2);
+                  acts.appendChild(mn); cm.setAttribute('aria-expanded','true'); setTimeout(()=>document.addEventListener('click',closeCM),0);});
+                acts.appendChild(cm); h.appendChild(acts);}
               it.appendChild(h);
               if(editC===cid){
                 const ta=el('textarea'); ta.rows=2; ta.value=draft['c:'+cid]!=null?draft['c:'+cid]:c.t; ta.addEventListener('input',()=>{draft['c:'+cid]=ta.value;});
@@ -5287,7 +5294,7 @@ const QA_HIST=[
               box.appendChild(it);
             });
             if(comp&&db&&canW!==false){
-              const w=el('div','hc-in'), ta=el('textarea'); ta.rows=1; ta.placeholder='코멘트를 입력하세요'; ta.setAttribute('aria-label','코멘트'); ta.value=draft['n:'+e.id]||'';
+              const w=el('div','hc-in'), ta=el('textarea'); ta.rows=1; ta.placeholder='댓글을 입력하세요'; ta.setAttribute('aria-label','댓글'); ta.value=draft['n:'+e.id]||'';
               const go=el('button','go','등록'); go.type='button'; go.disabled=!ta.value.trim();
               ta.addEventListener('input',()=>{draft['n:'+e.id]=ta.value; go.disabled=!ta.value.trim();});
               const send=async()=>{const v=ta.value.trim(); if(!v||busy) return; busy=true; go.disabled=true; const id=newId(), doc={e:e.id,t:v.slice(0,1000),by:me||'',at:Date.now()};
@@ -5454,6 +5461,17 @@ button,input,textarea,select{letter-spacing:inherit}
 .hc-in .go:disabled{opacity:1;background:#d3d3d3}
 /* 히스토리 입력칸: 줄바꿈하면 자동으로 늘어남(최대 160) */
 .hc-in textarea,.hc-c textarea{resize:none;max-height:160px;overflow-y:auto}
+/* 히스토리 댓글 ⋯ 더보기(수정·삭제) */
+.hc-c .hc-ch{position:relative}
+.hc-ca{position:relative}
+.hc-cmore{width:24px;height:24px;padding:0;border:0;border-radius:6px;background:none;color:#777;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .12s}
+.hc-cmore svg{width:18px;height:18px;fill:currentColor}
+.hc-c:hover .hc-cmore,.hc-cmore:focus-visible,.hc-cmore[aria-expanded="true"]{opacity:1}
+.hc-cmore:hover,.hc-cmore[aria-expanded="true"]{background:rgba(0,0,0,.05);color:#333}
+.hc-cmenu{position:absolute;top:calc(100% + 4px);right:0;z-index:3;min-width:96px;padding:4px;border:1px solid #e1e1e1;border-radius:8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.hc-cmenu button{display:flex;align-items:center;width:100%;height:32px;padding:0 8px 0 6px;border:0;border-radius:6px;background:none;font:inherit;font-size:14px;font-weight:400;line-height:1.5;color:#333;text-align:left;cursor:pointer}
+.hc-cmenu button:hover{background:rgba(0,0,0,.05)}
+.hc-cmenu button.del{color:var(--red)}
 </style>
 <script id="hist-autogrow">
 (()=>{const fit=t=>{t.style.height='auto'; t.style.height=Math.min(160,t.scrollHeight+2)+'px';};
