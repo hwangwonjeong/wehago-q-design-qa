@@ -5443,5 +5443,9 @@ button,input,textarea,select{letter-spacing:inherit}
 .hc:hover,.hc:focus-within{background:rgba(0,0,0,.05)}
 .hc-more:hover,.hc-more[aria-expanded="true"],.hc:hover .hc-more:hover,.hc .hc-more[aria-expanded="true"]{background:rgba(0,0,0,.05);color:#333}
 .hist-x:hover{background:rgba(0,0,0,.05);color:#333}
+/* 히스토리 패널 글자·선 색: DSG (보조 글자 #777, 구분선 #EDEDED, 입력칸 #D3D3D3→포커스 #4A4A4A) */
+.hist-pn{--mute:#777;--sub:#777;--line:#ededed;--line2:#d3d3d3}
+.hc-ed textarea:focus,.hc-in textarea:focus,.hc-c textarea:focus{border-color:#4a4a4a}
+.hc-ed textarea::placeholder,.hc-in textarea::placeholder,.hc-c textarea::placeholder{color:#b4b4b4}
 </style>
 </body></html>
