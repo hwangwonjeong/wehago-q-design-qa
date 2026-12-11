@@ -77,7 +77,7 @@
 @font-face{font-family:'PretendardQA';src:url('pretendard-sub.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{
   --bg:#ebedf0; --panel:#f1f3f5; --card:#fff; --fg:#1d1f24; --body:#2f3238; --sub:#565c69; --mute:#868c99; --line:#dfe2e7; --line2:#d9dce2;
-  --red:#e5304a; --purple:#9b2fe0; --blue:#105aff; --shot:#f5f6fa; --tip:#222; --tip-fg:#fff; --ink:#1f2329; color-scheme:light;
+  --red:#e5304a; --purple:#9b2fe0; --blue:#105aff; --shot:#f5f6fa; --tip:rgba(0,0,0,.8); --tip-fg:#fff; --ink:#1f2329; color-scheme:light;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:'PretendardQA',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.5;letter-spacing:-.25px}
@@ -5367,4 +5367,29 @@ button,input,textarea,select{letter-spacing:inherit}
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
+<style id="dsg">
+/* DSG(WEHAGO Web 2.0) 스펙 맞춤 — 2026-12-11. 자간은 문서 기준 -0.25 유지 */
+/* Menu (DSG Menu · Atomic/Menu/_List) */
+.cm-dock .menu,.hc-menu,.cm-pop .menu{padding:4px;border:1px solid #e1e1e1;border-radius:8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.cm-dock .menu button,.hc-menu button,.cm-pop .menu button{display:flex;align-items:center;gap:4px;height:32px;padding:0 8px 0 6px;border-radius:6px;font-size:14px;font-weight:400;line-height:1.5;color:#333}
+.cm-pop .menu button{color:var(--red)}
+.cm-dock .menu button:hover,.hc-menu button:hover,.hc-menu button:focus-visible,.cm-pop .menu button:hover{background:rgba(0,0,0,.03)}
+.cm-dock .menu button[aria-checked="true"]{background:rgba(16,90,255,.06);color:#105aff;font-weight:400}
+.cm-dock .menu .mt{display:flex;align-items:center;height:28px;padding:0 8px 0 6px;font-size:12px;font-weight:500;color:#777}
+/* Popover (코멘트 창 틀) */
+.cm-pop{border:1px solid #e1e1e1;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+/* Toolbar (코멘트 도구막대) */
+.cm-dock{height:32px;box-sizing:border-box;gap:4px;padding:0 6px;border:1px solid #e1e1e1;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.cm-dock>button,.cm-dock .vw>button{height:24px;border-radius:4px}
+.cm-dock .sep{width:1px;height:12px;margin:0;background:#e1e1e1}
+.cm-dock .qn-chip.in-dock{height:24px;padding:0 6px;border:0;border-radius:4px}
+/* SidePanel (히스토리) */
+.hist-pn{border-left:0;box-shadow:-2px 0 4px rgba(0,0,0,.08)}
+.hist-h{margin:0 -24px 16px;padding:0 20px 12px;border-bottom:1px solid #ededed;gap:8px}
+.hist-h h2{font-size:16px;font-weight:700;line-height:1.5;color:#333}
+.hist-x{width:24px;height:24px;border-radius:4px}
+/* Tooltip (DSG Tooltip) */
+.qa-act .tip,.f .qa-ck .tip,.info .tip,.cm-pop .tb .tip,.side .tipx,.cm-ftip,.cm-hint{padding:8px 12px;border-radius:6px;background:var(--tip);font-size:11px;font-weight:400;line-height:1.5;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.info .tip b,.side .tipx b{font-weight:700}
+</style>
 </body></html>
