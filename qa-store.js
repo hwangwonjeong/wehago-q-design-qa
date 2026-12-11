@@ -44,7 +44,7 @@
   css.textContent = `.qn-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line,#dfe2e7);border-radius:999px;background:var(--card,#fff);color:var(--sub,#565c69);font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .qn-chip b{color:var(--fg,#1d1f24);font-weight:600}
 .qn-chip.in-dock{position:static;box-shadow:none;right:auto;bottom:auto;z-index:auto}
-.qn-me{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;margin-left:-8px;padding:0 12px 0 10px;border:1px solid var(--line2,#d9dce2);border-radius:8px;background:var(--card,#fff);box-sizing:border-box;font:inherit;font-size:14px;font-weight:400;line-height:1;color:var(--sub,#565c69);cursor:pointer;white-space:nowrap}
+.qn-me{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;margin-left:-8px;padding:0 12px 0 10px;border:1px solid var(--line2,#d9dce2);border-radius:8px;background:var(--card,#fff);box-sizing:border-box;font:inherit;font-size:14px;font-weight:400;line-height:1;color:#333;cursor:pointer;white-space:nowrap}
 .qn-me svg{width:14px;height:14px;color:var(--mute,#868c99)}
 .qn-me:hover{color:var(--fg,#1d1f24);border-color:var(--mute,#868c99)}
 .qn-chip.in-dock .lb{max-width:6em;overflow:hidden;text-overflow:ellipsis}
