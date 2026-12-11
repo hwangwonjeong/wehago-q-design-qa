@@ -380,6 +380,7 @@ td.v{font-variant-numeric:tabular-nums}
 .f.fixd,.mk.fixd{--k:var(--amber)}
 .f.done,.mk.done{--k:var(--green)}
 .f.done:not(.vok),.mk.done:not(.vok){--k:var(--blue)}
+.f.done.vok,.mk.done.vok{--k:#3cb371}
 .f.vok .qa-act{display:none}
 .f.has-act.vok .t{padding-right:0}
 .f.done .t{color:var(--sub)}
@@ -5333,9 +5334,7 @@ button,input,textarea,select{letter-spacing:inherit}
 .rv .f.done{display:grid}
 .mk.done{display:block}
 .rv .f.tab-off,.mk.tab-off{display:none!important}
-.rv-tabs{display:flex;flex-wrap:nowrap;gap:16px;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}
-.rv-tabs::-webkit-scrollbar{display:none}
-.rv-tabs button{flex:none}
+.rv-tabs{display:flex;flex-wrap:wrap;gap:20px;margin:14px 0 4px}
 .rv-tabs button{display:inline-flex;align-items:center;gap:2px;padding:0 0 4px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#777;font:inherit;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-.25px;white-space:nowrap;cursor:pointer}
 .rv-tabs button>span:first-child{white-space:pre}
 .rv-tabs button:hover{color:#333}
@@ -5345,13 +5344,13 @@ button,input,textarea,select{letter-spacing:inherit}
 </style>
 <script>
 (function(){
-  const TABS=[['all','전체'],['fix','수정 필요'],['wait','확인 대기'],['hold','보류'],['done','반영 완료'],['vok','검수 완료']];
-  const stOf=f=>f.classList.contains('done')?(f.classList.contains('vok')?'vok':'done'):f.classList.contains('hold')?'hold':f.classList.contains('wait')?'wait':'fix';
+  const TABS=[['all','전체'],['fix','수정 필요'],['wait','확인 대기'],['hold','보류'],['done','완료']];
+  const stOf=f=>f.classList.contains('done')?'done':f.classList.contains('hold')?'hold':f.classList.contains('wait')?'wait':'fix';
   const mkOf=f=>[...f.closest('section.screen').querySelectorAll('.mk[data-n="'+f.dataset.n+'"]')];
   const rvs=[...document.querySelectorAll('.rv')].filter(rv=>rv.querySelector('.f[data-n]'));
   const upd=rv=>{
     const fs=[...rv.querySelectorAll('.f[data-n]')], bar=rv._tabs, cur=rv.dataset.tab||'all';
-    const n={all:fs.length,fix:0,wait:0,hold:0,done:0,vok:0}; fs.forEach(f=>n[stOf(f)]++);
+    const n={all:fs.length,fix:0,wait:0,hold:0,done:0}; fs.forEach(f=>n[stOf(f)]++);
     bar.querySelectorAll('button').forEach(b=>{const k=b.dataset.k; b.querySelector('.c').textContent=n[k]; b.hidden=k==='wait'&&!n.wait&&cur!=='wait'; b.setAttribute('aria-selected',k===cur);});
     let shown=0; fs.forEach(f=>{const off=cur!=='all'&&stOf(f)!==cur; if(!off) shown++; f.classList.toggle('tab-off',off); mkOf(f).forEach(m=>m.classList.toggle('tab-off',off));});
     rv._empty.hidden=!!shown;
