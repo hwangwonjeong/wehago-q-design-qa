@@ -436,7 +436,7 @@ body.show-done .mk.done,.mk.done.open{display:block}
 .tl>h1+.proc-b{margin-left:4px}
 .tl>.proc-b+.proc-b{margin-left:-4px}
 .tl>.proc-b+.env{margin-left:-4px}
-.proc-b{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
+.proc-b{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font:inherit;font-size:14px;font-weight:400;color:var(--sub);cursor:pointer;white-space:nowrap}
 .proc-b svg{width:14px;height:14px;color:var(--mute)}
 .proc-b:hover{color:var(--fg);border-color:var(--mute)}
 .proc-ov{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--card);overscroll-behavior:contain}
@@ -715,7 +715,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=b5786484"></script>
+<script src="qa-store.js?v=c9605f30"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
