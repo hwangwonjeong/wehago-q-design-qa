@@ -106,6 +106,19 @@
 .qn-lb:first-child{margin-top:0}
 .qn-lb span{font-weight:400;color:#777}
 .qn-form .qn-in{height:40px}
+.qn-tin{margin-top:8px}
+.qn-dd{position:relative}
+.qn-ddb{width:100%;font-family:inherit;font-size:15px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-ddb .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qn-ddb .v.ph{color:#b4b4b4}
+.qn-ddb svg{flex:none;width:18px;height:18px;color:#777;transition:transform .12s}
+.qn-ddb[aria-expanded="true"]{border-color:#4a4a4a}
+.qn-ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:200px;overflow-y:auto;padding:4px;border:1px solid #e1e1e1;border-radius:8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.qn-ddm button{display:flex;align-items:center;width:100%;height:32px;padding:0 8px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qn-ddm button:hover{background:rgba(0,0,0,.05)}
+.qn-ddm button.on{background:rgba(16,90,255,.08);color:#105aff;font-weight:500}
+.qn-ddm hr{margin:4px 0;border:0;border-top:1px solid #ededed}
 .qn-sb{height:32px;gap:4px;padding:0 8px;border-radius:6px}
 .qn-sb input{font-size:14px}
 .qn-list{box-sizing:border-box;border:1px solid #d3d3d3;border-radius:8px;padding:4px}
@@ -172,7 +185,8 @@
       + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없어요 · 직접 입력</button></div></section>'
       + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 보여요.</p>'
       + '<div class="qn-body"><label class="qn-lb">이름</label><div class="qn-in"><input name="n" maxlength="20" placeholder="예: 홍길동" required></div>'
-      + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-in"><input name="t" maxlength="40" placeholder="예: UXUI1 · Product1"></div></div>'
+      + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-dd"><button type="button" class="qn-in qn-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="v ph">팀을 선택해주세요.</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 6.75 9 11.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qn-ddm" role="listbox" hidden></div></div>'
+      + '<div class="qn-in qn-tin" hidden><input name="t" maxlength="40" placeholder="팀 이름을 입력해주세요."></div></div>'
       + '<div class="qn-row"><button type="button" class="no">취소</button><button class="ok">등록</button></div></form></div>';
     const box = bg.querySelector('.qn-box'), pick = box.querySelector('.qn-pick'), form = box.querySelector('.qn-form');
     const q = pick.querySelector('input'), list = pick.querySelector('.qn-list');
@@ -206,10 +220,28 @@
       const n = form.elements.n; if(q.value.trim()) n.value = q.value.trim().slice(0,20); n.focus();
     };
     pick.querySelector('.qn-self').addEventListener('click', showForm);
+    let team = '', custom = false;
+    const ddb = form.querySelector('.qn-ddb'), ddm = form.querySelector('.qn-ddm'), tin = form.querySelector('.qn-tin');
+    const closeDd = () => { ddm.hidden = true; ddb.setAttribute('aria-expanded', 'false'); };
+    const setTeam = (v, isCustom) => {
+      team = v; custom = isCustom; const lb = ddb.querySelector('.v');
+      lb.textContent = isCustom ? '직접 입력' : (v || '팀을 선택해주세요.'); lb.classList.toggle('ph', !isCustom && !v);
+      tin.hidden = !isCustom; closeDd(); if(isCustom) form.elements.t.focus();
+    };
+    ddb.addEventListener('click', e => {
+      e.stopPropagation();
+      if(!ddm.hidden){ closeDd(); return; }
+      const teams = [...new Set(roster().map(p => p.team).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+      ddm.innerHTML = teams.map(t => '<button type="button" role="option" data-t="' + esc(t) + '"' + (!custom && t === team ? ' class="on"' : '') + '>' + esc(t) + '</button>').join('')
+        + (teams.length ? '<hr>' : '') + '<button type="button" role="option" data-c="1"' + (custom ? ' class="on"' : '') + '>직접 입력</button>';
+      ddm.hidden = false; ddb.setAttribute('aria-expanded', 'true');
+    });
+    ddm.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if(!b) return; if(b.dataset.c) setTeam('', true); else setTeam(b.dataset.t, false); });
+    bg.addEventListener('click', closeDd);
     form.querySelector('.no').addEventListener('click', () => { if(roster().length){ form.hidden = true; pick.hidden = false; q.focus(); } else done(''); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const n = form.elements.n.value.trim().slice(0,20), t = form.elements.t.value.trim().slice(0,40); if(!n) return;
+      const n = form.elements.n.value.trim().slice(0,20), t = (custom ? form.elements.t.value : team).trim().slice(0,40); if(!n) return;
       const key = norm(n) + '|' + norm(t), hit = roster().find(p => p.key === key);
       if(hit && hit.id !== uid) await savePerson({ same: hit.id }); else await savePerson({ name: n, team: t });
       done(myName);
