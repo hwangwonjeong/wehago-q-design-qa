@@ -50,9 +50,12 @@
 .qn-chip.in-dock .lb{max-width:6em;overflow:hidden;text-overflow:ellipsis}
 .qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
-.qn-box{width:min(340px,100%);background:var(--card,#fff);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.qn-box h4{margin:0 0 4px;font-size:16px;color:var(--fg,#1d1f24)}
-.qn-box p{margin:0 0 12px;font-size:13px;color:var(--sub,#565c69);line-height:1.5}
+.qn-box{position:relative;width:min(400px,100%);box-sizing:border-box;background:#fff;border-radius:20px;padding:24px 0 0;box-shadow:4px 8px 20px rgba(0,0,0,.1);font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.5px}
+.qn-x{position:absolute;top:24px;right:24px;width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.qn-x img{width:11.6px;height:11.6px;display:block}
+.qn-body{padding:12px 24px}
+.qn-box h4{margin:0;padding:0 48px;text-align:center;font-size:20px;font-weight:700;line-height:1.5;color:#333}
+.qn-box p{margin:0;padding:0 24px;text-align:center;font-size:14px;font-weight:400;line-height:1.5;color:#777}
 .qn-in{display:flex;align-items:center;gap:4px;height:44px;box-sizing:border-box;padding:0 12px;background:#fff;border:1px solid #d3d3d3;border-radius:8px;overflow:hidden}
 .qn-in:focus-within{border-color:#4a4a4a}
 .qn-in input{flex:1 1 0;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:400;line-height:1.5;letter-spacing:-.5px;color:#333}
@@ -60,9 +63,9 @@
 .qn-clr{display:none;flex:none;width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;place-items:center}
 .qn-in:focus-within .qn-clr{display:grid}
 .qn-clr img{width:15px;height:15px;display:block}
-.qn-row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.qn-row button{padding:7px 14px;border-radius:8px;border:1px solid var(--line2,#d9dce2);background:var(--card,#fff);font:inherit;font-size:13px;cursor:pointer}
-.qn-row button.ok{background:var(--blue,#105aff);border-color:var(--blue,#105aff);color:#fff}`;
+.qn-row{display:flex;justify-content:center;gap:4px;padding:12px 24px 24px}
+.qn-row button{height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;border:1px solid #b4b4b4;background:#fff;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.5px;color:#333;cursor:pointer}
+.qn-row button.ok{background:#105aff;border-color:#105aff;color:#fff;font-weight:700}`;
   document.head.appendChild(css);
 
   const chip = document.createElement('button');
@@ -102,7 +105,7 @@
   let asking = null;
   const askName = () => asking || (asking = new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'qn-bg';
-    bg.innerHTML = '<form class="qn-box"><h4>이름을 입력해주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요.<br>이 브라우저에 기억해요.</p><div class="qn-in"><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button></div><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
+    bg.innerHTML = '<form class="qn-box"><button type="button" class="qn-x" aria-label="닫기"><img src="img/ic_close.svg" alt=""></button><h4>이름을 입력해주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요.<br>이 브라우저에 기억해요.</p><div class="qn-body"><div class="qn-in"><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button></div></div><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
     const f = bg.querySelector('form'), inp = f.querySelector('input');
     inp.value = myName;
     const done = v => { bg.remove(); asking = null; res(v); };
@@ -115,6 +118,7 @@
       done(v);
     });
     f.querySelector('.no').addEventListener('click', () => done(''));
+    f.querySelector('.qn-x').addEventListener('click', () => done(''));
     const clr = f.querySelector('.qn-clr');
     clr.addEventListener('mousedown', e => e.preventDefault());
     clr.addEventListener('click', () => { inp.value = ''; inp.focus(); });
