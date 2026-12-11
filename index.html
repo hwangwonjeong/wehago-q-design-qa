@@ -5472,6 +5472,13 @@ button,input,textarea,select{letter-spacing:inherit}
 .hc-cmenu button{display:flex;align-items:center;width:100%;height:32px;padding:0 8px 0 6px;border:0;border-radius:6px;background:none;font:inherit;font-size:14px;font-weight:400;line-height:1.5;color:#333;text-align:left;cursor:pointer}
 .hc-cmenu button:hover{background:rgba(0,0,0,.05)}
 .hc-cmenu button.del{color:var(--red)}
+/* 히스토리 수정: 취소(DSG Tertiary Large)·저장(Primary Large) 높이 36 */
+.hc-act{align-items:center;gap:4px}
+.hc-act .qa-lk{height:36px;box-sizing:border-box;padding:0 16px;border:1px solid #b4b4b4;border-radius:6px;background:#fff;font:inherit;font-size:14px;font-weight:400;line-height:1.5;color:#333;text-decoration:none;cursor:pointer}
+.hc-act .qa-lk:hover{border-color:#4a4a4a;color:#333;text-decoration:none}
+.hc-act .go{height:36px;padding:0 16px;border-radius:6px;background:#105aff;font-size:14px;font-weight:700}
+.hc-act .go:hover:not(:disabled){background:#0943c6}
+.hc-act .go:disabled{opacity:1;background:#d3d3d3}
 </style>
 <script id="hist-autogrow">
 (()=>{const fit=t=>{t.style.height='auto'; t.style.height=Math.min(160,t.scrollHeight+2)+'px';};
