@@ -4962,7 +4962,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       const k=keyOf(f), I=info(k), st=I.st, box=f.querySelector('.qa-st'); if(!box) return;
       ['done','hold','reopen','fixd','wait'].forEach(c=>{f.classList.toggle(c,st===c); mkOf(f).forEach(m=>m.classList.toggle(c,st===c));});
       const vk=st==='done'&&!!I.auto; f.classList.toggle('vok',vk); mkOf(f).forEach(m=>m.classList.toggle('vok',vk));
-      {let vb=f.querySelector(':scope>.vok-b'); if(vk&&!vb){vb=document.createElement('span'); vb.className='vok-b'; vb.tabIndex=0; vb.setAttribute('role','img'); vb.setAttribute('aria-label','검수 완료'); vb.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M6.4 10.2l2.5 2.5 4.8-5.2"/></svg><span class="tip">검수 완료</span>'; f.appendChild(vb);} else if(!vk&&vb) vb.remove();}
+      {let vb=f.querySelector(':scope>.vok-b'); if(vk&&!vb){vb=document.createElement('span'); vb.className='vok-b'; vb.tabIndex=0; vb.setAttribute('role','img'); vb.setAttribute('aria-label','검수 완료'); vb.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.4 10.2l2.5 2.5 4.8-5.2"/></svg><span class="tip">검수 완료</span>'; f.appendChild(vb);} else if(!vk&&vb) vb.remove();}
       const a=f.querySelector('.qa-act');
       if(a){const d=a.querySelector('.a-done'), h=a.querySelector('.a-hold'), r=a.querySelector('.a-req'), bk=a.querySelector('.a-back');
         const lab=(b,t)=>{if(!b) return; b.setAttribute('aria-label',t); b.querySelector('.tip').textContent=t;};
@@ -5423,10 +5423,10 @@ button,input,textarea,select{letter-spacing:inherit}
 /* 번호 동그라미를 카드 제목(15/22.5) 세로 가운데에 */
 .f .no{margin-top:3px}
 /* 검수 완료 배지: 오른쪽 위 고정, 연한 초록 원 + 진한 체크, 호버 시 '검수 완료' */
-.vok-b{position:absolute;top:12px;right:12px;width:28px;height:28px;display:grid;place-items:center;cursor:default}
+.vok-b{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--green) 10%,transparent);display:grid;place-items:center;cursor:default}
 .vok-b svg{width:20px;height:20px}
-.vok-b svg circle{fill:color-mix(in srgb,var(--green) 14%,#fff)}
-.vok-b svg path{fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vok-b svg circle{fill:none;stroke:var(--green);stroke-width:1.5}
+.vok-b svg path{fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vok-b .tip{position:absolute;right:0;bottom:calc(100% + 6px);padding:8px 12px;border-radius:6px;background:var(--tip);color:var(--tip-fg);font-size:11px;font-weight:400;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 .vok-b .tip::after{content:"";position:absolute;right:9px;top:100%;border:5px solid transparent;border-bottom:0;border-top-color:var(--tip)}
 .vok-b:hover .tip,.vok-b:focus-visible .tip{opacity:1}
