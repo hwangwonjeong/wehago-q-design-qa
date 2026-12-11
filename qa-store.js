@@ -2,8 +2,8 @@
    클로드 링크에서 쓰던 저장 기능(window.claude 'db'·'user')을 Supabase로 대신해요.
    SUPA_URL·SUPA_KEY가 비어 있으면 보기 전용으로 열려요. */
 (function(){
-  const SUPA_URL = '';   // 예: https://abcd1234.supabase.co
-  const SUPA_KEY = '';   // Project API keys › anon public
+  const SUPA_URL = 'https://dablbcamiyouyjoiokbs.supabase.co';   // 예: https://abcd1234.supabase.co
+  const SUPA_KEY = 'sb_publishable_FsWa5IqmR4Civz6WxcUdzQ_CK8nMTwp';   // Project API keys › anon public
   const TABLE = 'qa_docs';
 
   const LS = {
