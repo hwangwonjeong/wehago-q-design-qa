@@ -106,8 +106,6 @@
 .qn-lb:first-child{margin-top:0}
 .qn-lb span{font-weight:400;color:#777}
 .qn-form .qn-in{height:40px}
-.qn-sb{height:32px;gap:4px;padding:0 8px;border-radius:6px}
-.qn-sb input{font-size:14px}
 .qn-sb .qn-clr,.qn-sb:not(.has) .qn-clr{display:none}
 .qn-sb.has:focus-within .qn-clr{display:grid}
 .qn-sic{flex:none;width:18px;height:18px;color:#777}
