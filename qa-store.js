@@ -83,7 +83,7 @@
   let asking = null;
   const askName = () => asking || (asking = new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'qn-bg';
-    bg.innerHTML = '<form class="qn-box"><h4>이름을 알려주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요. 이 브라우저에 기억해요.</p><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
+    bg.innerHTML = '<form class="qn-box"><h4>이름을 알려주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요.<br>이 브라우저에 기억해요.</p><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
     const f = bg.querySelector('form'), inp = f.querySelector('input');
     inp.value = myName;
     const done = v => { bg.remove(); asking = null; res(v); };
