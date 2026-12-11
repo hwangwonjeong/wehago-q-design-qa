@@ -44,6 +44,7 @@
   css.textContent = `.qn-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line,#dfe2e7);border-radius:999px;background:var(--card,#fff);color:var(--sub,#565c69);font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .qn-chip b{color:var(--fg,#1d1f24);font-weight:600}
 .qn-chip.in-dock{position:static;box-shadow:none;right:auto;bottom:auto;z-index:auto}
+.qn-chip.in-dock .lb{max-width:6em;overflow:hidden;text-overflow:ellipsis}
 .qn-chip svg{width:16px;height:16px;flex:none}
 .qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
 .qn-box{width:min(340px,100%);background:var(--card,#fff);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
@@ -65,13 +66,21 @@
     chip.setAttribute('aria-label', myName ? '작성자 ' + myName + ', 이름 바꾸기' : '작성자 이름 설정');
   };
   paintChip();
-  /* 오른쪽 아래 코멘트 도구 막대가 생기면 그 안으로 넣어요 (겹침 방지) */
+  /* 넓은 화면: 위쪽 '최근 검수 · 히스토리' 줄의 히스토리 옆. 좁은 화면(폰): 위 줄이 꽉 차서 아래 코멘트 막대 안 */
+  const narrow = window.matchMedia('(max-width: 640px)');
+  let sep = null;
   const dockIn = () => {
-    const d = document.querySelector('.cm-dock');
-    if(!d || chip.parentNode === d) return !!d;
-    const sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden','true');
-    chip.classList.add('in-dock'); d.append(sep, chip); return true;
+    const d = document.querySelector(narrow.matches ? '.cm-dock' : '.tl-meta');
+    if(!d) return false;
+    if(chip.parentNode === d) return true;
+    if(sep) sep.remove(); sep = null;
+    if(narrow.matches){
+      sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden','true');
+      chip.className = 'qn-chip in-dock'; d.append(sep, chip);
+    } else { chip.className = 'hist-b qn-me'; d.appendChild(chip); }
+    return true;
   };
+  narrow.addEventListener('change', () => dockIn());
   const place = () => {
     if(dockIn()) return;
     if(document.body && !chip.parentNode) document.body.appendChild(chip);
