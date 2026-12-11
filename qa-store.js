@@ -76,6 +76,7 @@
   const paintChip = () => {
     chip.innerHTML = PERSON + '<span class="lb"></span>';
     chip.querySelector('.lb').textContent = myName || '이름 설정';
+    chip.classList.toggle('unset', !myName);
     chip.title = myName ? '작성자 이름 바꾸기' : '작성자 이름 설정';
     chip.setAttribute('aria-label', myName ? '작성자 ' + myName + ', 이름 바꾸기' : '작성자 이름 설정');
   };
@@ -91,8 +92,8 @@
     if(sep) sep.remove(); sep = null;
     if(narrow.matches){
       sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden','true');
-      chip.className = 'qn-chip in-dock'; d.append(sep, chip);
-    } else { chip.className = 'qn-me'; meta.after(chip); }
+      chip.className = 'qn-chip in-dock' + (myName ? '' : ' unset'); d.append(sep, chip);
+    } else { chip.className = 'qn-me' + (myName ? '' : ' unset'); meta.after(chip); }
     return true;
   };
   narrow.addEventListener('change', () => dockIn());

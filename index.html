@@ -715,7 +715,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=55bffd68"></script>
+<script src="qa-store.js?v=f07547e8"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
@@ -5401,5 +5401,7 @@ button,input,textarea,select{letter-spacing:inherit}
 /* 이름 설정: 테두리 없이, 호버 시 연한 배경 */
 .qn-me{border-color:transparent;padding:0 8px}
 .qn-me:hover{border-color:transparent;background:rgba(0,0,0,.03)}
+.qn-me.unset,.qn-chip.unset{color:#777}
+.qn-me.unset svg,.qn-chip.unset svg{color:#777}
 </style>
 </body></html>
