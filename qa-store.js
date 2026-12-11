@@ -128,6 +128,9 @@
 .qn-list::-webkit-scrollbar{width:12px}
 .qn-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border:4px solid transparent;border-radius:999px;background-clip:padding-box}
 .qn-list::-webkit-scrollbar-track{background:none}
+.qn-es{flex-direction:column}
+.qn-es img{display:block;width:72px;height:72px}
+.qn-es p{margin:0;padding:0!important;font-size:14px;line-height:1.5;color:#777;text-align:center}
 .qn-empty{display:flex;align-items:center;justify-content:center;height:100%;box-sizing:border-box;padding:0 12px!important;font-size:14px!important}
 .qn-sb .qn-clr,.qn-sb:not(.has) .qn-clr{display:none}
 .qn-sb.has:focus-within .qn-clr{display:grid}
@@ -183,7 +186,7 @@
     try{ await load('people'); }catch(e){}
     const bg = document.createElement('div'); bg.className = 'qn-bg';
     bg.innerHTML = '<div class="qn-box" role="dialog" aria-modal="true" aria-labelledby="qn-h"><button type="button" class="qn-x" aria-label="닫기"><img src="img/ic_close.svg" alt=""></button>'
-      + '<section class="qn-pick"><h4 id="qn-h">내 이름 설정</h4><p>목록에서 내 이름을 골라주세요.<br>코멘트와 상태 변경 내역에 이 이름이 표시됩니다.</p>'
+      + '<section class="qn-pick"><h4 id="qn-h">이름 설정</h4><p>목록에서 내 이름을 골라주세요.<br>코멘트와 상태 변경 내역에 이 이름이 표시됩니다.</p>'
       + '<div class="qn-body"><div class="qn-in qn-sb"><input type="search" placeholder="이름을 검색해주세요." aria-label="이름 검색"><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button><svg class="qn-sic" viewBox="0 0 18 18" aria-hidden="true"><path transform="translate(1.8 1.8)" d="M6.03735 0C9.37169 0 12.0747 2.70302 12.0747 6.03735C12.0747 7.50198 11.5528 8.84447 10.6853 9.88989L13.5974 12.802C13.817 13.0217 13.8171 13.3778 13.5974 13.5974C13.3778 13.8171 13.0217 13.817 12.802 13.5974L9.88989 10.6853C8.84447 11.5528 7.50198 12.0747 6.03735 12.0747C2.70302 12.0747 0 9.37169 0 6.03735C9.66416e-08 2.70302 2.70302 9.66384e-08 6.03735 0ZM6.03735 1.125C3.32434 1.125 1.125 3.32434 1.125 6.03735C1.125 8.75037 3.32434 10.9497 6.03735 10.9497C8.75037 10.9497 10.9497 8.75037 10.9497 6.03735C10.9497 3.32434 8.75037 1.125 6.03735 1.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></div><div class="qn-list" role="listbox" aria-label="이름 목록"></div></div>'
       + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없어요 · 직접 입력</button></div></section>'
       + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 보여요.</p>'
@@ -199,7 +202,7 @@
     const draw = () => {
       const t = norm(q.value), all = roster().filter(p => !t || norm(p.name).includes(t) || norm(p.team).includes(t));
       all.sort((a, b) => (a.team || '￿').localeCompare(b.team || '￿', 'ko') || a.name.localeCompare(b.name, 'ko'));
-      if(!all.length){ list.innerHTML = '<p class="qn-empty">' + (t ? '검색 결과가 없습니다.' : '아직 등록된 이름이 없어요.') + '</p>'; return; }
+      if(!all.length){ list.innerHTML = t ? '<div class="qn-empty qn-es"><img src="img/ic_empty_search.svg" alt="" width="72" height="72"><p>검색결과가 없습니다.<br>검색어를 다시 확인해주세요.</p></div>' : '<p class="qn-empty">아직 등록된 이름이 없어요.</p>'; return; }
       let html = '', last = null;
       all.forEach(p => {
         if(p.team !== last){ html += '<div class="qn-g">' + esc(p.team || '팀 미입력') + '</div>'; last = p.team; }
