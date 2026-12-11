@@ -76,7 +76,7 @@
 <style>
 @font-face{font-family:'PretendardQA';src:url('pretendard-sub.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{
-  --bg:#ebedf0; --panel:#f1f3f5; --card:#fff; --fg:#333; --body:#333; --sub:#777; --mute:#777; --line:#dfe2e7; --line2:#d9dce2;
+  --bg:#ebedf0; --panel:#f1f3f5; --card:#fff; --fg:#333; --body:#333; --sub:#565c69; --mute:#868c99; --line:#dfe2e7; --line2:#d9dce2;
   --red:#e5304a; --purple:#9b2fe0; --blue:#105aff; --shot:#f5f6fa; --tip:rgba(0,0,0,.8); --tip-fg:#fff; --ink:#1f2329; color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -715,7 +715,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=ed041275"></script>
+<script src="qa-store.js?v=6970e46e"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
@@ -5419,5 +5419,7 @@ button,input,textarea,select{letter-spacing:inherit}
 /* 위쪽 버튼 테두리 연하게(#E1E1E1) */
 .proc-b,.tl-meta{border-color:#e1e1e1}
 .proc-b:hover{border-color:#b4b4b4}
+/* 번호 동그라미를 카드 제목(15/22.5) 세로 가운데에 */
+.f .no{margin-top:3px}
 </style>
 </body></html>
