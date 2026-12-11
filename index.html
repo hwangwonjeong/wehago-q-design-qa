@@ -366,8 +366,6 @@ td.v{font-variant-numeric:tabular-nums}
 .qa-chip{max-width:100%;min-width:0}
 .qa-chip{height:auto;min-height:22px;padding:3px 8px;align-items:flex-start;line-height:18px;white-space:nowrap}
 .qa-chip .w{min-width:0;overflow:hidden;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.qa-chip .okb{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-weight:600}
-.qa-chip .okb svg{width:12px;height:12px;flex:none}
 .qa-chip.ed{cursor:pointer}
 .qa-chip.ed:hover{background:color-mix(in srgb,var(--k) 16%,transparent)}
 .qa-chip.ed:focus-visible{outline:2px solid color-mix(in srgb,var(--k) 50%,transparent);outline-offset:1px}
@@ -684,11 +682,11 @@ body.cm-hide .shot .cm-pin{display:none!important}
       </div></li>
       <li class="st"><span class="sn">2</span><div>
         <h3>수정 및 배포</h3>
-        <ul class="role"><li><span class="who">개발자</span><div>수정·배포 후 반영한 카드에서 <span class="ex">완료</span>를 선택합니다.<br>반영하기 어려운 항목은 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.<br>확인이 필요한 내용은 캡처 위치에 코멘트로 남깁니다.</div></li></ul>
+        <ul class="role"><li><span class="who">개발자</span><div>수정·배포 후 반영한 카드에서 <span class="ex">반영 완료</span>를 선택합니다.<br>반영하기 어려운 항목은 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.<br>확인이 필요한 내용은 캡처 위치에 코멘트로 남깁니다.</div></li></ul>
       </div></li>
       <li class="st"><span class="sn">3</span><div>
         <h3>정기 반영 확인</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>기간을 정해 Claude에 반영 확인을 요청합니다.</div></li><li><span class="who c">Claude</span><div>지난 반영 확인 이후 <span class="ex">완료</span>로 표시된 항목을 최신 빌드에서 다시 검수합니다.<ul><li><b>완료 · 확인됨</b> — 디자인 기준을 충족한 항목</li><li><b>수정 필요</b> — 차이가 남은 항목. 카드를 수정 필요로 되돌리고 남은 차이를 캡처 위치에 코멘트로 남깁니다.</li></ul></div></li></ul>
+        <ul class="role"><li><span class="who d">검수 담당자</span><div>기간을 정해 Claude에 반영 확인을 요청합니다.</div></li><li><span class="who c">Claude</span><div>지난 반영 확인 이후 <span class="ex">완료</span>로 표시된 항목을 최신 빌드에서 다시 검수합니다.<ul><li><b>검수 완료</b> — 디자인 기준을 충족한 항목</li><li><b>수정 필요</b> — 차이가 남은 항목. 카드를 수정 필요로 되돌리고 남은 차이를 캡처 위치에 코멘트로 남깁니다.</li></ul></div></li></ul>
         <details class="ask-ex"><summary>Claude 요청 예시 <span class="who d">검수 담당자</span></summary>
           <blockquote class="msg">WEHAGO Q 디자인 검수 문서에서 지난 반영 확인 이후 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</blockquote>
           <p class="note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
@@ -4963,16 +4961,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       const a=f.querySelector('.qa-act');
       if(a){const d=a.querySelector('.a-done'), h=a.querySelector('.a-hold'), r=a.querySelector('.a-req'), bk=a.querySelector('.a-back');
         const lab=(b,t)=>{if(!b) return; b.setAttribute('aria-label',t); b.querySelector('.tip').textContent=t;};
-        if(d){d.classList.toggle('on',st==='done'); lab(d,st==='done'?'완료 취소':'완료로 표시');}
+        if(d){d.classList.toggle('on',st==='done'); lab(d,st==='done'?(canE?'완료 취소':'반영 완료 취소'):(canE?'검수 완료로 표시':'반영 완료로 표시'));}
         h.classList.toggle('on',st==='hold'); lab(h,st==='hold'?'보류 해제':'보류로 표시');
         if(r){r.classList.toggle('on',st==='wait'); r.hidden=st==='done'; lab(r,st==='wait'?'확인 요청 취소':'반영 확인 요청');}
         if(bk){bk.hidden=st!=='wait'; lab(bk,'수정 필요로 변경');}}
       if(st!=='hold') editR.delete(k);
       if(st==='hold'&&editR.has(k)&&canW!==false&&box.querySelector('.qa-rin')){thread(f,k); return;}
       box.replaceChildren();
-      if(st==='done'){const vok=I.auto||I.ok; const c=chip('완료',[I.auto?'':nm(I.by),md(I.at)].filter(Boolean).join(' · '));
-        if(vok){const b=el('span','okb'); b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>확인됨'; c.insertBefore(b,c.querySelector('.w'));}
-        box.append(c);}
+      if(st==='done'){const vok=I.auto||I.ok; box.append(chip(vok?'검수 완료':'반영 완료',[I.auto?'':nm(I.by),md(I.at)].filter(Boolean).join(' · ')));}
       else if(st==='hold'){
         if(editR.has(k)&&canW!==false){
           const w=el('label','qa-rin'); w.appendChild(el('span','l','보류'));
