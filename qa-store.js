@@ -1,0 +1,130 @@
+/* Q 디자인 검수 · 저장 연결 (GitHub Pages 버전)
+   클로드 링크에서 쓰던 저장 기능(window.claude 'db'·'user')을 Supabase로 대신해요.
+   SUPA_URL·SUPA_KEY가 비어 있으면 보기 전용으로 열려요. */
+(function(){
+  const SUPA_URL = '';   // 예: https://abcd1234.supabase.co
+  const SUPA_KEY = '';   // Project API keys › anon public
+  const TABLE = 'qa_docs';
+
+  const LS = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  if(/[?&]editor=1\b/.test(location.search)) LS.set('qa-editor','1');
+  if(!SUPA_URL || !SUPA_KEY || !window.supabase || !supabase.createClient) return;
+
+  const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+  let uid = LS.get('qa-uid');
+  if(!uid){ uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); LS.set('qa-uid', uid); }
+  let myName = LS.get('qa-name') || '';
+
+  const cache = {}, subs = {}, loading = {};
+  const mapOf = col => cache[col] || (cache[col] = new Map());
+  const emit = col => {
+    const m = mapOf(col);
+    const sn = { docs: [...m].map(([id,d]) => ({ id, data: () => d })) };
+    (subs[col] || []).forEach(s => { try{ s.cb(sn); }catch(e){ console.error(e); } });
+  };
+  const load = col => loading[col] || (loading[col] = (async () => {
+    const { data, error } = await sb.from(TABLE).select('id,data').eq('col', col).range(0, 9999);
+    if(error) throw error;
+    const m = mapOf(col); m.clear();
+    (data || []).forEach(r => m.set(r.id, r.data));
+  })());
+  sb.channel('qa-docs').on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, p => {
+    const r = p.eventType === 'DELETE' ? p.old : p.new;
+    if(!r || !r.col) return;
+    const m = mapOf(r.col);
+    if(p.eventType === 'DELETE') m.delete(r.id); else m.set(r.id, r.data);
+    emit(r.col);
+  }).subscribe();
+
+  /* 이름 입력 */
+  const css = document.createElement('style');
+  css.textContent = `.qn-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line,#dfe2e7);border-radius:999px;background:var(--card,#fff);color:var(--sub,#565c69);font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.qn-chip b{color:var(--fg,#1d1f24);font-weight:600}
+.qn-bg{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.qn-box{width:min(340px,100%);background:var(--card,#fff);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.qn-box h4{margin:0 0 4px;font-size:16px;color:var(--fg,#1d1f24)}
+.qn-box p{margin:0 0 12px;font-size:13px;color:var(--sub,#565c69);line-height:1.5}
+.qn-box input{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line2,#d9dce2);border-radius:8px;font:inherit;font-size:14px}
+.qn-row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.qn-row button{padding:7px 14px;border-radius:8px;border:1px solid var(--line2,#d9dce2);background:var(--card,#fff);font:inherit;font-size:13px;cursor:pointer}
+.qn-row button.ok{background:var(--blue,#105aff);border-color:var(--blue,#105aff);color:#fff}`;
+  document.head.appendChild(css);
+
+  const chip = document.createElement('button');
+  chip.type = 'button'; chip.className = 'qn-chip';
+  const paintChip = () => { chip.innerHTML = myName ? '작성자 <b></b>' : '이름 설정'; if(myName) chip.querySelector('b').textContent = myName; };
+  paintChip();
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(chip));
+  if(document.body) document.body.appendChild(chip);
+
+  let asking = null;
+  const askName = () => asking || (asking = new Promise(res => {
+    const bg = document.createElement('div'); bg.className = 'qn-bg';
+    bg.innerHTML = '<form class="qn-box"><h4>이름을 알려주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요. 이 브라우저에 기억해요.</p><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
+    const f = bg.querySelector('form'), inp = f.querySelector('input');
+    inp.value = myName;
+    const done = v => { bg.remove(); asking = null; res(v); };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = inp.value.trim().slice(0,20); if(!v) return;
+      myName = v; LS.set('qa-name', v); paintChip();
+      mapOf('people').set(uid, { name: v, at: Date.now() });
+      try{ await sb.from(TABLE).upsert({ col: 'people', id: uid, data: { name: v, at: Date.now() }, updated_at: new Date().toISOString() }); }catch(err){}
+      done(v);
+    });
+    f.querySelector('.no').addEventListener('click', () => done(''));
+    document.body.appendChild(bg); inp.focus();
+  }));
+  chip.addEventListener('click', askName);
+  const needName = async () => {
+    if(myName) return;
+    const v = await askName();
+    if(!v) throw new Error('이름이 없어 저장하지 않았어요');
+  };
+
+  const split = path => { const i = path.indexOf('/'); return [path.slice(0,i), path.slice(i+1)]; };
+  const put = async (col, id, data) => {
+    mapOf(col).set(id, data); emit(col);
+    const { error } = await sb.from(TABLE).upsert({ col, id, data, updated_at: new Date().toISOString() });
+    if(error) throw error;
+  };
+  const db = {
+    doc(path){
+      const [col, id] = split(path);
+      return {
+        async set(d){ await needName(); await put(col, id, d); },
+        async update(patch){ await needName(); const cur = mapOf(col).get(id) || {}; await put(col, id, Object.assign({}, cur, patch)); },
+        async delete(){
+          mapOf(col).delete(id); emit(col);
+          const { error } = await sb.from(TABLE).delete().eq('col', col).eq('id', id);
+          if(error) throw error;
+        }
+      };
+    },
+    collection(col){
+      return {
+        onSnapshot(cb, onErr){
+          const s = { cb }; (subs[col] = subs[col] || []).push(s);
+          load(col).then(() => { if((subs[col] || []).includes(s)) cb({ docs: [...mapOf(col)].map(([id,d]) => ({ id, data: () => d })) }); })
+                   .catch(e => { if(onErr) onErr(e); else console.error(e); });
+          return () => { subs[col] = (subs[col] || []).filter(x => x !== s); };
+        }
+      };
+    }
+  };
+  const user = {
+    async id(){ return uid; },
+    async can(){ return true; },
+    async canEdit(){ return LS.get('qa-editor') === '1'; },
+    async profiles(ids){
+      try{ await load('people'); }catch(e){}
+      const m = mapOf('people'), out = {};
+      (ids || []).forEach(i => { const p = m.get(i); if(p && p.name) out[i] = { name: p.name }; });
+      return out;
+    }
+  };
+  window.claude = { use: async k => k === 'db' ? db : k === 'user' ? user : null };
+})();
