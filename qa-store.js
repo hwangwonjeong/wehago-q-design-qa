@@ -106,6 +106,19 @@
 .qn-lb:first-child{margin-top:0}
 .qn-lb span{font-weight:400;color:#777}
 .qn-form .qn-in{height:40px}
+.qn-sb{height:32px;gap:4px;padding:0 8px;border-radius:6px}
+.qn-sb input{font-size:14px}
+.qn-list{box-sizing:border-box;border:1px solid #d3d3d3;border-radius:8px;padding:0}
+.qn-list::-webkit-scrollbar{width:12px}
+.qn-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border:4px solid transparent;border-radius:999px;background-clip:padding-box}
+.qn-list::-webkit-scrollbar-track{background:none}
+.qn-o{flex-direction:column;align-items:flex-start;justify-content:center;height:56px;min-height:48px;padding:0 12px;border-radius:0;border-bottom:1px solid #ededed}
+.qn-o:last-child{border-bottom:0}
+.qn-o b{font-size:14px;font-weight:500;line-height:1.5;color:#333}
+.qn-o span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;line-height:1.5;color:#777}
+.qn-o.on{background:rgba(16,90,255,.08);font-weight:400}
+.qn-o.on b{color:#333}
+.qn-empty{padding:16px 12px!important}
 .qn-sb .qn-clr,.qn-sb:not(.has) .qn-clr{display:none}
 .qn-sb.has:focus-within .qn-clr{display:grid}
 .qn-sic{flex:none;width:18px;height:18px;color:#777}
@@ -176,10 +189,9 @@
       const t = norm(q.value), all = roster().filter(p => !t || norm(p.name).includes(t) || norm(p.team).includes(t));
       all.sort((a, b) => (a.team || '￿').localeCompare(b.team || '￿', 'ko') || a.name.localeCompare(b.name, 'ko'));
       if(!all.length){ list.innerHTML = '<p class="qn-empty">' + (t ? '검색 결과가 없습니다.' : '아직 등록된 이름이 없어요.') + '</p>'; return; }
-      let html = '', last = null;
+      let html = '';
       all.forEach(p => {
-        if(p.team !== last){ html += '<div class="qn-g">' + esc(p.team || '팀 미입력') + '</div>'; last = p.team; }
-        html += '<button type="button" role="option" class="qn-o' + (p.id === mine ? ' on' : '') + '" aria-selected="' + (p.id === mine) + '" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button>';
+        html += '<button type="button" role="option" class="qn-o' + (p.id === mine ? ' on' : '') + '" aria-selected="' + (p.id === mine) + '" data-id="' + esc(p.id) + '"><b>' + esc(p.name) + '</b>' + (p.team ? '<span>' + esc(p.team) + '</span>' : '') + '</button>';
       });
       list.innerHTML = html;
     };
