@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.qa-login{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#f1f2f5;font-size:13px;color:var(--sub);line-height:1.5}
+<!doctype html><html><head><meta charset=utf8><script>window.qaMe=(b,m)=>!!b&&b===m;</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.qa-login{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#f1f2f5;font-size:13px;color:var(--sub);line-height:1.5}
 .proc .msg-t .who{margin:0 0 0 6px;vertical-align:2px}
 .proc li.st details.ask-ex{margin-top:20px}
 .proc li.st details.ask-ex>blockquote.msg{margin-top:10px}
@@ -715,7 +715,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=6970e46e"></script>
+<script src="qa-store.js?v=5d70a54e"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
@@ -4942,7 +4942,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     fc.replaceChildren();
     const list=Object.entries(FC).filter(([,c])=>c.k===k).sort((a,b)=>a[1].at-b[1].at);
     list.forEach(([id,c])=>{const m=el('div','fm1'), h=el('div','fh'); h.append(el('span','who',nm(c.by)||'참여자'),el('span',null,fmt(c.at)));
-      if(canW!==false&&(canE||(me&&c.by===me))){const d=el('button','qa-lk','삭제'); d.type='button'; d.addEventListener('click',async e=>{e.stopPropagation(); d.disabled=true; try{await db.doc('fcomments/'+id).delete();}catch(err){d.disabled=false;}}); h.appendChild(d);}
+      if(canW!==false&&(canE||(me&&qaMe(c.by,me)))){const d=el('button','qa-lk','삭제'); d.type='button'; d.addEventListener('click',async e=>{e.stopPropagation(); d.disabled=true; try{await db.doc('fcomments/'+id).delete();}catch(err){d.disabled=false;}}); h.appendChild(d);}
       m.append(h,el('p','fb',c.text)); fc.appendChild(m);});
     if(canW!==false){
       const ta=el('textarea'); ta.rows=2; ta.placeholder=info(k).st==='hold'?'보류 사유를 남겨 주세요':'댓글을 남겨 주세요'; ta.setAttribute('aria-label','댓글'); ta.value=draft;
@@ -5117,7 +5117,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     const c=CM[id], th=el('div','th');
     const msg=(o,isRoot,rid)=>{const m=el('div','m'+(isRoot?'':' r')), mh=el('div','mh'); mh.append(el('span','who',nm(o.by)),el('span','t',fmt(o.at)));
       if(isRoot&&o.done) mh.append(el('span','rsd','해결됨'));
-      const canDel=canW!==false&&(canE||(me&&o.by===me));
+      const canDel=canW!==false&&(canE||(me&&qaMe(o.by,me)));
       if(canW!==false&&(isRoot||canDel)){const tools=el('div','tools');
         if(isRoot){const r=el('button','tb'+(o.done?' on':'')); r.type='button'; const lbl=o.done?'다시 열기':'해결'; r.setAttribute('aria-label',lbl); r.innerHTML=(o.done?ic.resOn:ic.res)+'<span class="tip">'+lbl+'</span>'; let fired=0; const go=()=>{if(Date.now()-fired<400) return; fired=Date.now(); hideTip(); toggleRes(id);}; r.addEventListener('pointerdown',e=>{if(e.button!==0) return; e.preventDefault(); e.stopPropagation(); go();}); r.onclick=e=>{e.stopPropagation(); go();}; tools.appendChild(r);}
         if(canDel){const db0=el('button','tb del'); db0.type='button'; const lbl='삭제'; db0.setAttribute('aria-label',lbl); db0.innerHTML=ic.trash+'<span class="tip">'+lbl+'</span>';
@@ -5176,7 +5176,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       const p=el('button','cm-pin'+(c.done?' res':''),i<0?'':String(i+1)); p.type='button'; p.dataset.id=id; p.style.left=c.x+'%'; p.style.top=c.y+'%';
       p.setAttribute('aria-label','코멘트 '+(i+1)+(c.done?' 해결됨':'')+': '+String(c.text).slice(0,40)); p.title=nm(c.by)+': '+String(c.text).slice(0,80);
       p.addEventListener('click',e=>{e.stopPropagation(); if(p._sup){p._sup=false; return;} popFor===id?closePop():openThread(id);});
-      if(canW!==false&&(c.by===me||canE)) dragPin(p,id,s);
+      if(canW!==false&&(qaMe(c.by,me)||canE)) dragPin(p,id,s);
       s.appendChild(p);});}
     vwB.setAttribute('aria-label','코멘트 보기: '+VIEWS.find(x=>x[0]===view)[1]+(open?', 열린 코멘트 '+open+'건':''));
     refreshPop();
@@ -5270,7 +5270,7 @@ const QA_HIST=[
           if(cs.length){const tg=el('button','hc-tg','댓글 '+cs.length); tg.type='button'; tg.setAttribute('aria-expanded',open); tg.addEventListener('click',()=>{open?openC.delete(e.id):openC.add(e.id); render();}); box.appendChild(tg);}
           if(open) cs.forEach(([cid,c])=>{
               const it=el('div','hc-c'), h=el('div','hc-ch'); h.append(el('b',null,nm(c.by)),el('span',null,tLab(c.at)+(c.ed?' (수정됨)':'')));
-              const mine=me&&c.by===me;
+              const mine=me&&qaMe(c.by,me);
               if(db&&canW!==false&&(mine||canE)){const acts=el('span','hc-ca');
                 const cm=el('button','hc-cmore'); cm.type='button'; cm.setAttribute('aria-label','더보기'); cm.setAttribute('aria-haspopup','menu'); cm.setAttribute('aria-expanded','false');
                 cm.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/></svg>';

@@ -20,6 +20,30 @@
 
   const cache = {}, subs = {}, loading = {};
   const mapOf = col => cache[col] || (cache[col] = new Map());
+
+  /* 사람 명단: people[uid] = {name, team, at} 또는 {same: 다른uid}(같은 사람으로 묶기) */
+  const norm = v => String(v || '').replace(/\s+/g, '').toLowerCase();
+  const parse = p => {
+    if(!p || !p.name) return null;
+    let name = String(p.name).trim(), team = String(p.team || '').trim();
+    if(!team){ const m = name.match(/^(.+?)\s*[\(（]\s*(.+?)\s*[\)）]\s*$/); if(m){ name = m[1].trim(); team = m[2]; } }
+    return { name, team, key: norm(name) + '|' + norm(team) };
+  };
+  const rootOf = id => {
+    const m = mapOf('people'); let cur = id;
+    for(let i = 0; i < 8; i++){ const p = m.get(cur); if(p && p.same && p.same !== cur) cur = p.same; else break; }
+    const me = parse(m.get(cur)); if(!me) return cur;
+    let best = cur, bestAt = (m.get(cur) || {}).at || 0;
+    m.forEach((p, k) => { if(p && !p.same){ const q = parse(p); if(q && q.key === me.key && (p.at || 0) < bestAt){ best = k; bestAt = p.at || 0; } } });
+    return best;
+  };
+  const personOf = id => parse(mapOf('people').get(rootOf(id)));
+  const roster = () => {
+    const seen = new Map();
+    mapOf('people').forEach((p, k) => { if(p && !p.same){ const q = parse(p); if(q && !seen.has(q.key)) seen.set(q.key, Object.assign({ id: rootOf(k) }, q)); } });
+    return [...seen.values()];
+  };
+  window.qaMe = (by, m) => !!by && (by === m || rootOf(by) === rootOf(uid));
   const emit = col => {
     const m = mapOf(col);
     const sn = { docs: [...m].map(([id,d]) => ({ id, data: () => d })) };
@@ -67,7 +91,21 @@
 .qn-row button{height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;border:1px solid #b4b4b4;background:#fff;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;cursor:pointer}
 .qn-row button.ok{background:#105aff;border-color:#105aff;color:#fff;font-weight:700}
 .qn-row button:hover{border-color:#4a4a4a}
-.qn-row button.ok:hover{background:#0943c6;border-color:#0943c6}`;
+.qn-row button.ok:hover{background:#0943c6;border-color:#0943c6}
+.qn-in input[type=search]::-webkit-search-cancel-button{display:none}
+.qn-list{margin-top:8px;max-height:min(320px,45vh);overflow-y:auto;padding:2px 0}
+.qn-g{padding:10px 8px 4px;font-size:12px;font-weight:400;line-height:1.5;color:#777}
+.qn-o{display:flex;align-items:center;width:100%;height:36px;padding:0 8px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-o:hover{background:rgba(0,0,0,.05)}
+.qn-o.on{background:rgba(16,90,255,.08);color:#105aff;font-weight:500}
+.qn-empty{padding:16px 0!important;color:#b4b4b4!important}
+.qn-foot{padding:4px 24px 24px;text-align:center}
+.qn-self{padding:4px 6px;border:0;background:none;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#777;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qn-self:hover{color:#333}
+.qn-lb{display:block;margin:12px 0 6px;font-size:13px;font-weight:500;line-height:1.5;color:#333}
+.qn-lb:first-child{margin-top:0}
+.qn-lb span{font-weight:400;color:#777}
+.qn-form .qn-in{height:40px}`;
   document.head.appendChild(css);
 
   const chip = document.createElement('button');
@@ -106,28 +144,73 @@
   if(document.body) place(); else document.addEventListener('DOMContentLoaded', place);
 
   let asking = null;
-  const askName = () => asking || (asking = new Promise(res => {
+  const syncName = () => { const p = personOf(uid); const n = p ? p.name : ''; if(n !== myName){ myName = n; LS.set('qa-name', n); paintChip(); } };
+  const savePerson = async data => {
+    data.at = Date.now();
+    mapOf('people').set(uid, data); emit('people');
+    try{ await sb.from(TABLE).upsert({ col: 'people', id: uid, data, updated_at: new Date().toISOString() }); }catch(err){}
+    syncName();
+  };
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const askName = () => asking || (asking = new Promise(async res => {
+    try{ await load('people'); }catch(e){}
     const bg = document.createElement('div'); bg.className = 'qn-bg';
-    bg.innerHTML = '<form class="qn-box"><button type="button" class="qn-x" aria-label="닫기"><img src="img/ic_close.svg" alt=""></button><h4>이름을 입력해주세요</h4><p>상태 표시와 코멘트에 이 이름이 함께 남아요.<br>이 브라우저에 기억해요.</p><div class="qn-body"><div class="qn-in"><input maxlength="20" placeholder="예: 홍길동 (디자인)" required><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button></div></div><div class="qn-row"><button type="button" class="no">취소</button><button class="ok">저장</button></div></form>';
-    const f = bg.querySelector('form'), inp = f.querySelector('input');
-    inp.value = myName;
-    const done = v => { bg.remove(); asking = null; res(v); };
-    f.addEventListener('submit', async e => {
-      e.preventDefault();
-      const v = inp.value.trim().slice(0,20); if(!v) return;
-      myName = v; LS.set('qa-name', v); paintChip();
-      mapOf('people').set(uid, { name: v, at: Date.now() });
-      try{ await sb.from(TABLE).upsert({ col: 'people', id: uid, data: { name: v, at: Date.now() }, updated_at: new Date().toISOString() }); }catch(err){}
-      done(v);
+    bg.innerHTML = '<div class="qn-box" role="dialog" aria-modal="true" aria-labelledby="qn-h"><button type="button" class="qn-x" aria-label="닫기"><img src="img/ic_close.svg" alt=""></button>'
+      + '<section class="qn-pick"><h4 id="qn-h">이름을 선택해주세요</h4><p>목록에서 내 이름을 고르면 다른 브라우저에서도<br>내 코멘트를 이어서 수정할 수 있어요.</p>'
+      + '<div class="qn-body"><div class="qn-in"><input type="search" placeholder="이름 검색" aria-label="이름 검색"><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button></div><div class="qn-list" role="listbox" aria-label="이름 목록"></div></div>'
+      + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없어요 · 직접 입력</button></div></section>'
+      + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 보여요.</p>'
+      + '<div class="qn-body"><label class="qn-lb">이름</label><div class="qn-in"><input name="n" maxlength="20" placeholder="예: 홍길동" required></div>'
+      + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-in"><input name="t" maxlength="40" placeholder="예: UXUI1 · Product1"></div></div>'
+      + '<div class="qn-row"><button type="button" class="no">취소</button><button class="ok">등록</button></div></form></div>';
+    const box = bg.querySelector('.qn-box'), pick = box.querySelector('.qn-pick'), form = box.querySelector('.qn-form');
+    const q = pick.querySelector('input'), list = pick.querySelector('.qn-list');
+    const done = v => { bg.remove(); document.removeEventListener('keydown', onKey); asking = null; res(v); };
+    const onKey = e => { if(e.key === 'Escape') done(''); };
+    const mine = rootOf(uid);
+    const draw = () => {
+      const t = norm(q.value), all = roster().filter(p => !t || norm(p.name).includes(t) || norm(p.team).includes(t));
+      all.sort((a, b) => (a.team || '￿').localeCompare(b.team || '￿', 'ko') || a.name.localeCompare(b.name, 'ko'));
+      if(!all.length){ list.innerHTML = '<p class="qn-empty">' + (t ? '검색 결과가 없어요.' : '아직 등록된 이름이 없어요.') + '</p>'; return; }
+      let html = '', last = null;
+      all.forEach(p => {
+        if(p.team !== last){ html += '<div class="qn-g">' + esc(p.team || '팀 미입력') + '</div>'; last = p.team; }
+        html += '<button type="button" role="option" class="qn-o' + (p.id === mine ? ' on' : '') + '" aria-selected="' + (p.id === mine) + '" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button>';
+      });
+      list.innerHTML = html;
+    };
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('.qn-o'); if(!b) return;
+      const id = b.dataset.id;
+      if(id !== uid) await savePerson({ same: id }); else syncName();
+      done(myName);
     });
-    f.querySelector('.no').addEventListener('click', () => done(''));
-    f.querySelector('.qn-x').addEventListener('click', () => done(''));
-    const clr = f.querySelector('.qn-clr');
+    q.addEventListener('input', draw);
+    const clr = pick.querySelector('.qn-clr');
     clr.addEventListener('mousedown', e => e.preventDefault());
-    clr.addEventListener('click', () => { inp.value = ''; inp.focus(); });
-    document.body.appendChild(bg); inp.focus();
+    clr.addEventListener('click', () => { q.value = ''; draw(); q.focus(); });
+    const showForm = () => {
+      pick.hidden = true; form.hidden = false;
+      const n = form.elements.n; if(q.value.trim()) n.value = q.value.trim().slice(0,20); n.focus();
+    };
+    pick.querySelector('.qn-self').addEventListener('click', showForm);
+    form.querySelector('.no').addEventListener('click', () => { if(roster().length){ form.hidden = true; pick.hidden = false; q.focus(); } else done(''); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const n = form.elements.n.value.trim().slice(0,20), t = form.elements.t.value.trim().slice(0,40); if(!n) return;
+      const key = norm(n) + '|' + norm(t), hit = roster().find(p => p.key === key);
+      if(hit && hit.id !== uid) await savePerson({ same: hit.id }); else await savePerson({ name: n, team: t });
+      done(myName);
+    });
+    box.querySelector('.qn-x').addEventListener('click', () => done(''));
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(bg);
+    draw();
+    if(roster().length) q.focus(); else { pick.hidden = true; form.hidden = false; form.querySelector('.no').textContent = '취소'; form.elements.n.focus(); }
   }));
   chip.addEventListener('click', askName);
+  load('people').then(syncName).catch(() => {});
+  (subs.people = subs.people || []).push({ cb: syncName });
   const needName = async () => {
     if(myName) return;
     const v = await askName();
@@ -170,8 +253,8 @@
     async canEdit(){ return LS.get('qa-editor') === '1'; },
     async profiles(ids){
       try{ await load('people'); }catch(e){}
-      const m = mapOf('people'), out = {};
-      (ids || []).forEach(i => { const p = m.get(i); if(p && p.name) out[i] = { name: p.name }; });
+      const out = {};
+      (ids || []).forEach(i => { const p = personOf(i); if(p && p.name) out[i] = { name: p.name, team: p.team }; });
       return out;
     }
   };
