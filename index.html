@@ -715,7 +715,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=2046b62e"></script>
+<script src="qa-store.js?v=316e2de4"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
@@ -5398,10 +5398,9 @@ button,input,textarea,select{letter-spacing:inherit}
 /* 피그마 링크: 테두리 없이, 호버 시 밑줄 */
 .s-r a{padding:0;border:0;background:none}
 .s-r a:hover{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
-/* 이름: DSG Avatar(Empty, 32) + 이름. 테두리 없음, 호버 시 연한 배경 */
-.qn-me{gap:8px;padding:0 10px 0 0;border:0;border-radius:12px;background:none}
+/* 이름: 사람 아이콘 + 이름. 테두리 없음, 호버 시 연한 배경 */
+.qn-me{gap:4px;padding:0 10px 0 8px;border:0;border-radius:6px;background:none}
 .qn-me:hover{border:0;background:rgba(0,0,0,.04)}
-.qn-me svg.av,.qn-me.unset svg.av{width:32px;height:32px;flex:none}
 .qn-me.unset,.qn-chip.unset{color:#777}
 .qn-me.unset svg,.qn-chip.unset svg{color:#777}
 /* 코멘트 창: 이름 14 Regular #333, 시간 #777, 입력칸 세로 가운데 */
