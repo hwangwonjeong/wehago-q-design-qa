@@ -105,21 +105,24 @@
 .qn-lb{display:block;margin:12px 0 6px;font-size:13px;font-weight:500;line-height:1.5;color:#333}
 .qn-lb:first-child{margin-top:0}
 .qn-lb span{font-weight:400;color:#777}
-.qn-form .qn-in{height:40px}
+.qn-form .qn-in{height:36px}
 .qn-tin{margin-top:8px}
+.qn-form .qn-in input{font-size:14px}
 .qn-dd{position:relative}
-.qn-ddb{width:100%;font-family:inherit;font-size:15px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-ddb{width:100%;height:36px!important;padding:0 12px!important;border-radius:8px!important;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
 .qn-ddb .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qn-ddb .v.ph{color:#b4b4b4}
-.qn-ddb svg{flex:none;width:18px;height:18px;color:#777;transition:transform .12s}
+.qn-ddb svg{flex:none;width:12px;height:12px;color:#777;transform:rotate(180deg)}
 .qn-ddb[aria-expanded="true"]{border-color:#4a4a4a}
-.qn-ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
-.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:240px;overflow-y:auto;padding:6px;border:1px solid #dfe2e7;border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(17,24,39,.14)}
-.qn-ddm button{display:flex;align-items:center;width:100%;height:auto;padding:9px 12px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qn-ddb[aria-expanded="true"] svg{transform:none}
+.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:168px;overflow-y:auto;padding:4px 0;border:1px solid #4a4a4a;border-radius:6px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.qn-ddm button{display:flex;align-items:center;gap:6px;width:100%;height:32px;padding:0 8px;border:0;border-radius:0;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-ddm button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qn-ddm button:hover{background:rgba(0,0,0,.05)}
-.qn-ddm button.on{background:rgba(16,90,255,.08);color:#105aff}
+.qn-ddm button.on{color:#105aff}
+.qn-ddm .ck{flex:none;width:18px;height:18px;color:#105aff}
 .qn-ddm hr{margin:4px 0;border:0;border-top:1px solid #ededed}
-.qn-sb{height:32px;gap:4px;padding:0 8px;border-radius:6px}
+.qn-sb{height:36px;gap:4px;padding:0 12px;border-radius:8px}
 .qn-sb input{font-size:14px}
 .qn-list{box-sizing:border-box;border:1px solid #d3d3d3;border-radius:8px;padding:4px}
 .qn-list::-webkit-scrollbar{width:12px}
@@ -185,7 +188,7 @@
       + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없어요 · 직접 입력</button></div></section>'
       + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 보여요.</p>'
       + '<div class="qn-body"><label class="qn-lb">이름</label><div class="qn-in"><input name="n" maxlength="20" placeholder="예: 홍길동" required></div>'
-      + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-dd"><button type="button" class="qn-in qn-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="v ph">팀을 선택해주세요.</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 6.75 9 11.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qn-ddm" role="listbox" hidden></div></div>'
+      + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-dd"><button type="button" class="qn-in qn-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="v ph">팀을 선택해주세요.</span><svg viewBox="0 0 12 12" aria-hidden="true"><path transform="translate(1.5 3.5)" d="M0.146468 4.14635C-0.0487942 4.34161 -0.0487942 4.65812 0.146468 4.85338C0.34173 5.04864 0.658237 5.04864 0.853499 4.85338L4.49998 1.2069L8.14647 4.85338C8.34173 5.04864 8.65824 5.04864 8.8535 4.85338C9.04872 4.65812 9.04875 4.3416 8.8535 4.14635L4.8535 0.14635C4.67045 -0.036696 4.38093 -0.0479725 4.18455 0.112171L4.14647 0.14635L0.146468 4.14635Z" fill="currentColor"/></svg></button><div class="qn-ddm" role="listbox" hidden></div></div>'
       + '<div class="qn-in qn-tin" hidden><input name="t" maxlength="40" placeholder="팀 이름을 입력해주세요."></div></div>'
       + '<div class="qn-row"><button type="button" class="no">취소</button><button class="ok">등록</button></div></form></div>';
     const box = bg.querySelector('.qn-box'), pick = box.querySelector('.qn-pick'), form = box.querySelector('.qn-form');
@@ -232,8 +235,10 @@
       e.stopPropagation();
       if(!ddm.hidden){ closeDd(); return; }
       const teams = [...new Set(roster().map(p => p.team).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
-      ddm.innerHTML = teams.map(t => '<button type="button" role="option" data-t="' + esc(t) + '"' + (!custom && t === team ? ' class="on"' : '') + '>' + esc(t) + '</button>').join('')
-        + (teams.length ? '<hr>' : '') + '<button type="button" role="option" data-c="1"' + (custom ? ' class="on"' : '') + '>직접 입력</button>';
+      const CK = '<svg class="ck" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.75 9.4 7.3 12.9 14.25 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const opt = (attr, label, on) => '<button type="button" role="option" aria-selected="' + on + '" ' + attr + (on ? ' class="on"' : '') + '><span>' + esc(label) + '</span>' + (on ? CK : '') + '</button>';
+      ddm.innerHTML = teams.map(t => opt('data-t="' + esc(t) + '"', t, !custom && t === team)).join('')
+        + (teams.length ? '<hr>' : '') + opt('data-c="1"', '직접 입력', custom);
       ddm.hidden = false; ddb.setAttribute('aria-expanded', 'true');
     });
     ddm.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if(!b) return; if(b.dataset.c) setTeam('', true); else setTeam(b.dataset.t, false); });
