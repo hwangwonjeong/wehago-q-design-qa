@@ -4906,7 +4906,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
   const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   /* 상태 판단: 나중 기록 우선 */
   const info=k=>{const v=VF[k],s=ST[k];
-    const cand=[]; if(v) cand.push({st:v.st==='ok'?'done':'reopen',at:v.at,by:v.by,auto:true}); if(s) cand.push({st:s.st,at:s.at,by:s.by,ok:!!s.ok,reason:typeof s.reason==='string'?s.reason:''});
+    const cand=[]; if(v) cand.push({st:v.st==='ok'?'done':'reopen',at:v.at,by:v.by,auto:true}); if(s) cand.push({st:s.st,at:s.at,by:s.by,reason:typeof s.reason==='string'?s.reason:''});
     cand.sort((a,b)=>b.at-a.at); return cand[0]||{st:'todo'};};
   const ckSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.4 10.2l2.5 2.5 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const rqSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 13.6V6.6M7 9.4l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4914,7 +4914,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
   const hdSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v6M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const errTxt=e=>e&&e.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요. 잠시 후 다시 시도해 주세요';
   const PST={};
-  const setSt=(k,st)=>{const had=k in ST, prev=ST[k], d={st,at:Date.now(),by:me||''}; if(st==='done'&&canE) d.ok=1; ST[k]=d; PST[k]={d,t:Date.now()}; later(); return db.doc('status/'+k).set(d).catch(e=>{delete PST[k]; if(had) ST[k]=prev; else delete ST[k]; later(); throw e;});};
+  const setSt=(k,st)=>{const had=k in ST, prev=ST[k], d={st,at:Date.now(),by:me||''}; ST[k]=d; PST[k]={d,t:Date.now()}; later(); return db.doc('status/'+k).set(d).catch(e=>{delete PST[k]; if(had) ST[k]=prev; else delete ST[k]; later(); throw e;});};
   const editR=new Set();
   const setReason=(k,r)=>{const d={st:'hold',at:Date.now(),by:me||'',reason:r.slice(0,200)}; ST[k]=d; PST[k]={d,t:Date.now()}; return db.doc('status/'+k).set(d).catch(e=>{delete PST[k]; throw e;});};
   const openFC=new Set();
@@ -4961,14 +4961,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       const a=f.querySelector('.qa-act');
       if(a){const d=a.querySelector('.a-done'), h=a.querySelector('.a-hold'), r=a.querySelector('.a-req'), bk=a.querySelector('.a-back');
         const lab=(b,t)=>{if(!b) return; b.setAttribute('aria-label',t); b.querySelector('.tip').textContent=t;};
-        if(d){d.classList.toggle('on',st==='done'); lab(d,st==='done'?(canE?'완료 취소':'반영 완료 취소'):(canE?'검수 완료로 표시':'반영 완료로 표시'));}
+        if(d){d.classList.toggle('on',st==='done'); lab(d,st==='done'?'반영 완료 취소':'반영 완료로 표시');}
         h.classList.toggle('on',st==='hold'); lab(h,st==='hold'?'보류 해제':'보류로 표시');
         if(r){r.classList.toggle('on',st==='wait'); r.hidden=st==='done'; lab(r,st==='wait'?'확인 요청 취소':'반영 확인 요청');}
         if(bk){bk.hidden=st!=='wait'; lab(bk,'수정 필요로 변경');}}
       if(st!=='hold') editR.delete(k);
       if(st==='hold'&&editR.has(k)&&canW!==false&&box.querySelector('.qa-rin')){thread(f,k); return;}
       box.replaceChildren();
-      if(st==='done'){const vok=I.auto||I.ok; box.append(chip(vok?'검수 완료':'반영 완료',[I.auto?'':nm(I.by),md(I.at)].filter(Boolean).join(' · ')));}
+      if(st==='done'){box.append(chip(I.auto?'검수 완료':'반영 완료',[I.auto?'':nm(I.by),md(I.at)].filter(Boolean).join(' · ')));}
       else if(st==='hold'){
         if(editR.has(k)&&canW!==false){
           const w=el('label','qa-rin'); w.appendChild(el('span','l','보류'));
