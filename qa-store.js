@@ -114,10 +114,10 @@
 .qn-ddb svg{flex:none;width:18px;height:18px;color:#777;transition:transform .12s}
 .qn-ddb[aria-expanded="true"]{border-color:#4a4a4a}
 .qn-ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
-.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:200px;overflow-y:auto;padding:4px;border:1px solid #e1e1e1;border-radius:8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
-.qn-ddm button{display:flex;align-items:center;width:100%;height:32px;padding:0 8px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:240px;overflow-y:auto;padding:6px;border:1px solid #dfe2e7;border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(17,24,39,.14)}
+.qn-ddm button{display:flex;align-items:center;width:100%;height:auto;padding:9px 12px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qn-ddm button:hover{background:rgba(0,0,0,.05)}
-.qn-ddm button.on{background:rgba(16,90,255,.08);color:#105aff;font-weight:500}
+.qn-ddm button.on{background:rgba(16,90,255,.08);color:#105aff}
 .qn-ddm hr{margin:4px 0;border:0;border-top:1px solid #ededed}
 .qn-sb{height:32px;gap:4px;padding:0 8px;border-radius:6px}
 .qn-sb input{font-size:14px}
