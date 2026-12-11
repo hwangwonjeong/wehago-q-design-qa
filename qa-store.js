@@ -93,12 +93,12 @@
 .qn-row button:hover{border-color:#4a4a4a}
 .qn-row button.ok:hover{background:#0943c6;border-color:#0943c6}
 .qn-in input[type=search]::-webkit-search-cancel-button{display:none}
-.qn-list{margin-top:8px;max-height:min(320px,45vh);overflow-y:auto;padding:2px 0}
+.qn-list{margin-top:8px;height:min(320px,45vh);overflow-y:auto;padding:2px 0}
 .qn-g{padding:10px 8px 4px;font-size:12px;font-weight:400;line-height:1.5;color:#777}
 .qn-o{display:flex;align-items:center;width:100%;height:36px;padding:0 8px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
 .qn-o:hover{background:rgba(0,0,0,.05)}
 .qn-o.on{background:rgba(16,90,255,.08);color:#105aff;font-weight:500}
-.qn-empty{padding:16px 0!important;color:#b4b4b4!important}
+.qn-empty{padding:16px 0!important;color:#777!important}
 .qn-foot{padding:4px 24px 24px;text-align:center}
 .qn-self{padding:4px 6px;border:0;background:none;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.25px;color:#777;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .qn-self:hover{color:#333}
@@ -175,7 +175,7 @@
     const draw = () => {
       const t = norm(q.value), all = roster().filter(p => !t || norm(p.name).includes(t) || norm(p.team).includes(t));
       all.sort((a, b) => (a.team || '￿').localeCompare(b.team || '￿', 'ko') || a.name.localeCompare(b.name, 'ko'));
-      if(!all.length){ list.innerHTML = '<p class="qn-empty">' + (t ? '검색 결과가 없어요.' : '아직 등록된 이름이 없어요.') + '</p>'; return; }
+      if(!all.length){ list.innerHTML = '<p class="qn-empty">' + (t ? '검색 결과가 없습니다.' : '아직 등록된 이름이 없어요.') + '</p>'; return; }
       let html = '', last = null;
       all.forEach(p => {
         if(p.team !== last){ html += '<div class="qn-g">' + esc(p.team || '팀 미입력') + '</div>'; last = p.team; }
