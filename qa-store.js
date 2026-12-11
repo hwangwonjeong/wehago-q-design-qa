@@ -65,7 +65,9 @@
 .qn-clr img{width:15px;height:15px;display:block}
 .qn-row{display:flex;justify-content:center;gap:4px;padding:12px 24px 24px}
 .qn-row button{height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;border:1px solid #b4b4b4;background:#fff;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.5px;color:#333;cursor:pointer}
-.qn-row button.ok{background:#105aff;border-color:#105aff;color:#fff;font-weight:700}`;
+.qn-row button.ok{background:#105aff;border-color:#105aff;color:#fff;font-weight:700}
+.qn-row button:hover{border-color:#4a4a4a}
+.qn-row button.ok:hover{background:#0943c6;border-color:#0943c6}`;
   document.head.appendChild(css);
 
   const chip = document.createElement('button');
