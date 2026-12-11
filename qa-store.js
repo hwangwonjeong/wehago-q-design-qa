@@ -115,8 +115,8 @@
 .qn-ddb svg{flex:none;width:12px;height:12px;color:#777;transform:rotate(180deg)}
 .qn-ddb[aria-expanded="true"]{border-color:#4a4a4a}
 .qn-ddb[aria-expanded="true"] svg{transform:none}
-.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:168px;overflow-y:auto;padding:4px 0;border:1px solid #4a4a4a;border-radius:6px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
-.qn-ddm button{display:flex;align-items:center;gap:6px;width:100%;height:32px;padding:0 8px;border:0;border-radius:0;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
+.qn-ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:168px;overflow-y:auto;padding:4px;border:1px solid #4a4a4a;border-radius:6px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.qn-ddm button{display:flex;align-items:center;gap:6px;width:100%;height:32px;padding:0 6px;border:0;border-radius:4px;background:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.25px;color:#333;text-align:left;cursor:pointer}
 .qn-ddm button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qn-ddm button:hover{background:rgba(0,0,0,.05)}
 .qn-ddm button.on{color:#105aff}
