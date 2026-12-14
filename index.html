@@ -97,6 +97,9 @@
 @media (max-width:560px){.proc .gs-pair{grid-template-columns:1fr}}
 .proc .gs-fig figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
 .proc .gs-step kbd{display:inline-block;padding:0 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--card);font:inherit;font-size:13px;line-height:20px;color:var(--fg)}
+.proc .gs-ref{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#F7F8FA;font-size:14px;line-height:1.6}
+.proc .gs-ref+.gs-pair{max-width:440px}
+.proc .gs-ref b{margin-right:6px;color:var(--fg)}
 .proc .gs-cmd{margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#F7F8FA;border:1px solid var(--line);overflow-x:auto;font-size:13px;line-height:1.5}
 .proc .gs-cmd.has-copy{position:relative;padding-right:44px}
 .proc .gs-copy{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer}
@@ -715,14 +718,15 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <p class="lead">캡처에 표시된 번호로 수정 위치를 찾고, 같은 번호의 카드에서 수정 내용을 확인합니다.<br>카드의 값은 <b>개발 현재값 → 디자인 기준값</b> 순서로 표시합니다.</p>
 
     <details class="gs">
-      <summary><b>처음 시작하기</b><span>검수 환경 준비 · 처음 한 번만</span></summary>
+      <summary><b>검수 환경 준비</b><span>처음 검수하는 담당자용</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
           <li>Apple ID — Xcode를 받을 때 필요해요</li>
-          <li>시뮬레이터용 앱 파일 — 개발 담당자에게 요청해요</li>
+          <li>개발팀에서 받은 iOS 시뮬레이터용 빌드(.tar.gz)</li>
           <li>Figma 파일 보기 권한</li>
           <li>Claude 데스크톱 앱 (Code 탭)</li>
+          <li>검수 문서 저장소 접근 권한 — 검수 문서 담당자에게 요청해요</li>
         </ul></div>
 
         <div class="gs-step"><span class="gs-n">1</span><div>
@@ -739,7 +743,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 
         <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>검수용 기기 만들기 — iPhone 13 mini</h4>
-          <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있어요.</p>
+          <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있어요.<br>Device Hub 목록에 iPhone 13 mini가 이미 있으면 아래 1~2번은 건너뛰고 바로 열어서 선택해요.</p>
           <ol class="gs-do">
             <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 열어요.</li>
             <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요. 처음 한 번만 하면 돼요.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
@@ -765,37 +769,30 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
 
         <div class="gs-step"><span class="gs-n">4</span><div>
-          <h4>화면 하나의 Figma 링크 복사 — Copy link to selection</h4>
-          <p>특정 화면을 검수할 때는 그 화면 프레임 링크를 전달해요.</p>
+          <h4>검수할 Figma 프레임 링크 복사</h4>
+          <p>검수할 화면의 프레임 링크를 복사해서 Claude에게 전달해요.</p>
           <ol class="gs-do">
             <li>Figma에서 검수할 화면 프레임을 선택해요. 프레임 이름을 누르면 프레임 전체가 선택돼요.</li>
             <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 눌러요.</li>
             <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 거예요.</li>
           </ol>
           <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
-        </div></div>
-
-        <div class="gs-step"><span class="gs-n">5</span><div>
-          <h4>Figma 파일 전체 링크 복사 — Share</h4>
-          <p>여러 화면을 한꺼번에 검수하거나 파일 전체를 전달할 때 써요.</p>
-          <ol class="gs-do">
-            <li>Figma 오른쪽 위 <span class="path">Share</span>를 눌러요.</li>
-            <li>창 오른쪽 위 <span class="path">Copy link</span>를 눌러요.</li>
-          </ol>
-          <p class="gs-tip">링크를 받는 사람에게 파일 보기 권한이 있어야 열려요.</p>
+          <p class="gs-ref"><b>참고 · 파일 전체 링크</b> 여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사해요. 받는 사람에게 파일 보기 권한이 있어야 열려요.</p>
           <div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div>
         </div></div>
-
-        <div class="gs-step"><span class="gs-n">6</span><div>
+        <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
-          <p>시뮬레이터에 앱을 띄워 둔 상태에서 Claude 데스크톱 앱 Code 탭에 요청해요. 어느 화면인지와 Figma 링크를 함께 적어요.</p>
-          <blockquote class="msg">WEHAGO Q 디자인 검수 문서에 [메뉴 › 화면 이름] 화면을 추가해줘. iPhone 13 mini 시뮬레이터에서 화면을 열어 캡처하고, 아래 Figma 프레임과 비교해서 색·간격·크기·폰트·생김새 같은 디자인 차이만 카드로 넣어줘.<br>Figma: (4번에서 복사한 링크)</blockquote>
+          <ol class="gs-do">
+            <li>Claude 데스크톱 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열어요. 처음이면 담당자에게 받은 저장소 주소로 내려받은 뒤 그 폴더를 골라요.</li>
+            <li>시뮬레이터에 앱을 띄워 둔 상태에서, 어느 화면인지와 Figma 링크를 적어 요청해요. 특정 상태에서만 보이는 화면이면 그 조건도 한 줄 적어요.</li>
+          </ol>
+          <blockquote class="msg">WEHAGO Q 디자인 검수 문서에 [메뉴 › 화면 이름] 화면을 추가해줘. iPhone 13 mini 시뮬레이터에서 화면을 열어 캡처하고, 아래 Figma 프레임과 비교해서 색·간격·크기·폰트·생김새 같은 디자인 차이만 카드로 넣어줘.<br>Figma: (4번에서 복사한 링크)<br>화면 상태: (필요할 때만) 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</blockquote>
           <p class="gs-tip">Claude는 화면 이동만 하고, 저장·신청·연결 같은 실제 처리 버튼은 누르지 않아요. 로그인이 풀리면 직접 다시 로그인해 주세요.</p>
         </div></div>
 
-        <div class="gs-step"><span class="gs-n">7</span><div>
+        <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>검수 문서에서 새로 추가된 카드를 확인하고, 문서 링크를 개발자에게 전달해요. 이후 과정은 아래 <b>검수 절차</b>를 따라요.</p>
+          <p>Claude가 카드를 추가하고 검수 문서에 배포하면, 문서에서 새 카드를 확인해요. 고칠 내용은 같은 대화에서 요청해요.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후 과정은 아래 <b>검수 절차</b>를 따라요.</p>
         </div></div>
       </div>
     </details>
@@ -825,7 +822,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
       <div class="crit">
         <h3 class="crit-t">검수 기준</h3>
         <h4>측정 기준</h4>
-        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.5)에서 캡처합니다. 캡처 날짜와 빌드는 각 검수 화면 상단에 표시합니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 등 데이터 차이는 검수 범위에서 제외합니다.</li></ul>
+        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 검수 화면 상단에 표시합니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 등 데이터 차이는 검수 범위에서 제외합니다.</li></ul>
         <h4>카드 작성</h4>
         <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에, 특정 계정이나 화면 상태에서만 보이는 경우에는 해당 조건을 위치란에 적습니다.</li></ul>
         <h4>검수 제한 및 메뉴 상태</h4>
