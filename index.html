@@ -745,7 +745,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="proc-t">디자인 검수 가이드</h2>
-    <ul class="who-l"><li><b>개발자</b> · 검수 카드에서 수정 사항을 확인하고, 빌드에 반영한 뒤 ‘반영 완료’를 선택해요.</li><li><b>검수 담당자</b> · 처음 검수한다면 ‘처음 시작하기’를 펼쳐 주세요. 환경이 준비됐다면 ‘검수 절차’부터 보면 돼요.</li></ul>
+    <ul class="who-l"><li><b>개발자</b><span>검수 카드에서 수정 사항을 확인하고, 빌드에 반영한 뒤 ‘반영 완료’를 선택해요.</span></li><li><b>검수 담당자</b><span>처음 검수한다면 ‘처음 시작하기’를 펼쳐 주세요. 환경이 준비됐다면 ‘검수 절차’부터 보면 돼요.</span></li></ul>
     <details class="gs" id="g-prep">
       <summary><b>처음 시작하기</b><span>환경 설정부터 첫 검수까지</span></summary>
       <div class="gs-in">
@@ -7065,6 +7065,20 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc ul.f3-res .r-ok{color:var(--green);background:color-mix(in srgb,var(--green) 10%,#fff)}
 .proc ul.f3-res .r-ng{color:var(--red);background:color-mix(in srgb,var(--red) 8%,#fff)}
 @media (max-width:720px){.proc ol.flow3{grid-template-columns:1fr;gap:22px}.proc ol.flow3>li+li::before{left:50%;top:-15px;transform:translateX(-50%) rotate(135deg)}}
+/* 피드백 반영: 카드 높이 풀기·번호+제목 한 줄, 참고 접기 가볍게, 역할 안내 정렬 */
+.proc ol.flow3{align-items:start}
+.proc ol.flow3>li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:12px;align-content:start}
+.proc ol.flow3>li>*:not(.f3-n):not(h4){grid-column:1/-1}
+.proc ol.flow3 h4{margin:0;align-self:center}
+.proc ol.flow3>li+li::before{top:40px}
+.proc ul.f3-res{margin:0}
+@media (max-width:720px){.proc ol.flow3>li+li::before{top:-15px}}
+.proc .g-folds details.crit{margin:0;padding:0 18px;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
+.proc .g-folds details.crit>summary.crit-t{min-height:50px;margin:0 -18px;padding:0 18px;font-size:16px;font-weight:700;color:var(--fg);box-sizing:border-box}
+.proc .g-folds details.crit[open]{padding-bottom:18px}
+.proc .g-folds details.crit[open]>summary.crit-t{margin-bottom:4px;border-bottom:1px solid var(--line)}
+.proc .who-l li{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:baseline}
+.proc .who-l li>b{white-space:nowrap}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
 </style>
