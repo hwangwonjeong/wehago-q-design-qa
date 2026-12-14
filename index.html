@@ -97,6 +97,8 @@
 @media (max-width:560px){.proc .gs-pair{grid-template-columns:1fr}}
 .proc .gs-fig figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
 .proc .gs-step kbd{display:inline-block;padding:0 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--card);font:inherit;font-size:13px;line-height:20px;color:var(--fg)}
+.proc .gs-cmd{margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#F7F8FA;border:1px solid var(--line);overflow-x:auto;font-size:13px;line-height:1.5}
+.proc .gs-cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg)}
 .proc .gs-step .path{font-weight:700;color:var(--fg)}
 </style>
 </head><body>
@@ -734,19 +736,20 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <h4>검수용 기기 만들기 — iPhone 13 mini</h4>
           <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있어요.</p>
           <ol class="gs-do">
-            <li>Xcode 메뉴 <span class="path">Window › Devices and Simulators</span>를 열어요.</li>
-            <li><span class="path">Simulators</span> 탭 왼쪽 아래 <kbd>+</kbd>를 눌러요.</li>
-            <li>Device Type에서 <span class="path">iPhone 13 mini</span>를 고르고 Create를 눌러요.</li>
-            <li>Xcode 메뉴 <span class="path">Open Developer Tool › Simulator</span>로 시뮬레이터를 열고, <span class="path">File › Open Simulator</span>에서 iPhone 13 mini를 골라요.</li>
+            <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 열어요.</li>
+            <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요. 처음 한 번만 하면 돼요.<pre class="gs-cmd"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code></pre></li>
+            <li>Xcode 메뉴 <span class="path">Xcode › Open Developer Tool › Device Hub</span>를 열어요.</li>
+            <li>Device Hub에서 <span class="path">iPhone 13 mini</span>를 선택해 켜요.</li>
           </ol>
-          <figure class="gs-fig"><div class="gs-slot">스크린샷 추가 예정<br>Devices and Simulators에서 iPhone 13 mini 추가하는 화면</div></figure>
+          <p class="gs-tip">Xcode 27부터는 Simulator 앱 대신 Device Hub에서 시뮬레이터를 열어요.</p>
+          <figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg" width="1014" height="746" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Xcode › Open Developer Tool › Device Hub</figcaption></figure>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
             <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풀어요. <span class="path">WEHAGOQ.app</span>이 생겨요.</li>
-            <li><span class="path">WEHAGOQ.app</span>을 시뮬레이터 화면 위로 끌어다 놓아요. 파일이 커서 설치에 몇 분 걸려요.</li>
+            <li><span class="path">WEHAGOQ.app</span>을 Device Hub의 iPhone 13 mini 화면 위로 끌어다 놓아요. 파일이 커서 설치에 몇 분 걸려요.</li>
             <li>홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인해요.</li>
           </ol>
           <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력해요. Claude에게 계정 정보를 알려주지 않아요.<br>새 빌드를 받으면 같은 방법으로 다시 끌어다 놓으면 돼요.</p>
