@@ -71,6 +71,8 @@
   .side-guide:hover svg{color:var(--fg)}
 }
 </style><style id="gs-css">
+.proc details.gs+details.gs{margin-top:10px}
+.proc details.gs#g-fix>.gs-in>ol{margin-top:16px}
 .proc details.gs{margin:28px 0 0;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
 .proc details.gs>summary{display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;list-style:none}
 .proc details.gs>summary::-webkit-details-marker{display:none}
@@ -745,7 +747,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <h2 id="proc-t">디자인 검수 가이드</h2>
     <p class="lead">캡처에 표시된 번호로 수정 위치를 찾고, 같은 번호의 카드에서 수정 내용을 확인합니다.<br>카드의 값은 <b>개발 현재값 → 디자인 기준값</b> 순서로 표시합니다.</p>
     <details class="gs" id="g-prep">
-      <summary><b>① 처음 준비</b><span>처음 한 번만 · 눌러서 펼치기</span></summary>
+      <summary><b>① 처음 준비</b><span>Xcode·시뮬레이터·앱 설치 · 처음 한 번만</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
@@ -791,8 +793,9 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
       </div>
     </details>
-    <h3 class="sec" id="g-req">② 검수 요청</h3>
-    <div class="gs-req">
+    <details class="gs" id="g-req">
+      <summary><b>② 검수 요청</b><span>Figma 링크를 복사해 Claude에게 요청</span></summary>
+      <div class="gs-in gs-req">
         <div class="gs-step"><span class="gs-n">1</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
           <ol class="gs-do">
@@ -813,8 +816,10 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>③ 수정·반영 확인</b>으로 넘어갑니다.</p>
         </div></div>
     </div>
-
-    <h3 class="sec" id="g-fix">③ 수정·반영 확인</h3>
+    </details>
+    <details class="gs" id="g-fix">
+      <summary><b>③ 수정·반영 확인</b><span>개발자 반영 → 정기 확인</span></summary>
+      <div class="gs-in">
     <ol>
       <li class="st"><span class="sn">1</span><div>
         <h3>수정 및 배포</h3>
@@ -831,6 +836,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <p class="note">화면 상태가 달라 비교하기 어려우면 Claude가 사유를 기록하고, 검수 담당자가 확인합니다.</p>
       </div></li>
     </ol>
+      </div>
+    </details>
     <h3 class="sec">검수 내역 사용법</h3>
     <ul class="use-l"><li><b>진행 현황</b> — 검수 내역 위쪽에서 <span class="ex">수정 필요 N건</span> <span class="ex">보류 N건</span>을 볼 수 있고, 탭으로 상태별 카드만 모아 볼 수 있습니다.</li><li><b>반영 완료</b> — 반영한 카드에서 누구나 <span class="ex">반영 완료</span>를 선택할 수 있습니다. 다시 누르면 취소됩니다.</li><li><b>수정 필요</b> — 정기 반영 확인에서 차이가 남은 카드는 수정 필요로 돌아오고, 남은 차이가 캡처 위치에 코멘트로 달립니다.</li><li><b>보류</b> — 수정이 어려운 항목은 카드에서 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.</li><li><b>코멘트</b> — 오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처에서 확인이 필요한 위치를 누르면 코멘트를 남길 수 있습니다. 답글로 이어서 이야기하고, 끝나면 <span class="ex">해결</span>을 누릅니다.</li><li><b>코멘트 보기</b> — <span class="ex">미해결</span>은 열린 코멘트만, <span class="ex">전체</span>는 해결된 코멘트까지, <span class="ex">숨김</span>은 코멘트 없이 화면만 보여 줍니다.</li></ul>
       <details class="crit">
