@@ -761,15 +761,15 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <ol class="tl3">
       <li class="st"><span class="sn">1</span><div>
         <h3>최초 검수</h3>
-        <ul class="role"><li><b class="rn">Claude</b><div>개발 화면을 캡처해 Figma와 비교한 뒤 검수 카드를 작성합니다.</div></li><li><b class="rn">검수 담당자</b><div>카드를 검토하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
+        <ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교한 뒤 검수 카드를 작성합니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 검토하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
       </div></li>
       <li class="st"><span class="sn">2</span><div>
         <h3>수정 및 반영</h3>
-        <ul class="role"><li><b class="rn">개발자</b><div>수정 사항이 검수용 빌드에 반영되면 카드에서 ‘반영 완료’를 선택합니다. 반영이 어려운 경우 ‘보류’를 선택하고 사유를 입력합니다.</div></li></ul>
+        <ul class="role"><li><span class="who">개발자</span><div>수정 사항이 검수용 빌드에 반영되면 카드에서 ‘반영 완료’를 선택합니다. 반영이 어려운 경우 ‘보류’를 선택하고 사유를 입력합니다.</div></li></ul>
       </div></li>
       <li class="st"><span class="sn">3</span><div>
         <h3>재검수</h3>
-        <ul class="role"><li><b class="rn">검수 담당자</b><div>Claude에 재검수를 요청합니다.</div></li><li><b class="rn">Claude</b><div>‘반영 완료’로 표시된 항목을 최신 빌드에서 다시 확인합니다. 디자인 기준을 충족하면 ‘검수 완료’로 처리합니다. 차이가 남으면 ‘수정 필요’로 되돌리고, 남은 차이를 캡처의 해당 위치에 코멘트로 남깁니다.</div></li></ul>
+        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div>‘반영 완료’로 표시된 항목을 최신 빌드에서 다시 확인합니다. 디자인 기준을 충족하면 ‘검수 완료’로 처리합니다. 차이가 남으면 ‘수정 필요’로 되돌리고, 남은 차이를 캡처의 해당 위치에 코멘트로 남깁니다.</div></li></ul>
       </div></li>
     </ol>
 
@@ -7181,7 +7181,8 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc ol.tl3 li.st:not(:last-child)::before{left:13px;top:34px;background:var(--g-line)}
 .proc ol.tl3 h3{margin:2px 0 0;font-size:17px;font-weight:600;color:var(--g-ink)}
 .proc ol.tl3 ul.role{margin-top:8px}
-.proc ol.tl3 ul.role>li{grid-template-columns:88px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.6}
+.proc ol.tl3 ul.role>li{grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:15px;line-height:1.6}
+.proc ol.tl3 ul.role .who{margin:2px 0 0}
 .proc ol.tl3 ul.role>li+li{margin-top:4px}
 .proc ol.tl3 .rn{font-weight:600;color:var(--g-ink)}
 .proc ol.tl3 ul.role div{color:var(--g-ink2)}
@@ -7201,7 +7202,7 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc .gf .crit-tb{border:1px solid var(--g-line);background:#fff}
 .proc .gf .crit-tb th,.proc .gf .crit-tb td{border-bottom:1px solid var(--g-line)}
 .proc .gf .crit-tb tbody tr:last-child>*{border-bottom:0}
-.proc .gs-step h4{font-size:16px;font-weight:600;color:var(--g-ink)}
+.proc .gf .gs-step h4{margin:1px 0 0;font-size:16px;line-height:24px;font-weight:600;color:var(--g-ink)}
 .proc .gs-step p,.proc .gs-step ol.gs-do{color:var(--g-ink2)}
 .proc .gs-n{width:26px;height:26px;font-size:13px;background:var(--g-ink);color:#fff}
 .proc .gs-need,.proc .gs-cmd:not(.pr){background:#f5f6f8;border:0;border-radius:10px}
@@ -7215,7 +7216,7 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc .faq summary{min-height:54px;padding:12px 0;box-sizing:border-box;font-size:15px;font-weight:500;color:var(--g-ink)}
 .proc .faq p{margin:-2px 0 16px;color:var(--g-ink2)}
 @media (max-width:560px){
-  .proc .who-l li,.proc ol.tl3 ul.role>li{grid-template-columns:1fr;gap:0}
+  .proc .who-l li{grid-template-columns:1fr;gap:0}
   .proc dl.use-g{grid-template-columns:1fr}
   .proc dl.use-g dt{padding-bottom:0}
   .proc dl.use-g dd{padding-top:2px}
