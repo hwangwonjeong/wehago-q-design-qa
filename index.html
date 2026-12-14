@@ -109,6 +109,34 @@
 .proc .gs-cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg)}
 .proc .gs-step .path{font-weight:700;color:var(--fg)}
 </style>
+<style id="gs2-css">
+.proc .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
+.proc .flow button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:18px;background:var(--card);font:inherit;font-size:14px;font-weight:600;color:var(--fg);cursor:pointer}
+.proc .flow button:hover{border-color:var(--mute)}
+.proc .flow button b{color:#105AFF}
+.proc .flow button small{font-size:12px;font-weight:400;color:var(--mute)}
+.proc .flow-ar{color:var(--mute);font-size:14px}
+.proc .gs-req{margin-top:4px}
+.proc .gs-req .gs-step:first-child{margin-top:20px}
+.proc .gs-pair.eq{grid-template-columns:1fr 1fr}
+.proc details.gs-more{margin:14px 0 0;border-radius:10px;background:#F7F8FA}
+.proc details.gs-more>summary{padding:11px 14px;font-size:14px;font-weight:600;color:var(--fg);cursor:pointer}
+.proc details.gs-more>p{margin:0;padding:0 14px;font-size:14px;line-height:1.6}
+.proc details.gs-more>.gs-pair{padding:10px 14px 14px;max-width:440px}
+.proc details.crit>summary{cursor:pointer;list-style:none;display:flex;align-items:center;margin:0}
+.proc details.crit>summary::-webkit-details-marker{display:none}
+.proc details.crit>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.proc details.crit[open]>summary{margin-bottom:16px}
+.proc details.crit[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.proc .faq{margin-top:14px;border-top:1px solid var(--line)}
+.proc .faq details{border-bottom:1px solid var(--line)}
+.proc .faq summary,.proc details.gs-more>summary{list-style:none;display:flex;align-items:center}
+.proc .faq summary::-webkit-details-marker,.proc details.gs-more>summary::-webkit-details-marker{display:none}
+.proc .faq summary::after,.proc details.gs-more>summary::after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.proc .faq details[open]>summary::after,.proc details.gs-more[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.proc .faq summary{padding:14px 2px;font-size:15px;font-weight:600;color:var(--fg);cursor:pointer}
+.proc .faq p{margin:0 0 14px;padding:0 2px;font-size:15px;line-height:1.6;color:var(--body)}
+</style>
 </head><body>
 <title>WEHAGO Q 디자인 검수</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -717,7 +745,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <h2 id="proc-t">디자인 검수 가이드</h2>
     <p class="lead">캡처에 표시된 번호로 수정 위치를 찾고, 같은 번호의 카드에서 수정 내용을 확인합니다.<br>카드의 값은 <b>개발 현재값 → 디자인 기준값</b> 순서로 표시합니다.</p>
 
-    <details class="gs">
+    <div class="flow" role="navigation" aria-label="검수 흐름"><button type="button" data-go="g-prep"><b>①</b> 처음 준비<small>한 번만</small></button><span class="flow-ar" aria-hidden="true">→</span><button type="button" data-go="g-req"><b>②</b> 검수 요청</button><span class="flow-ar" aria-hidden="true">→</span><button type="button" data-go="g-fix"><b>③</b> 반영 확인</button></div>
+    <details class="gs" id="g-prep">
       <summary><b>검수 환경 준비</b><span>처음 검수하는 담당자용</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
@@ -731,73 +760,66 @@ body.cm-hide .shot .cm-pin{display:none!important}
 
         <div class="gs-step"><span class="gs-n">1</span><div>
           <h4>Xcode 설치</h4>
-          <p>시뮬레이터는 Xcode 안에 들어 있습니다. 앱보다 Xcode를 먼저 설치합니다.</p>
+          <p>시뮬레이터는 Xcode 안에 들어 있어 Xcode를 먼저 설치합니다.</p>
           <ol class="gs-do">
             <li><a href="https://apps.apple.com/kr/app/xcode/id497799835?mt=12" target="_blank" rel="noopener">Mac App Store의 Xcode</a>에서 받기를 누릅니다. 용량이 커서 오래 걸립니다.</li>
             <li>Xcode를 처음 실행하면 받을 플랫폼을 고르는 창이 뜹니다. <span class="path">iOS</span>를 선택하고 설치합니다.</li>
             <li>창을 닫았다면 <span class="path">Xcode › Settings › Components</span>에서 iOS를 받습니다.</li>
           </ol>
-          <p class="gs-tip">App Store에서 “이 Mac과 호환되지 않음”이 뜨면 macOS 버전이 낮은 것입니다. macOS를 업데이트하거나, Apple 개발자 사이트 다운로드 페이지에서 내 macOS에 맞는 이전 버전을 받습니다.</p>
           <figure class="gs-fig"><img src="img/gs-xcode-components.jpg?v=3" width="1200" height="788" alt="Xcode Settings의 Components 화면, Platform Support에서 iOS 항목 강조" loading="lazy" style="max-width:100%;border-radius:2.9%/4.4%"><figcaption>Xcode › Settings › Components — iOS 옆에 Get이 있으면 눌러 받습니다. 용량만 보이면 이미 설치된 상태입니다.</figcaption></figure>
         </div></div>
-
         <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>검수용 기기 만들기 — iPhone 13 mini</h4>
-          <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있습니다.<br>Device Hub 목록에 iPhone 13 mini가 이미 있으면 아래 1~2번은 건너뛰고 바로 열어서 선택합니다.</p>
+          <p>Figma 프레임과 폭(375)이 같은 iPhone 13 mini로 검수합니다. 목록에 이미 있으면 1~2번은 건너뜁니다.</p>
           <ol class="gs-do">
             <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 엽니다.</li>
-            <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다. 처음 한 번만 하면 됩니다.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
-            <li>Xcode 메뉴 <span class="path">Xcode › Open Developer Tool › Device Hub</span>를 엽니다.</li>
-            <li>Device Hub 왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 뜹니다.</li>
+            <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
+            <li><span class="path">Xcode › Open Developer Tool › Device Hub</span>를 엽니다.</li>
+            <li>왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 뜹니다.</li>
           </ol>
           <p class="gs-tip">Xcode 27부터는 Simulator 앱 대신 Device Hub에서 시뮬레이터를 엽니다.</p>
-          <figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg?v=2" width="1102" height="768" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Xcode › Open Developer Tool › Device Hub</figcaption></figure>
-          <figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub — 왼쪽에서 iPhone 13 mini를 선택하면 오른쪽에 기기 화면이 뜹니다</figcaption></figure>
+          <div class="gs-pair eq"><figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg?v=2" width="1102" height="768" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Xcode › Open Developer Tool › Device Hub</figcaption></figure><figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub — 왼쪽에서 iPhone 13 mini를 선택하면 오른쪽에 기기 화면이 뜹니다</figcaption></figure></div>
         </div></div>
-
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
-            <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풉니다. <span class="path">WEHAGOQ.app</span>이 생깁니다. Downloads 폴더에 두면 편합니다.</li>
-            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어갑니다.</li>
-            <li>파일이 커서 설치에 몇 분 걸립니다. 터미널에 다시 입력 줄이 나오면 끝난 것입니다.</li>
-            <li>iPhone 13 mini 홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인합니다.</li>
+            <li>받은 빌드(.tar.gz)를 더블클릭해 압축을 풉니다. <span class="path">WEHAGOQ.app</span>은 Downloads 폴더에 둡니다.</li>
+            <li>iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력하고 앱 파일을 터미널 창에 끌어다 놓습니다.</li>
+            <li>몇 분 뒤 터미널에 입력 줄이 다시 나오면 설치가 끝난 것입니다.</li>
+            <li>홈 화면의 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인합니다.</li>
           </ol>
-          <p class="gs-tip">.app 파일을 더블클릭하거나 Device Hub 창에 끌어다 놓으면 “이 Mac에서 지원되지 않기 때문에 열 수 없습니다”가 뜹니다. 시뮬레이터 전용 앱이라 Mac에서 바로 열 수 없어서 그렇습니다. 꼭 위 명령으로 설치합니다.</p>
-          <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력합니다. Claude에게 계정 정보를 알려주지 않습니다.<br>새 빌드를 받으면 같은 명령으로 다시 설치하면 됩니다.</p>
+          <p>새 빌드를 받으면 같은 명령으로 다시 설치합니다.</p>
           <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 뜹니다</figcaption></figure>
         </div></div>
-
-        <div class="gs-step"><span class="gs-n">4</span><div>
+      </div>
+    </details>
+    <h3 class="sec" id="g-req">검수 요청</h3>
+    <div class="gs-req">
+        <div class="gs-step"><span class="gs-n">1</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
-          <p>검수할 화면의 프레임 링크를 복사해서 Claude에게 전달합니다.</p>
           <ol class="gs-do">
             <li>Figma에서 검수할 화면 프레임을 선택합니다. 프레임 이름을 누르면 프레임 전체가 선택됩니다.</li>
             <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 누릅니다.</li>
             <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 것입니다.</li>
           </ol>
           <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
-          <p class="gs-ref"><b>참고 · 파일 전체 링크</b> 여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사합니다. 받는 사람에게 파일 보기 권한이 있어야 열립니다.</p>
-          <div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div>
+          <details class="gs-more"><summary>파일 전체 링크가 필요할 때</summary><p>여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사합니다. 받는 사람에게 파일 보기 권한이 있어야 열립니다.</p><div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div></details>
         </div></div>
-        <div class="gs-step"><span class="gs-n">5</span><div>
+        <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>Claude에게 검수 요청</h4>
           <ol class="gs-do">
             <li>Claude 데스크톱 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 엽니다. 처음이면 담당자에게 받은 저장소 주소로 내려받은 뒤 그 폴더를 고릅니다.</li>
-            <li>시뮬레이터에 앱을 띄워 둔 상태에서, 어느 화면인지와 Figma 링크를 적어 요청합니다. 특정 상태에서만 보이는 화면이면 그 조건도 한 줄 적습니다.</li>
+            <li>시뮬레이터에 앱을 띄워 둔 상태에서 화면과 Figma 링크를 적어 요청합니다. 특정 상태에서만 보이는 화면이면 그 조건도 적습니다.</li>
           </ol>
           <blockquote class="msg">WEHAGO Q 디자인 검수 문서에 [메뉴 › 화면 이름] 화면을 추가해줘. iPhone 13 mini 시뮬레이터에서 화면을 열어 캡처하고, 아래 Figma 프레임과 비교해서 색·간격·크기·폰트·생김새 같은 디자인 차이만 카드로 넣어줘.<br>Figma: (4번에서 복사한 링크)<br>화면 상태: (필요할 때만) 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</blockquote>
-          <p class="gs-tip">요청하면 Claude 앱 오른쪽에 iOS 시뮬레이터 패널이 자동으로 열립니다. 처음에는 접근 허용 창이 뜨니 허용합니다. Claude가 조작하는 화면을 이 패널에서 볼 수 있고, 로그인이 필요하면 여기서 직접 입력합니다.</p>
-          <p class="gs-tip">Claude는 화면 이동만 하고, 저장·신청·연결 같은 실제 처리 버튼은 누르지 않습니다. 로그인이 풀리면 직접 다시 로그인합니다.</p>
         </div></div>
-
-        <div class="gs-step"><span class="gs-n">6</span><div>
+        <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>Claude가 카드를 추가하고 검수 문서에 배포하면, 문서에서 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후 과정은 아래 <b>검수 절차</b>를 따릅니다.</p>
+          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>검수 절차</b>를 따릅니다.</p>
         </div></div>
-      </div>
-    </details>
-    <h3 class="sec">검수 절차</h3>
+    </div>
+
+    <h3 class="sec" id="g-fix">검수 절차</h3>
     <ol>
       <li class="st"><span class="sn">1</span><div>
         <h3>최초 검수</h3>
@@ -820,8 +842,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
     </ol>
     <h3 class="sec">검수 내역 사용법</h3>
     <ul class="use-l"><li><b>진행 현황</b> — 검수 내역 위쪽에서 <span class="ex">수정 필요 N건</span> <span class="ex">보류 N건</span>을 볼 수 있고, 탭으로 상태별 카드만 모아 볼 수 있습니다.</li><li><b>반영 완료</b> — 반영한 카드에서 누구나 <span class="ex">반영 완료</span>를 선택할 수 있습니다. 다시 누르면 취소됩니다.</li><li><b>수정 필요</b> — 정기 반영 확인에서 차이가 남은 카드는 수정 필요로 돌아오고, 남은 차이가 캡처 위치에 코멘트로 달립니다.</li><li><b>보류</b> — 수정이 어려운 항목은 카드에서 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.</li><li><b>코멘트</b> — 오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처에서 확인이 필요한 위치를 누르면 코멘트를 남길 수 있습니다. 답글로 이어서 이야기하고, 끝나면 <span class="ex">해결</span>을 누릅니다.</li><li><b>코멘트 보기</b> — <span class="ex">미해결</span>은 열린 코멘트만, <span class="ex">전체</span>는 해결된 코멘트까지, <span class="ex">숨김</span>은 코멘트 없이 화면만 보여 줍니다.</li></ul>
-      <div class="crit">
-        <h3 class="crit-t">검수 기준</h3>
+      <details class="crit">
+        <summary class="crit-t">검수 기준</summary>
         <h4>측정 기준</h4>
         <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 검수 화면 상단에 표시합니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 등 데이터 차이는 검수 범위에서 제외합니다.</li></ul>
         <h4>카드 작성</h4>
@@ -830,6 +852,13 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>자동 검수 중에는 신청·연결·탈퇴 등 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
         <p class="crit-p">왼쪽 목록에서 회색으로 표시된 메뉴의 상태입니다.</p>
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
+      </details>
+      <h3 class="sec">문제가 생기면</h3>
+      <div class="faq">
+        <details><summary>Xcode가 설치되지 않아요 (“이 Mac과 호환되지 않음”)</summary><p>macOS 버전이 낮은 것입니다. macOS를 업데이트하거나, <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트 다운로드 페이지</a>에서 내 macOS에 맞는 이전 버전을 받습니다. Apple ID로 로그인해야 합니다.</p></details>
+        <details><summary>앱을 열면 “지원되지 않기 때문에 열 수 없습니다”가 떠요</summary><p>시뮬레이터 전용 앱이라 더블클릭하거나 Device Hub에 끌어다 놓으면 열리지 않습니다. 처음 준비 3단계의 터미널 명령으로 설치합니다.</p></details>
+        <details><summary>시뮬레이터 접근 허용 창이 떠요</summary><p>검수를 요청하면 Claude 앱 오른쪽에 iOS 시뮬레이터 패널이 자동으로 열립니다. 처음에는 접근 허용 창이 뜨니 허용합니다. Claude가 조작하는 화면을 이 패널에서 볼 수 있습니다.</p></details>
+        <details><summary>검수 중에 로그인이 풀렸어요</summary><p>iOS 시뮬레이터 패널에서 직접 다시 로그인한 뒤, Claude에게 이어서 진행해 달라고 요청합니다. 계정 정보는 Claude에게 알려주지 않습니다.</p></details>
       </div>
   </div></div>
 </div>
@@ -6970,5 +6999,8 @@ b.addEventListener('click',()=>{const c=b.parentElement.querySelector('code'), t
 const done=()=>{b.innerHTML=ok;b.classList.add('ok');b.title='복사됨';setTimeout(()=>{b.innerHTML=ico;b.classList.remove('ok');b.title='복사';},1500);};
 const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=false;try{k=document.execCommand('copy');}catch(e){} if(k){s.removeAllRanges();done();}};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel);}else sel();});});
+</script>
+<script>
+document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go); if(!el) return; if(el.tagName==='DETAILS') el.open=true; const ov=document.getElementById('proc-ov'); ov.scrollTop+=el.getBoundingClientRect().top-80;}));
 </script>
 </body></html>
