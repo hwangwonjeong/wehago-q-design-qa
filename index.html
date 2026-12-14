@@ -814,7 +814,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
       </div>
     </details>
-    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <p class="eb">PROCESS</p><h3 class="sec" id="g-fix">검수 절차</h3>
     <ol class="tl3">
       <li class="st"><span class="sn">1</span><div>
         <h3>최초 검수</h3>
@@ -849,7 +849,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
       </details>
     </div>
-    <h3 class="sec">검수 내역 사용법</h3>
+    <p class="eb">HOW TO USE</p><h3 class="sec">검수 내역 사용법</h3>
     <dl class="use-g">
       <dt>상태 필터</dt><dd>탭을 누르면 그 상태의 카드만 봅니다. 숫자는 블록(기본 화면, 케이스)별로 셉니다.</dd>
       <dt>이름 설정</dt><dd>오른쪽 위 <span class="ex">이름 설정</span>에서 정한 이름이 반영 완료·보류·코멘트에 표시됩니다.</dd>
@@ -859,7 +859,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
       <dt>코멘트 보기</dt><dd><span class="ex">미해결</span> 열린 코멘트만 · <span class="ex">전체</span> 해결된 것까지 · <span class="ex">숨김</span> 코멘트 끄기</dd>
     </dl>
 
-      <h3 class="sec">문제가 생기면</h3>
+      <p class="eb">FAQ</p><h3 class="sec">문제가 생기면</h3>
       <div class="faq">
         <details><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’이 떠요</summary><p>macOS가 이 Xcode의 요구 사항에 맞는지 확인합니다. 맞지 않으면 macOS를 업데이트하거나, <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 맞는 버전을 받습니다. 다운로드에는 Apple 계정 로그인이 필요합니다.</p></details>
         <details><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’가 떠요</summary><p>시뮬레이터용 앱이라 더블클릭으로는 열리지 않습니다. <b>처음 시작하기 3단계</b>의 터미널 명령으로 설치합니다.</p></details>
@@ -7124,6 +7124,17 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .faq details{padding:0 14px;margin:0 -14px;border-radius:12px;background:none;transition:background .15s}
 .proc .faq details:hover,.proc .faq details[open]{background:var(--t-sf2)}
 .proc .faq summary{padding:14px 0}
+/* NAS 가이드 톤: 흰 바탕, 섹션 사이 선 하나, 파란 번호, 회색 면은 펼침 메뉴만 */
+.proc{--n-ink:#0b0d10;--n-ink2:#4a5160;--n-mute:#8a90a0;--n-line:#e4e6eb;--n-accent:#0b5cff}
+.proc p.eb{margin:44px 0 0;padding-top:40px;border-top:1px solid var(--n-line);color:var(--n-accent);font-size:13px;font-weight:600;letter-spacing:.12em}
+.proc p.eb+h3.sec{margin-top:6px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--n-ink)}
+.proc ol.tl3 .sn,.proc .gs-n{background:var(--n-accent);color:#fff}
+.proc ol.tl3 h3{font-size:18px;font-weight:700;color:var(--n-ink)}
+.proc ol.tl3 ul.role div,.proc dl.use-g dd,.proc .faq p,.proc .who-l{color:var(--n-ink2)}
+.proc dl.use-g dt{color:var(--n-ink)}
+.proc .gs-step h4{font-size:17px;color:var(--n-ink)}
+.proc details.gs,.proc .g-folds details.crit{background:#f5f6f8}
+.proc .faq details:hover,.proc .faq details[open]{background:#f5f6f8}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
 </style>
