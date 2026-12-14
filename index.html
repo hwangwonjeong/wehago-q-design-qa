@@ -7115,6 +7115,15 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .faq p{margin:0 0 18px;padding:0;color:var(--t-body)}
 @media (max-width:560px){.proc dl.use-g dd{padding-top:0}}
 .proc dl.use-g .ex,.proc ol.tl3 .ex{background:#e9ecf0}
+/* 면은 펼침 메뉴(처음 시작하기·요청 예시·측정 기준)에만 */
+.proc .who-l{padding:0;border-radius:0;background:none}
+.proc dl.use-g{padding:0;border-radius:0;background:none}
+.proc dl.use-g dt,.proc dl.use-g dd{padding:8px 0}
+.proc dl.use-g .ex,.proc ol.tl3 .ex{background:var(--t-sf)}
+.proc .faq{gap:2px;margin-top:10px}
+.proc .faq details{padding:0 14px;margin:0 -14px;border-radius:12px;background:none;transition:background .15s}
+.proc .faq details:hover,.proc .faq details[open]{background:var(--t-sf2)}
+.proc .faq summary{padding:14px 0}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
 </style>
