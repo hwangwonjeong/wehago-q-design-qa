@@ -853,7 +853,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <dl class="use-g">
       <dt>상태 필터</dt><dd>탭을 누르면 그 상태의 카드만 봅니다. 숫자는 블록(기본 화면, 케이스)별로 셉니다.</dd>
       <dt>이름 설정</dt><dd>오른쪽 위 <span class="ex">이름 설정</span>에서 정한 이름이 반영 완료·보류·코멘트에 표시됩니다.</dd>
-      <dt>반영 완료 · 보류</dt><dd>카드에 마우스를 올리면 오른쪽 위에 <span class="ex">✓ 반영 완료</span> <span class="ex">‖ 보류</span> 버튼이 나옵니다. 다시 누르면 취소됩니다.</dd>
+      <dt>반영 완료 · 보류</dt><dd>카드에 마우스를 올리면 오른쪽 위에 <span class="ex ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.4 10.2l2.5 2.5 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>반영 완료</span> <span class="ex ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v6M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>보류</span> 버튼이 나옵니다. 다시 누르면 취소됩니다.</dd>
       <dt>보류 사유</dt><dd>보류를 누르면 사유를 적습니다. 적은 사유를 누르면 고칠 수 있습니다.</dd>
       <dt>코멘트</dt><dd>오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처를 누릅니다. 이야기가 끝나면 <span class="ex">해결</span>을 누릅니다.</dd>
       <dt>코멘트 보기</dt><dd><span class="ex">미해결</span> 열린 코멘트만 · <span class="ex">전체</span> 해결된 것까지 · <span class="ex">숨김</span> 코멘트 끄기</dd>
@@ -7126,6 +7126,8 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .faq summary{padding:14px 0}
 .proc ul.res.plain{list-style:disc;padding-left:18px;gap:2px}
 .proc ul.res.plain li{display:list-item}
+.proc .ex.ic{display:inline-flex;align-items:center;gap:4px;vertical-align:-3px}
+.proc .ex.ic svg{width:16px;height:16px;flex:none;color:#8a909b}
 /* NAS 가이드 톤: 흰 바탕, 섹션 사이 선 하나, 파란 번호, 회색 면은 펼침 메뉴만 */
 .proc{--n-ink:#0b0d10;--n-ink2:#4a5160;--n-mute:#8a90a0;--n-line:#e4e6eb;--n-accent:#0b5cff}
 .proc p.eb{margin:44px 0 0;padding-top:40px;border-top:1px solid var(--n-line);color:var(--n-accent);font-size:13px;font-weight:600;letter-spacing:.12em}
