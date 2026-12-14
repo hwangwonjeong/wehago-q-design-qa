@@ -804,7 +804,9 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
           <p>Claude 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열고 이렇게 요청합니다.</p>
-          <blockquote class="msg">[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.<br>Figma: (4번에서 복사한 링크)<br>재현 조건: (필요할 때만) 진입 경로 · 화면 상태</blockquote>
+          <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
+Figma: (4번에서 복사한 링크)
+재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
           <p class="gs-note">재현 조건 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
           <p class="gs-tip">시뮬레이터 접근 허용 창이 뜨면 <b>허용</b>을 누릅니다. Claude가 조작하는 화면은 오른쪽 시뮬레이터 패널에 보입니다.</p>
         </div></div>
@@ -832,9 +834,11 @@ body.cm-hide .shot .cm-pin{display:none!important}
     <div class="g-folds">
       <details class="crit"><summary class="crit-t">Claude 요청 예시</summary>
         <h4>최초 검수</h4>
-        <blockquote class="msg">[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.<br>Figma: (프레임 링크)<br>재현 조건: (필요할 때만) 진입 경로 · 화면 상태</blockquote>
+        <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
+Figma: (프레임 링크)
+재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
         <h4>재검수</h4>
-        <blockquote class="msg">WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</blockquote>
+        <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
         <p class="crit-p">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다. 재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다.</p>
       </details>
       <details class="crit">
@@ -7128,6 +7132,22 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc ul.res.plain li{display:list-item}
 .proc .ex.ic{display:inline-flex;align-items:center;gap:4px;vertical-align:-3px}
 .proc .ex.ic svg{width:16px;height:16px;flex:none;color:#8a909b}
+/* 굵은 글씨 줄이기 · 문제가 생기면 간격 */
+.proc p b,.proc li b,.proc dd b,.proc figcaption b,.proc blockquote b,.proc .gs-tip b{font-weight:500;color:inherit}
+.proc .ex,.proc .path,.proc .crit code{font-weight:500}
+.proc .who-l b,.proc dl.use-g dt{font-weight:600}
+.proc details.gs>summary b,.proc .g-folds details.crit>summary.crit-t{font-weight:600}
+.proc p.eb+h3.sec{font-weight:700}
+.proc ol.tl3 h3,.proc .gs-step h4,.proc .crit h4{font-weight:600}
+.proc .faq{gap:8px}
+.proc .faq summary{font-weight:500}
+/* 프롬프트 상자: 코드처럼 보이게 */
+.proc pre.pr{margin:8px 0 0;padding:34px 48px 14px 16px;border:0;border-radius:12px;background:#1f2329;white-space:pre-wrap;overflow:visible}
+.proc pre.pr::before{content:"프롬프트";position:absolute;left:16px;top:10px;font-size:12px;font-weight:600;color:#9aa3b2;letter-spacing:.02em}
+.proc pre.pr code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;color:#e6e9ef;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:none;padding:0;border-radius:0;font-weight:400}
+.proc pre.pr .gs-copy{top:6px;transform:none;color:#9aa3b2}
+.proc pre.pr .gs-copy:hover{background:rgba(255,255,255,.08);color:#fff}
+.proc pre.pr .gs-copy.ok{color:#7fb2ff}
 /* NAS 가이드 톤: 흰 바탕, 섹션 사이 선 하나, 파란 번호, 회색 면은 펼침 메뉴만 */
 .proc{--n-ink:#0b0d10;--n-ink2:#4a5160;--n-mute:#8a90a0;--n-line:#e4e6eb;--n-accent:#0b5cff}
 .proc p.eb{margin:44px 0 0;padding-top:40px;border-top:1px solid var(--n-line);color:var(--n-accent);font-size:13px;font-weight:600;letter-spacing:.12em}
