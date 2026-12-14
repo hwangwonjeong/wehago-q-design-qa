@@ -896,6 +896,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">12/10 재검수(v0.0.12): 자금 현황 카드 높이 · 행 간격은 그대로라 4번 유지, 보낼 돈 옆 '확인 필요 1건'은 데이터 상태라 제외. 다가오는 일정에 '마감일' 배지가 생겨 피그마 case(22298:48305)와 비교한 '일정 마감일 case'를 더했어요. 위 전체 캡처는 배너가 보이던 12/4 기준이에요.<br>측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 홈 메인 화면 · 피그마 간소화안_장부 메인_Full case 2배 이미지와 비교<br>제외: 데이터에 따라 바뀌는 금액·건수, 기기마다 다른 상태 바 높이<br>참고: 손익 금액 숫자 너비 2% 차이는 폰트 파일 차이라 제외<br>범위: 레이아웃·간격·크기·정렬·컴포넌트 스타일만 비교 · 데이터·문구·카드 노출 여부처럼 상태에 따라 바뀌는 차이는 제외</p>
     </details>
   </section>
+
 <section class="screen" id="home-edit" data-cat="home" data-menu="home-edit">
     <div class="s-top">
     <div class="crumb"><span>홈 / 홈 편집</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21846-39545" target="_blank" rel="noopener" title="간소화안_장부 메인_홈편집 Full case">피그마 링크 ↗</a></div></div>
@@ -2372,6 +2373,302 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 홈 › 자금 현황 › 계좌 잔액 · 피그마 1차출시_장부_받을 돈_계좌/카드 상세 2배 이미지와 비교<br>제외: 금액·계좌번호·거래처, 칩 안 금액</p>
     </details>
   </section>
+  <section class="screen" id="recv-info" data-cat="home" data-menu="today-cash">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 오늘 자금현황(받을돈/보낼돈) / 받을 돈 › ⓘ</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19410-29334" target="_blank" rel="noopener" title="1차출시_장부_받을 돈_(공통) 받을 돈 안내">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>받을 돈 안내</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/recv-info-design.jpg" width="750" height="1624" alt="피그마 받을 돈 안내 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:4.27%;top:88.42%;width:91.47%;height:5.42%"><i>1</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/recv-info-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 받을 돈 › ⓘ로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:4.27%;top:88.37%;width:91.47%;height:5.42%"><i>1</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="받을 돈 · 받을 돈 안내 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 1건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">하단 버튼</p>
+          <p class="loc">시트 맨 아래</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">구성</span><span class="v2"><span class="c">알겠어요 1개</span><span class="ar">→</span><span class="n">다음에 지정하기 · 입금 확인하러 가기 2개</span></span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#105AFF</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 4개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>제목 폰트</td><td class="v">18 Bold</td><td class="v">일치</td></tr>
+          <tr><td>일러스트</td><td class="v">일치</td><td class="v">일치</td></tr>
+          <tr><td>체크 아이콘 색</td><td class="v">#105AFF</td><td class="v">일치</td></tr>
+          <tr><td>박스 배경·설명 폰트</td><td class="v">일치</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 받을 돈 › ⓘ · 피그마 1차출시_장부_받을 돈_(공통) 받을 돈 안내 2배 이미지와 비교<br>안내 문구(카드 매출 정산 항목 등) 차이는 문구라 제외</p>
+    </details>
+  </section>
+  <section class="screen" id="recv-month" data-cat="home" data-menu="today-cash">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 오늘 자금현황(받을돈/보낼돈) / 받을 돈 › 년월</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19410-29651" target="_blank" rel="noopener" title="1차출시_장부_받을 돈_(공통) 조회 월 선택">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>조회 월 선택</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/recv-month-design.jpg" width="750" height="1624" alt="피그마 조회 월 선택 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:0.00%;top:63.79%;width:100.00%;height:4.68%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:4.27%;top:74.38%;width:91.47%;height:5.42%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:4.27%;top:88.42%;width:91.47%;height:5.42%"><i>3</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/recv-month-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 받을 돈 › 상단 년월로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:0.00%;top:65.72%;width:100.00%;height:2.71%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:4.27%;top:73.60%;width:91.47%;height:5.91%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:4.27%;top:88.37%;width:91.47%;height:5.42%"><i>3</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="받을 돈 · 조회 월 선택 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 3건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">상단 여백</p>
+          <p class="loc">시트 위 ~ 첫 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">여백</span><span class="v2"><span class="c">40</span><span class="ar">→</span><span class="n">60</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">선택 영역</p>
+          <p class="loc">피커 가운데 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">#F1F2F5</span><span class="ar">→</span><span class="n">#F7F8FA</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">하단 버튼</p>
+          <p class="loc">시트 맨 아래</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">구성</span><span class="v2"><span class="c">적용 1개</span><span class="ar">→</span><span class="n">취소 · 완료 2개</span></span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#105AFF</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 3개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>피커 줄 간격</td><td class="v">48</td><td class="v">일치</td></tr>
+          <tr><td>선택 글자</td><td class="v">16 Bold</td><td class="v">일치</td></tr>
+          <tr><td>미선택 글자 색</td><td class="v">일치</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 받을 돈 › 상단 년월 · 피그마 1차출시_장부_받을 돈_(공통) 조회 월 선택 2배 이미지와 비교<br>선택된 년월 값은 데이터라 제외</p>
+    </details>
+  </section>
+  <section class="screen" id="recv-filter" data-cat="home" data-menu="today-cash">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 오늘 자금현황(받을돈/보낼돈) / 받을 돈 › 전체 ∨</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19410-29832" target="_blank" rel="noopener" title="1차출시_장부_받을 돈_(공통) 필터">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>받을 돈 필터</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/recv-filter-design.jpg" width="750" height="1624" alt="피그마 받을 돈 필터 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:44.67%;top:69.70%;width:10.67%;height:1.11%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:89.60%;top:73.77%;width:5.87%;height:2.71%"><i>2</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/recv-filter-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 받을 돈 › 전체 ∨로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:44.67%;top:65.35%;width:10.67%;height:1.23%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:89.60%;top:69.54%;width:5.87%;height:2.71%"><i>2</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="받을 돈 · 받을 돈 필터 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 2건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">드래그 핸들</p>
+          <p class="loc">시트 맨 위</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">핸들</span><span class="v2"><span class="c">있음</span><span class="ar">→</span><span class="n">없음</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">체크 아이콘</p>
+          <p class="loc">선택된 항목 오른쪽</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#719BFC</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 3개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>항목 간격</td><td class="v">48</td><td class="v">일치</td></tr>
+          <tr><td>항목 폰트</td><td class="v">16 Regular</td><td class="v">일치</td></tr>
+          <tr><td>미선택 원</td><td class="v">일치</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 받을 돈 › 전체 ∨ · 피그마 1차출시_장부_받을 돈_(공통) 필터 2배 이미지와 비교</p>
+    </details>
+  </section>
+  <section class="screen" id="recv-date" data-cat="home" data-menu="today-cash">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 오늘 자금현황(받을돈/보낼돈) / 받을 돈 › 입금예정 항목 › 입금일 바꿀래요</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19410-29657" target="_blank" rel="noopener" title="1차출시_장부_받을 돈_(공통) 입금일 변경">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>입금일 변경</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/recv-date-design.jpg" width="750" height="1624" alt="피그마 입금일 변경 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:4.00%;top:64.78%;width:30.67%;height:2.96%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:4.27%;top:74.38%;width:91.47%;height:5.42%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:4.27%;top:88.42%;width:91.47%;height:5.42%"><i>3</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/recv-date-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 받을 돈 › 입금예정 항목 › 입금일 바꿀래요로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:4.00%;top:63.38%;width:30.67%;height:3.08%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:4.27%;top:73.60%;width:91.47%;height:5.91%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:4.27%;top:88.37%;width:91.47%;height:5.42%"><i>3</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="받을 돈 · 입금일 변경 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 3건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">시트 제목</p>
+          <p class="loc">시트 맨 위</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">입금일 변경</span><span class="v2"><span class="c">있음</span><span class="ar">→</span><span class="n">없음</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">선택 영역</p>
+          <p class="loc">피커 가운데 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">#F1F2F5</span><span class="ar">→</span><span class="n">#F7F8FA</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">하단 버튼</p>
+          <p class="loc">시트 맨 아래</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">구성</span><span class="v2"><span class="c">적용 1개</span><span class="ar">→</span><span class="n">취소 · 완료 2개</span></span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#105AFF</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 3개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>피커 줄 간격</td><td class="v">48</td><td class="v">일치</td></tr>
+          <tr><td>선택 글자</td><td class="v">16 Bold</td><td class="v">일치</td></tr>
+          <tr><td>년·월·일 3열 배치</td><td class="v">일치</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 받을 돈 › 입금예정 항목 › 입금일 바꿀래요 · 피그마 1차출시_장부_받을 돈_(공통) 입금일 변경 2배 이미지와 비교<br>선택된 날짜 값은 데이터라 제외</p>
+    </details>
+  </section>
+  <section class="screen" id="acct-select" data-cat="home" data-menu="today-cash">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 오늘 자금현황(받을돈/보낼돈) / 계좌 잔액 › 전체 계좌 ∨</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=22298-49272" target="_blank" rel="noopener" title="1차출시_장부_받을 돈_계좌/카드 선택">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>계좌 선택</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/acct-select-design.jpg" width="750" height="1624" alt="피그마 계좌 선택 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:44.67%;top:49.63%;width:10.67%;height:1.11%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:14.67%;top:58.44%;width:31.33%;height:2.46%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:89.60%;top:65.64%;width:5.87%;height:2.71%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:50.93%;top:88.42%;width:44.80%;height:5.42%"><i>4</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/acct-select-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 계좌 잔액 › 전체 계좌 ∨로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:44.67%;top:63.51%;width:10.67%;height:1.11%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:14.67%;top:73.48%;width:31.33%;height:2.46%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:89.60%;top:80.86%;width:5.87%;height:2.71%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:51.33%;top:87.88%;width:44.40%;height:5.42%"><i>4</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="계좌 잔액 · 계좌 선택 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 4건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">드래그 핸들</p>
+          <p class="loc">시트 맨 위</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">핸들</span><span class="v2"><span class="c">있음</span><span class="ar">→</span><span class="n">없음</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">다른 계좌 연결하기</p>
+          <p class="loc">목록 첫 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">글자 색</span><span class="v2"><span class="c">#566271</span><span class="ar">→</span><span class="n">#333333</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">체크 아이콘</p>
+          <p class="loc">선택된 계좌 오른쪽</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#719BFC</span></span></div></div></div></div>
+        <div class="f" data-n="4"><span class="no">4</span><div>
+          <p class="t">내역 확인하기 버튼</p>
+          <p class="loc">시트 맨 아래 오른쪽</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#2763F0</span><span class="ar">→</span><span class="n">#105AFF</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 4개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>제목 폰트</td><td class="v">17 Bold</td><td class="v">일치</td></tr>
+          <tr><td>계좌 행 간격</td><td class="v">60</td><td class="v">일치</td></tr>
+          <tr><td>은행 아이콘 크기</td><td class="v">32</td><td class="v">일치</td></tr>
+          <tr><td>초기화 버튼</td><td class="v">일치</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 계좌 잔액 › 전체 계좌 ∨ · 피그마 1차출시_장부_받을 돈_계좌/카드 선택 2배 이미지와 비교<br>모두 선택 색은 계좌가 1개라 선택 상태가 달라 제외 · 계좌 이름·개수는 데이터라 제외</p>
+    </details>
+  </section>
+
   <section class="screen" id="home-quest" data-cat="home" data-menu="star-quest">
     <div class="s-top">
     <div class="crumb"><span>홈 / 별빛 퀘스트 / 미션 완료</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21597-56372" target="_blank" rel="noopener" title="간소화안_장부 메인_히든미션 완료">피그마 링크 ↗</a></div></div>
@@ -5070,6 +5367,63 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">12/10 재검수: 앱 업데이트(v0.0.12) 뒤 iPhone 13 mini 시뮬레이터(375pt)로 다시 캡처. 최근 사용 태그 글자는 13으로 고쳐져 2번을 지웠고, 바로가기 카드(테두리 · 높이 · 연결관리 아이콘)는 그대로라 1번을 남겼어요.<br>측정: iPhone 14 Pro 실기기(393 × 852, iOS 27.0.1) 캡처 3px = 1px · 2026.12.10 · 앱스토어 배포 버전<br>화면: 하단 전체 탭 · 화면이 길어 다섯 장을 이어 붙였어요 · 피그마 전체메뉴_최초진입_사업장 연결 full case 2배 이미지와 비교<br>폭: 기기 폭이 393이라 너비는 좌우 여백으로 비교<br>제외: 메뉴 구성 · 순서(세금 메뉴 추가, 세금계산서 · 교육 섹션 없음), 바로가기 개수(AI 챗봇 없음) · 배치, 닫기 버튼 · 알림 아이콘, 최근 사용 항목, 교육 배너, 상태 바</p>
     </details>
   </section>
+  <section class="screen" id="biz-select" data-cat="common" data-menu="biz-connect">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 홈 메인 › 사업장 이름 ∨</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19554-21488" target="_blank" rel="noopener" title="1차출시_사업장 연결_사업장 선택 헤더(공통)">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>사업장 선택</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/biz-select-design.jpg" width="750" height="1624" alt="피그마 사업장 선택 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:25.33%;top:7.27%;width:5.07%;height:2.22%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:89.07%;top:6.90%;width:6.67%;height:3.08%"><i>2</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/biz-select-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터(v0.0.12)에서 홈 › 상단 사업장 이름로 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:36.27%;top:8.00%;width:5.07%;height:2.22%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:89.07%;top:7.63%;width:6.67%;height:3.08%"><i>2</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="사업장 연결 · 사업장 선택 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 2건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">펼침 화살표</p>
+          <p class="loc">사업장 이름 오른쪽</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">방향</span><span class="v2"><span class="c">위</span><span class="ar">→</span><span class="n">아래</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">알림 아이콘</p>
+          <p class="loc">헤더 오른쪽</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">알림 아이콘</span><span class="v2"><span class="c"></span><span class="ar"></span><span class="n">추가</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 4개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>사업장 박스 높이</td><td class="v">52</td><td class="v">일치</td></tr>
+          <tr><td>선택 박스 배경·체크</td><td class="v">일치</td><td class="v">일치</td></tr>
+          <tr><td>사업장 추가하기 버튼</td><td class="v">일치</td><td class="v">일치</td></tr>
+          <tr><td>박스 사이 간격</td><td class="v">8</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.14 · v0.0.12<br>화면: 홈 › 상단 사업장 이름 · 피그마 1차출시_사업장 연결_사업장 선택 헤더(공통) 2배 이미지와 비교<br>사업장 이름·개수·상태 배지는 데이터라 제외</p>
+    </details>
+  </section>
+
   <section class="screen" id="biz-result" data-cat="common" data-menu="biz-connect">
     <div class="s-top">
     <div class="crumb"><span>공통 / 사업장 연결 / 연결 결과</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19554-21339" target="_blank" rel="noopener" title="1차출시_회원가입_기가입자+사업장 연결">피그마 링크 ↗</a></div></div>
