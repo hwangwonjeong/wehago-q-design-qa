@@ -722,77 +722,77 @@ body.cm-hide .shot .cm-pin{display:none!important}
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
-          <li>Apple ID — Xcode를 받을 때 필요해요</li>
+          <li>Apple ID — Xcode를 받을 때 필요합니다</li>
           <li>개발팀에서 받은 iOS 시뮬레이터용 빌드(.tar.gz)</li>
           <li>Figma 파일 보기 권한</li>
           <li>Claude 데스크톱 앱 (Code 탭)</li>
-          <li>검수 문서 저장소 접근 권한 — 검수 문서 담당자에게 요청해요</li>
+          <li>검수 문서 저장소 접근 권한 — 검수 문서 담당자에게 요청합니다</li>
         </ul></div>
 
         <div class="gs-step"><span class="gs-n">1</span><div>
           <h4>Xcode 설치</h4>
-          <p>시뮬레이터는 Xcode 안에 들어 있어요. 앱보다 Xcode를 먼저 설치해요.</p>
+          <p>시뮬레이터는 Xcode 안에 들어 있습니다. 앱보다 Xcode를 먼저 설치합니다.</p>
           <ol class="gs-do">
-            <li><a href="https://apps.apple.com/kr/app/xcode/id497799835?mt=12" target="_blank" rel="noopener">Mac App Store의 Xcode</a>에서 받기를 눌러요. 용량이 커서 오래 걸려요.</li>
-            <li>Xcode를 처음 실행하면 받을 플랫폼을 고르는 창이 떠요. <span class="path">iOS</span>를 선택하고 설치해요.</li>
-            <li>창을 닫았다면 <span class="path">Xcode › Settings › Components</span>에서 iOS를 받아요.</li>
+            <li><a href="https://apps.apple.com/kr/app/xcode/id497799835?mt=12" target="_blank" rel="noopener">Mac App Store의 Xcode</a>에서 받기를 누릅니다. 용량이 커서 오래 걸립니다.</li>
+            <li>Xcode를 처음 실행하면 받을 플랫폼을 고르는 창이 뜹니다. <span class="path">iOS</span>를 선택하고 설치합니다.</li>
+            <li>창을 닫았다면 <span class="path">Xcode › Settings › Components</span>에서 iOS를 받습니다.</li>
           </ol>
-          <p class="gs-tip">App Store에서 “이 Mac과 호환되지 않음”이 뜨면 macOS 버전이 낮은 거예요. macOS를 업데이트하거나, Apple 개발자 사이트 다운로드 페이지에서 내 macOS에 맞는 이전 버전을 받아요.</p>
-          <figure class="gs-fig"><img src="img/gs-xcode-components.jpg?v=3" width="1200" height="788" alt="Xcode Settings의 Components 화면, Platform Support에서 iOS 항목 강조" loading="lazy" style="max-width:100%;border-radius:2.9%/4.4%"><figcaption>Xcode › Settings › Components — iOS 옆에 Get이 있으면 눌러 받아요. 용량만 보이면 이미 설치된 상태예요.</figcaption></figure>
+          <p class="gs-tip">App Store에서 “이 Mac과 호환되지 않음”이 뜨면 macOS 버전이 낮은 것입니다. macOS를 업데이트하거나, Apple 개발자 사이트 다운로드 페이지에서 내 macOS에 맞는 이전 버전을 받습니다.</p>
+          <figure class="gs-fig"><img src="img/gs-xcode-components.jpg?v=3" width="1200" height="788" alt="Xcode Settings의 Components 화면, Platform Support에서 iOS 항목 강조" loading="lazy" style="max-width:100%;border-radius:2.9%/4.4%"><figcaption>Xcode › Settings › Components — iOS 옆에 Get이 있으면 눌러 받습니다. 용량만 보이면 이미 설치된 상태입니다.</figcaption></figure>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>검수용 기기 만들기 — iPhone 13 mini</h4>
-          <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있어요.<br>Device Hub 목록에 iPhone 13 mini가 이미 있으면 아래 1~2번은 건너뛰고 바로 열어서 선택해요.</p>
+          <p>iPhone 13 mini는 화면 폭이 375로 Figma 프레임과 같아서, 수치를 그대로 비교할 수 있습니다.<br>Device Hub 목록에 iPhone 13 mini가 이미 있으면 아래 1~2번은 건너뛰고 바로 열어서 선택합니다.</p>
           <ol class="gs-do">
-            <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 열어요.</li>
-            <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요. 처음 한 번만 하면 돼요.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
-            <li>Xcode 메뉴 <span class="path">Xcode › Open Developer Tool › Device Hub</span>를 열어요.</li>
-            <li>Device Hub 왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 떠요.</li>
+            <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 엽니다.</li>
+            <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다. 처음 한 번만 하면 됩니다.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
+            <li>Xcode 메뉴 <span class="path">Xcode › Open Developer Tool › Device Hub</span>를 엽니다.</li>
+            <li>Device Hub 왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 뜹니다.</li>
           </ol>
-          <p class="gs-tip">Xcode 27부터는 Simulator 앱 대신 Device Hub에서 시뮬레이터를 열어요.</p>
+          <p class="gs-tip">Xcode 27부터는 Simulator 앱 대신 Device Hub에서 시뮬레이터를 엽니다.</p>
           <figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg?v=2" width="1102" height="768" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Xcode › Open Developer Tool › Device Hub</figcaption></figure>
-          <figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub — 왼쪽에서 iPhone 13 mini를 선택하면 오른쪽에 기기 화면이 떠요</figcaption></figure>
+          <figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub — 왼쪽에서 iPhone 13 mini를 선택하면 오른쪽에 기기 화면이 뜹니다</figcaption></figure>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
-            <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풀어요. <span class="path">WEHAGOQ.app</span>이 생겨요. Downloads 폴더에 두면 편해요.</li>
-            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어가요.</li>
-            <li>파일이 커서 설치에 몇 분 걸려요. 터미널에 다시 입력 줄이 나오면 끝난 거예요.</li>
-            <li>iPhone 13 mini 홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인해요.</li>
+            <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풉니다. <span class="path">WEHAGOQ.app</span>이 생깁니다. Downloads 폴더에 두면 편합니다.</li>
+            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어갑니다.</li>
+            <li>파일이 커서 설치에 몇 분 걸립니다. 터미널에 다시 입력 줄이 나오면 끝난 것입니다.</li>
+            <li>iPhone 13 mini 홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인합니다.</li>
           </ol>
-          <p class="gs-tip">.app 파일을 더블클릭하거나 Device Hub 창에 끌어다 놓으면 “이 Mac에서 지원되지 않기 때문에 열 수 없습니다”가 떠요. 시뮬레이터 전용 앱이라 Mac에서 바로 열 수 없어서 그래요. 꼭 위 명령으로 설치해요.</p>
-          <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력해요. Claude에게 계정 정보를 알려주지 않아요.<br>새 빌드를 받으면 같은 명령으로 다시 설치하면 돼요.</p>
-          <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 떠요</figcaption></figure>
+          <p class="gs-tip">.app 파일을 더블클릭하거나 Device Hub 창에 끌어다 놓으면 “이 Mac에서 지원되지 않기 때문에 열 수 없습니다”가 뜹니다. 시뮬레이터 전용 앱이라 Mac에서 바로 열 수 없어서 그렇습니다. 꼭 위 명령으로 설치합니다.</p>
+          <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력합니다. Claude에게 계정 정보를 알려주지 않습니다.<br>새 빌드를 받으면 같은 명령으로 다시 설치하면 됩니다.</p>
+          <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 뜹니다</figcaption></figure>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">4</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
-          <p>검수할 화면의 프레임 링크를 복사해서 Claude에게 전달해요.</p>
+          <p>검수할 화면의 프레임 링크를 복사해서 Claude에게 전달합니다.</p>
           <ol class="gs-do">
-            <li>Figma에서 검수할 화면 프레임을 선택해요. 프레임 이름을 누르면 프레임 전체가 선택돼요.</li>
-            <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 눌러요.</li>
-            <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 거예요.</li>
+            <li>Figma에서 검수할 화면 프레임을 선택합니다. 프레임 이름을 누르면 프레임 전체가 선택됩니다.</li>
+            <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 누릅니다.</li>
+            <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 것입니다.</li>
           </ol>
           <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
-          <p class="gs-ref"><b>참고 · 파일 전체 링크</b> 여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사해요. 받는 사람에게 파일 보기 권한이 있어야 열려요.</p>
+          <p class="gs-ref"><b>참고 · 파일 전체 링크</b> 여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사합니다. 받는 사람에게 파일 보기 권한이 있어야 열립니다.</p>
           <div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div>
         </div></div>
         <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
           <ol class="gs-do">
-            <li>Claude 데스크톱 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열어요. 처음이면 담당자에게 받은 저장소 주소로 내려받은 뒤 그 폴더를 골라요.</li>
-            <li>시뮬레이터에 앱을 띄워 둔 상태에서, 어느 화면인지와 Figma 링크를 적어 요청해요. 특정 상태에서만 보이는 화면이면 그 조건도 한 줄 적어요.</li>
+            <li>Claude 데스크톱 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 엽니다. 처음이면 담당자에게 받은 저장소 주소로 내려받은 뒤 그 폴더를 고릅니다.</li>
+            <li>시뮬레이터에 앱을 띄워 둔 상태에서, 어느 화면인지와 Figma 링크를 적어 요청합니다. 특정 상태에서만 보이는 화면이면 그 조건도 한 줄 적습니다.</li>
           </ol>
           <blockquote class="msg">WEHAGO Q 디자인 검수 문서에 [메뉴 › 화면 이름] 화면을 추가해줘. iPhone 13 mini 시뮬레이터에서 화면을 열어 캡처하고, 아래 Figma 프레임과 비교해서 색·간격·크기·폰트·생김새 같은 디자인 차이만 카드로 넣어줘.<br>Figma: (4번에서 복사한 링크)<br>화면 상태: (필요할 때만) 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</blockquote>
-          <p class="gs-tip">Claude는 화면 이동만 하고, 저장·신청·연결 같은 실제 처리 버튼은 누르지 않아요. 로그인이 풀리면 직접 다시 로그인해 주세요.</p>
+          <p class="gs-tip">Claude는 화면 이동만 하고, 저장·신청·연결 같은 실제 처리 버튼은 누르지 않습니다. 로그인이 풀리면 직접 다시 로그인합니다.</p>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>Claude가 카드를 추가하고 검수 문서에 배포하면, 문서에서 새 카드를 확인해요. 고칠 내용은 같은 대화에서 요청해요.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후 과정은 아래 <b>검수 절차</b>를 따라요.</p>
+          <p>Claude가 카드를 추가하고 검수 문서에 배포하면, 문서에서 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후 과정은 아래 <b>검수 절차</b>를 따릅니다.</p>
         </div></div>
       </div>
     </details>
