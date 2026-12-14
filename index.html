@@ -815,19 +815,19 @@ body.cm-hide .shot .cm-pin{display:none!important}
       </div>
     </details>
     <h3 class="sec" id="g-fix">검수 절차</h3>
-    <ol>
-      <li class="st"><span class="sn">1</span><div>
-        <h3>최초 검수</h3>
-        <ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교하고 카드를 만듭니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 확인하고 문서 링크를 개발자에게 보냅니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">2</span><div>
-        <h3>수정 및 반영</h3>
-        <ul class="role"><li><span class="who">개발자</span><div>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 누릅니다.<br>반영이 어려우면 <span class="ex">보류</span>를 누르고 사유를 적습니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">3</span><div>
-        <h3>재검수</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.<ul class="res"><li><span class="r-ok">차이 없음</span>검수 완료로 바뀝니다.</li><li><span class="r-ng">차이 남음</span>수정 필요로 되돌리고 남은 차이를 코멘트로 남깁니다. 개발자는 2단계부터 다시 진행합니다.</li></ul></div></li></ul>
-      </div></li>
+    <ol class="flow3">
+      <li><span class="f3-n">1</span><h4>최초 검수</h4>
+        <div class="f3-r"><span class="who c">Claude</span><p>개발 화면을 캡처해 Figma와 비교하고 카드를 만듭니다.</p></div>
+        <div class="f3-r"><span class="who d">검수 담당자</span><p>카드를 확인하고 문서 링크를 개발자에게 보냅니다.</p></div>
+      </li>
+      <li><span class="f3-n">2</span><h4>수정 및 반영</h4>
+        <div class="f3-r"><span class="who">개발자</span><p>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 누릅니다.</p><p>반영이 어려우면 <span class="ex">보류</span>를 누르고 사유를 적습니다.</p></div>
+      </li>
+      <li><span class="f3-n">3</span><h4>재검수</h4>
+        <div class="f3-r"><span class="who d">검수 담당자</span><p>Claude에 재검수를 요청합니다.</p></div>
+        <div class="f3-r"><span class="who c">Claude</span><p><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.</p></div>
+        <ul class="f3-res"><li><span class="r-ok">차이 없음</span>검수 완료</li><li><span class="r-ng">차이 남음</span>수정 필요 → 2단계부터 다시</li></ul>
+      </li>
     </ol>
     <div class="g-folds">
       <details class="crit"><summary class="crit-t">Claude 요청 예시</summary>
@@ -7050,6 +7050,21 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc ul.res .r-ok,.proc ul.res .r-ng{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.6}
 .proc ul.res .r-ok{color:var(--green);background:color-mix(in srgb,var(--green) 10%,#fff)}
 .proc ul.res .r-ng{color:var(--red);background:color-mix(in srgb,var(--red) 8%,#fff)}
+/* 검수 절차 카드 3장 */
+.proc ol.flow3{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.proc ol.flow3>li{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
+.proc ol.flow3>li+li::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;border-top:1.8px solid var(--mute);border-right:1.8px solid var(--mute);transform:translateY(-50%) rotate(45deg)}
+.proc .f3-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--blue) 10%,#fff);color:var(--blue);font-size:13px;font-weight:700}
+.proc ol.flow3 h4{margin:-4px 0 0;font-size:16px;font-weight:800;color:var(--fg)}
+.proc .f3-r{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.proc .f3-r .who{margin:0}
+.proc .f3-r p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}
+.proc ul.f3-res{list-style:none;margin:auto 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px;color:var(--body)}
+.proc ul.f3-res li{display:flex;align-items:center;gap:8px}
+.proc ul.f3-res .r-ok,.proc ul.f3-res .r-ng{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.6}
+.proc ul.f3-res .r-ok{color:var(--green);background:color-mix(in srgb,var(--green) 10%,#fff)}
+.proc ul.f3-res .r-ng{color:var(--red);background:color-mix(in srgb,var(--red) 8%,#fff)}
+@media (max-width:720px){.proc ol.flow3{grid-template-columns:1fr;gap:22px}.proc ol.flow3>li+li::before{left:50%;top:-15px;transform:translateX(-50%) rotate(135deg)}}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
 </style>
