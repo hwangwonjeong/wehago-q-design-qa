@@ -773,6 +773,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
       </div></li>
     </ol>
 
+    <h3 class="sec" id="g-ref">참고 자료</h3>
     <div class="gf-list">
       <details class="gf" id="g-ask"><summary>Claude 요청 예시</summary><div class="gf-in">
         <h4>최초 검수</h4>
@@ -7230,5 +7231,11 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc dl.use-g dt{background:#f7f8fa;font-weight:600;color:var(--g-ink)}
 .proc dl.use-g dt:first-of-type,.proc dl.use-g dt:first-of-type+dd{border-top:0}
 @media (max-width:560px){.proc dl.use-g{grid-template-columns:1fr}.proc dl.use-g dt{padding:10px 14px 8px}.proc dl.use-g dd{padding:10px 14px 12px;border-top:0}.proc dl.use-g dt:first-of-type+dd{border-top:0}}
+/* 참고 자료 제목 · 자주 묻는 질문 가볍게 */
+.proc #g-ref+.gf-list{margin-top:10px}
+.proc .faq summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 0;font-size:15px;font-weight:400;color:var(--g-ink2)}
+.proc .faq summary::before{content:"Q";flex:none;width:14px;font-weight:600;color:var(--g-sub)}
+.proc .faq details[open] summary{color:var(--g-ink)}
+.proc .faq p{padding-left:24px}
 </style>
 </body></html>
