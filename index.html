@@ -749,11 +749,13 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
-            <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풀어요. <span class="path">WEHAGOQ.app</span>이 생겨요.</li>
-            <li><span class="path">WEHAGOQ.app</span>을 Device Hub의 iPhone 13 mini 화면 위로 끌어다 놓아요. 파일이 커서 설치에 몇 분 걸려요.</li>
-            <li>홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인해요.</li>
+            <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풀어요. <span class="path">WEHAGOQ.app</span>이 생겨요. Downloads 폴더에 두면 편해요.</li>
+            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요.<pre class="gs-cmd"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어가요.</li>
+            <li>파일이 커서 설치에 몇 분 걸려요. 터미널에 다시 입력 줄이 나오면 끝난 거예요.</li>
+            <li>iPhone 13 mini 홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인해요.</li>
           </ol>
-          <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력해요. Claude에게 계정 정보를 알려주지 않아요.<br>새 빌드를 받으면 같은 방법으로 다시 끌어다 놓으면 돼요.</p>
+          <p class="gs-tip">.app 파일을 더블클릭하거나 Device Hub 창에 끌어다 놓으면 “이 Mac에서 지원되지 않기 때문에 열 수 없습니다”가 떠요. 시뮬레이터 전용 앱이라 Mac에서 바로 열 수 없어서 그래요. 꼭 위 명령으로 설치해요.</p>
+          <p class="gs-tip warn">로그인, 앱 잠금 비밀번호, 본인인증은 직접 입력해요. Claude에게 계정 정보를 알려주지 않아요.<br>새 빌드를 받으면 같은 명령으로 다시 설치하면 돼요.</p>
           <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 떠요</figcaption></figure>
         </div></div>
 
