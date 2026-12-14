@@ -826,7 +826,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
       </div></li>
       <li class="st"><span class="sn">3</span><div>
         <h3>재검수</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.<ul class="res"><li><span class="r-ok">차이 없음</span>검수 완료</li><li><span class="r-ng">차이 남음</span>수정 필요 → 2단계부터 다시</li></ul></div></li></ul>
+        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.<ul class="res plain"><li>차이가 없으면 검수 완료</li><li>차이가 남으면 수정 필요 → 2단계부터 다시</li></ul></div></li></ul>
       </div></li>
     </ol>
     <div class="g-folds">
@@ -7124,6 +7124,8 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .faq details{padding:0 14px;margin:0 -14px;border-radius:12px;background:none;transition:background .15s}
 .proc .faq details:hover,.proc .faq details[open]{background:var(--t-sf2)}
 .proc .faq summary{padding:14px 0}
+.proc ul.res.plain{list-style:disc;padding-left:18px;gap:2px}
+.proc ul.res.plain li{display:list-item}
 /* NAS 가이드 톤: 흰 바탕, 섹션 사이 선 하나, 파란 번호, 회색 면은 펼침 메뉴만 */
 .proc{--n-ink:#0b0d10;--n-ink2:#4a5160;--n-mute:#8a90a0;--n-line:#e4e6eb;--n-accent:#0b5cff}
 .proc p.eb{margin:44px 0 0;padding-top:40px;border-top:1px solid var(--n-line);color:var(--n-accent);font-size:13px;font-weight:600;letter-spacing:.12em}
