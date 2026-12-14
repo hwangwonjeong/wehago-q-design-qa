@@ -745,9 +745,9 @@ body.cm-hide .shot .cm-pin{display:none!important}
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="proc-t">디자인 검수 가이드</h2>
-    <p class="lead">캡처에 표시된 번호로 수정 위치를 찾고, 같은 번호의 카드에서 수정 내용을 확인합니다.<br>카드의 값은 <b>개발 현재값 → 디자인 기준값</b> 순서로 표시합니다.</p>
+    <ul class="who-l"><li><b>개발자</b> · 검수 카드에서 수정 사항을 확인하고, 빌드에 반영한 뒤 ‘반영 완료’를 선택해요.</li><li><b>검수 담당자</b> · 처음 검수한다면 ‘처음 시작하기’를 펼쳐 주세요. 환경이 준비됐다면 ‘검수 절차’부터 보면 돼요.</li></ul>
     <details class="gs" id="g-prep">
-      <summary><b>① 처음 준비</b><span>Xcode·시뮬레이터·앱 설치 · 처음 한 번만</span></summary>
+      <summary><b>처음 시작하기</b><span>환경 설정부터 첫 검수까지</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
@@ -791,12 +791,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <p>새 빌드를 받으면 같은 명령으로 다시 설치합니다.</p>
           <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 뜹니다</figcaption></figure>
         </div></div>
-      </div>
-    </details>
-    <details class="gs" id="g-req">
-      <summary><b>② 검수 요청</b><span>Figma 링크를 복사해 Claude에게 요청</span></summary>
-      <div class="gs-in gs-req">
-        <div class="gs-step"><span class="gs-n">1</span><div>
+        <div class="gs-step"><span class="gs-n">4</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
           <ol class="gs-do">
             <li>Figma에서 검수할 화면 프레임을 선택합니다. 프레임 이름을 누르면 프레임 전체가 선택됩니다.</li>
@@ -804,57 +799,62 @@ body.cm-hide .shot .cm-pin{display:none!important}
             <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 것입니다.</li>
           </ol>
           <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
-          <details class="gs-more"><summary>파일 전체 링크가 필요할 때</summary><p>여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share</span> › 창 오른쪽 위 <span class="path">Copy link</span>로 파일 링크를 복사합니다. 받는 사람에게 파일 보기 권한이 있어야 열립니다.</p><div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div></details>
+          <p class="gs-note">여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share › Copy link</span>로 파일 전체 링크를 복사합니다.</p>
         </div></div>
-        <div class="gs-step"><span class="gs-n">2</span><div>
+        <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
           <p>Claude 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열고 이렇게 요청합니다.</p>
-          <blockquote class="msg">[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.<br>Figma: (1번에서 복사한 링크)<br>화면 상태: (특정 상태에서만 보일 때만 적기)</blockquote>
+          <blockquote class="msg">[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.<br>Figma: (4번에서 복사한 링크)<br>재현 조건: (필요할 때만) 진입 경로 · 화면 상태</blockquote>
+          <p class="gs-note">재현 조건 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
         </div></div>
-        <div class="gs-step"><span class="gs-n">3</span><div>
+        <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>③ 수정·반영 확인</b>으로 넘어갑니다.</p>
+          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>검수 절차</b>를 따릅니다.</p>
         </div></div>
-    </div>
-    </details>
-    <details class="gs" id="g-fix">
-      <summary><b>③ 수정·반영 확인</b><span>개발자 반영 → 정기 확인</span></summary>
-      <div class="gs-in">
-    <ol>
-      <li class="st"><span class="sn">1</span><div>
-        <h3>수정 및 배포</h3>
-        <ul class="role"><li><span class="who">개발자</span><div>수정·배포 후 반영한 카드에서 <span class="ex">반영 완료</span>를 선택합니다.<br>반영하기 어려운 항목은 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.<br>확인이 필요한 내용은 캡처 위치에 코멘트로 남깁니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">2</span><div>
-        <h3>정기 반영 확인</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>기간을 정해 Claude에 반영 확인을 요청합니다.</div></li><li><span class="who c">Claude</span><div>지난 반영 확인 이후 <span class="ex">반영 완료</span>로 표시된 항목을 최신 빌드에서 다시 검수합니다.<ul><li><b>검수 완료</b> — 디자인 기준을 충족한 항목</li><li><b>수정 필요</b> — 차이가 남은 항목. 카드를 수정 필요로 되돌리고 남은 차이를 캡처 위치에 코멘트로 남깁니다.</li></ul></div></li></ul>
-        <details class="ask-ex"><summary>Claude 요청 예시 <span class="who d">검수 담당자</span></summary>
-          <blockquote class="msg">WEHAGO Q 디자인 검수 문서에서 지난 반영 확인 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</blockquote>
-          <p class="note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
-        </details>
-        <p class="note">수정 필요로 돌아온 카드는 다시 수정한 뒤 <span class="ex">반영 완료</span>를 선택합니다.</p>
-        <p class="note">화면 상태가 달라 비교하기 어려우면 Claude가 사유를 기록하고, 검수 담당자가 확인합니다.</p>
-      </div></li>
-    </ol>
       </div>
     </details>
-    <h3 class="sec">검수 내역 사용법</h3>
-    <ul class="use-l"><li><b>진행 현황</b> — 검수 내역 위쪽에서 <span class="ex">수정 필요 N건</span> <span class="ex">보류 N건</span>을 볼 수 있고, 탭으로 상태별 카드만 모아 볼 수 있습니다.</li><li><b>반영 완료</b> — 반영한 카드에서 누구나 <span class="ex">반영 완료</span>를 선택할 수 있습니다. 다시 누르면 취소됩니다.</li><li><b>수정 필요</b> — 정기 반영 확인에서 차이가 남은 카드는 수정 필요로 돌아오고, 남은 차이가 캡처 위치에 코멘트로 달립니다.</li><li><b>보류</b> — 수정이 어려운 항목은 카드에서 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.</li><li><b>코멘트</b> — 오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처에서 확인이 필요한 위치를 누르면 코멘트를 남길 수 있습니다. 답글로 이어서 이야기하고, 끝나면 <span class="ex">해결</span>을 누릅니다.</li><li><b>코멘트 보기</b> — <span class="ex">미해결</span>은 열린 코멘트만, <span class="ex">전체</span>는 해결된 코멘트까지, <span class="ex">숨김</span>은 코멘트 없이 화면만 보여 줍니다.</li></ul>
+    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <ol>
+      <li class="st"><span class="sn">1</span><div>
+        <h3>최초 검수</h3>
+        <ul class="role"><li><span class="who c">Claude</span><div>시뮬레이터에서 개발 화면을 캡처하고 Figma와 비교해 검수 카드를 작성합니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 확인하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">2</span><div>
+        <h3>수정 및 반영</h3>
+        <ul class="role"><li><span class="who">개발자</span><div>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 선택합니다.<br>반영하기 어려운 항목은 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">3</span><div>
+        <h3>재검수</h3>
+        <ul class="role"><li><span class="who d">검수 담당자</span><div>기간을 정해 Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 항목을 최신 빌드에서 다시 비교합니다.<ul><li><b>검수 완료</b> — 디자인 기준을 충족한 항목</li><li><b>수정 필요</b> — 차이가 남은 항목. 카드를 수정 필요로 되돌리고 남은 차이를 캡처 위치에 코멘트로 남깁니다. 개발자는 다시 2단계를 진행합니다.</li></ul></div></li></ul>
+      </div></li>
+    </ol>
+    <div class="g-folds">
+      <details class="crit"><summary class="crit-t">Claude 요청 예시</summary>
+        <h4>최초 검수</h4>
+        <blockquote class="msg">[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.<br>Figma: (프레임 링크)<br>재현 조건: (필요할 때만) 진입 경로 · 화면 상태</blockquote>
+        <h4>재검수</h4>
+        <blockquote class="msg">WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</blockquote>
+        <p class="crit-p">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다. 재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다.</p>
+      </details>
       <details class="crit">
-        <summary class="crit-t">검수 기준</summary>
+        <summary class="crit-t">측정 기준 · 카드 작성 규칙</summary>
         <h4>측정 기준</h4>
         <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 검수 화면 상단에 표시합니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 등 데이터 차이는 검수 범위에서 제외합니다.</li></ul>
         <h4>카드 작성</h4>
-        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에, 특정 계정이나 화면 상태에서만 보이는 경우에는 해당 조건을 위치란에 적습니다.</li></ul>
+        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에 적습니다.</li><li>특정 계정이나 화면 상태에서만 보이는 항목은 위치란에 재현 조건을 <code>진입 경로 · 화면 상태</code> 한 줄로 적습니다. 예 <code>홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상</code></li></ul>
         <h4>검수 제한 및 메뉴 상태</h4>
         <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>자동 검수 중에는 신청·연결·탈퇴 등 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
         <p class="crit-p">왼쪽 목록에서 회색으로 표시된 메뉴의 상태입니다.</p>
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
       </details>
+    </div>
+    <h3 class="sec">검수 내역 사용법</h3>
+    <ul class="use-l"><li><b>상태 필터</b> — 검수 내역 아래 탭에서 상태별 카드만 모아 봅니다. 숫자는 그 블록(기본 화면, 각 케이스)의 카드만 셉니다.</li><li><b>이름 설정</b> — 오른쪽 위 <span class="ex">이름 설정</span>에서 이름을 정하면 반영 완료·보류·코멘트에 이름이 함께 표시됩니다.</li><li><b>반영 완료 · 보류</b> — 카드에 마우스를 올리면 오른쪽 위에 ✓(반영 완료)와 ‖(보류) 버튼이 보입니다. 다시 누르면 취소됩니다. 보류는 사유를 입력하고, 사유를 누르면 고칠 수 있습니다.</li><li><b>코멘트</b> — 오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처에서 확인이 필요한 위치를 누르면 코멘트를 남길 수 있습니다. 답글로 이어서 이야기하고, 끝나면 <span class="ex">해결</span>을 누릅니다.</li><li><b>코멘트 보기</b> — <span class="ex">미해결</span>은 열린 코멘트만, <span class="ex">전체</span>는 해결된 코멘트까지, <span class="ex">숨김</span>은 코멘트 없이 화면만 보여 줍니다.</li></ul>
+
       <h3 class="sec">문제가 생기면</h3>
       <div class="faq">
         <details><summary>Xcode가 설치되지 않아요 (“이 Mac과 호환되지 않음”)</summary><p>macOS 버전이 낮은 것입니다. macOS를 업데이트하거나, <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트 다운로드 페이지</a>에서 내 macOS에 맞는 이전 버전을 받습니다. Apple ID로 로그인해야 합니다.</p></details>
-        <details><summary>앱을 열면 “지원되지 않기 때문에 열 수 없습니다”가 떠요</summary><p>시뮬레이터 전용 앱이라 더블클릭하거나 Device Hub에 끌어다 놓으면 열리지 않습니다. 처음 준비 3단계의 터미널 명령으로 설치합니다.</p></details>
+        <details><summary>앱을 열면 “지원되지 않기 때문에 열 수 없습니다”가 떠요</summary><p>시뮬레이터 전용 앱이라 더블클릭하거나 Device Hub에 끌어다 놓으면 열리지 않습니다. 처음 시작하기 3단계의 터미널 명령으로 설치합니다.</p></details>
         <details><summary>시뮬레이터 접근 허용 창이 떠요</summary><p>검수를 요청하면 Claude 앱 오른쪽에 iOS 시뮬레이터 패널이 자동으로 열립니다. 처음에는 접근 허용 창이 뜨니 허용합니다. Claude가 조작하는 화면을 이 패널에서 볼 수 있습니다.</p></details>
         <details><summary>검수 문서 저장소 폴더가 없어요</summary><p>검수 문서 담당자에게 저장소 주소와 접근 권한을 받아 내려받은 뒤, Claude 앱 Code 탭에서 그 폴더를 엽니다.</p></details>
         <details><summary>검수 중에 로그인이 풀렸어요</summary><p>iOS 시뮬레이터 패널에서 직접 다시 로그인한 뒤, Claude에게 이어서 진행해 달라고 요청합니다. 계정 정보는 Claude에게 알려주지 않습니다.</p></details>
@@ -900,6 +900,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
     <div class="s-top">
     <div class="crumb"><span>홈 / 홈 메인</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21846-38421" target="_blank" rel="noopener" title="간소화안_장부 메인_Full case">피그마 링크 ↗</a></div></div>
     <div class="s-tr"><h2>홈 메인</h2></div>
+    <p class="s-how">캡처의 번호와 같은 카드에서 수정 내용을 확인하세요.</p>
     </div>
 
     <div class="s-body">
@@ -932,7 +933,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
 
       <div class="rv" aria-label="검수 내역">
         <div class="rv-h">
-          <h3>검수 내역</h3>
+          <h3>검수 내역</h3><span class="rv-scope">기본 화면</span>
           <span class="all">수정 필요 6건</span>
         </div>
         <div class="f" data-n="1"><span class="no">1</span><div>
@@ -953,60 +954,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
         <div class="f" data-n="6"><span class="no">6</span><div>
           <p class="t">하단 탭 바</p>
           <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">메뉴 너비</span><span class="v2"><span class="c">263</span><span class="ar">→</span><span class="n">277</span></span></div><div class="sr"><span class="k">메뉴~AI 간격</span><span class="v2"><span class="c">12.3</span><span class="ar">→</span><span class="n">6</span></span></div><div class="sr"><span class="k">좌우 여백</span><span class="v2"><span class="c">20 · 20.6</span><span class="ar">→</span><span class="n">16 · 16</span></span></div><div class="sr"><span class="k">화면 하단 여백</span><span class="v2"><span class="c">41.6</span><span class="ar">→</span><span class="n">34</span></span></div></div></div></div>
-      </div>
-    </div>
-
-    <div class="cases">
-      <div class="case" id="home-main-banner-fold">
-        <div class="case-h"><span>배너 접힘 case</span>
-          <div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21846-39386" target="_blank" rel="noopener" title="간소화안_장부 메인_case.배너접힘">피그마 링크 ↗</a></div></div>
-        <div class="s-body">
-          <div class="shots">
-            <div><h3>디자인 원본</h3><div class="shot">
-              <img src="img/home-fold-orig.webp" width="750" height="252" alt="피그마 배너 접힘 케이스, 연한 파랑 테두리의 '오늘의 미션 3개 남았어요' 바" loading="lazy">
-              <div class="mk" data-n="7" style="left:4.27%;top:45.24%;width:91.47%;height:38.1%"><i>7</i></div></div></div>
-            <div><h3>현재 개발 화면</h3><div class="shot">
-              <img src="img/home-fold-dev.webp?v=2" width="750" height="252" alt="개발 앱 상단(iPhone 13 mini 375pt, v0.0.12), 별 아이콘과 노란 테두리의 '별빛 2730P' 바" loading="lazy">
-              <div class="mk" data-n="7" style="left:4.27%;top:41.27%;width:91.47%;height:38.1%"><i>7</i></div></div></div>
-          </div>
-          <div class="rv" aria-label="배너 접힘 케이스 검수 내역">
-            <div class="rv-h">
-              <h3>검수 내역</h3>
-              <span class="all">수정 필요 1건</span>
-            </div>
-            <div class="f" data-n="7"><span class="no">7</span><div>
-              <p class="t">상단 미션 바</p>
-              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">테두리 색</span><span class="v2"><span class="c">#FFDD9A</span><span class="ar">→</span><span class="n">#DEE9FF</span></span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">노랑 계열</span><span class="ar">→</span><span class="n">그라데이션</span></span></div><div class="sr"><span class="k">그라데이션 시작 색</span><span class="v2"><span class="c">#FFFDFC</span><span class="ar">→</span><span class="n">#FFFFFF</span></span></div><div class="sr"><span class="k">그라데이션 끝 색</span><span class="v2"><span class="c">#FFFBF5</span><span class="ar">→</span><span class="n">#F3FBFF</span></span></div></div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="case" id="home-main-sched-badge">
-        <div class="case-h"><span>일정 마감일 case</span>
-          <div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=22298-48305" target="_blank" rel="noopener" title="간소화안_장부 메인_case · 다가오는 일정">피그마 링크 ↗</a></div></div>
-        <div class="s-body">
-          <div class="shots">
-            <div><h3>디자인 원본</h3><div class="shot">
-              <img src="img/home-sched-design.webp" width="718" height="792" alt="피그마 다가오는 일정 케이스, 같은 날 일정은 날짜 박스 하나와 세로선으로 묶이고 '마감일' · '임박' · '예상' 배지" loading="lazy">
-              <div class="mk" data-n="8" style="left:21.45%;top:54.29%;width:12.53%;height:6.57%"><i>8</i></div><div class="mk" data-n="9" style="left:6.13%;top:17.68%;width:13.93%;height:58.08%"><i>9</i></div></div></div>
-            <div><h3>현재 개발 화면</h3><div class="shot">
-              <img src="img/home-sched-dev.webp" width="718" height="792" alt="개발 앱 홈 다가오는 일정(iPhone 13 mini 375pt, v0.0.12), 같은 날 일정 5개마다 '10 오늘' 날짜 박스와 '마감일' 배지" loading="lazy">
-              <div class="mk" data-n="8" style="left:21.50%;top:22.98%;width:12.26%;height:6.06%"><i>8</i></div><div class="mk" data-n="9" style="left:6.13%;top:17.68%;width:13.93%;height:73.23%"><i>9</i></div></div></div>
-          </div>
-          <div class="rv" aria-label="일정 마감일 케이스 검수 내역">
-            <div class="rv-h">
-              <h3>검수 내역</h3>
-              <span class="all">수정 필요 2건</span>
-            </div>
-            <div class="f" data-n="8"><span class="no">8</span><div>
-              <p class="t">마감일 배지</p>
-              <p class="loc">다가오는 일정 › 제목 아래 배지</p>
-              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">높이</span><span class="v2"><span class="c">18</span><span class="ar">→</span><span class="n">20</span></span></div><div class="sr"><span class="k">좌우 패딩</span><span class="v2"><span class="c">6</span><span class="ar">→</span><span class="n">4</span></span></div><div class="sr"><span class="k">폰트</span><span class="v2"><span class="c">10 Bold</span><span class="ar">→</span><span class="n">12 Bold</span></span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">#FFE5E8</span><span class="ar">→</span><span class="n">#FFE8EA</span></span></div><div class="sr"><span class="k">글자 색</span><span class="v2"><span class="c">#F0384A</span><span class="ar">→</span><span class="n">#FA4553</span></span></div></div></div></div>
-            <div class="f" data-n="9"><span class="no">9</span><div>
-              <p class="t">같은 날짜 일정</p>
-              <p class="loc">다가오는 일정 › 왼쪽 날짜 박스</p>
-              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">날짜 박스</span><span class="v2"><span class="c">행마다 표시</span><span class="ar">→</span><span class="n">날짜별 첫 행만</span></span></div><div class="sr"><span class="k">이어지는 행</span><span class="v2"><span class="c"></span><span class="ar"></span><span class="n">세로선 · 점 추가</span></span></div></div></div></div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -1041,8 +988,64 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
                   <tr><td>회사명·카드 제목·금액·라벨·설명·탭 굵기</td><td class="v">Bold · Bold · Bold · Medium · Regular · Medium</td><td class="v">일치</td></tr>
         </tbody>
       </table></div>
-      <p class="method">12/10 재검수(v0.0.12): 자금 현황 카드 높이 · 행 간격은 그대로라 4번 유지, 보낼 돈 옆 '확인 필요 1건'은 데이터 상태라 제외. 다가오는 일정에 '마감일' 배지가 생겨 피그마 case(22298:48305)와 비교한 '일정 마감일 case'를 더했어요. 위 전체 캡처는 배너가 보이던 12/4 기준이에요.<br>측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 홈 메인 화면 · 피그마 간소화안_장부 메인_Full case 2배 이미지와 비교<br>제외: 데이터에 따라 바뀌는 금액·건수, 기기마다 다른 상태 바 높이<br>참고: 손익 금액 숫자 너비 2% 차이는 폰트 파일 차이라 제외<br>범위: 레이아웃·간격·크기·정렬·컴포넌트 스타일만 비교 · 데이터·문구·카드 노출 여부처럼 상태에 따라 바뀌는 차이는 제외</p>
+      <p class="method">12/10 재검수(v0.0.12): 자금 현황 카드 높이 · 행 간격은 그대로라 4번 유지, 보낼 돈 옆 '확인 필요 1건'은 데이터 상태라 제외. 위 전체 캡처는 배너가 보이던 12/4 기준이에요.<br>측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 홈 메인 화면 · 피그마 간소화안_장부 메인_Full case 2배 이미지와 비교<br>제외: 데이터에 따라 바뀌는 금액·건수, 기기마다 다른 상태 바 높이<br>참고: 손익 금액 숫자 너비 2% 차이는 폰트 파일 차이라 제외<br>범위: 레이아웃·간격·크기·정렬·컴포넌트 스타일만 비교 · 데이터·문구·카드 노출 여부처럼 상태에 따라 바뀌는 차이는 제외</p>
     </details>
+
+    <div class="cases">
+      <div class="case" id="home-main-banner-fold">
+        <div class="case-h"><span>배너 접힘</span>
+          <div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21846-39386" target="_blank" rel="noopener" title="간소화안_장부 메인_case.배너접힘">피그마 링크 ↗</a></div></div>
+        <div class="s-body">
+          <div class="shots">
+            <div><h3>디자인 원본</h3><div class="shot">
+              <img src="img/home-fold-orig.webp" width="750" height="252" alt="피그마 배너 접힘 케이스, 연한 파랑 테두리의 '오늘의 미션 3개 남았어요' 바" loading="lazy">
+              <div class="mk" data-n="7" style="left:4.27%;top:45.24%;width:91.47%;height:38.1%"><i>7</i></div></div></div>
+            <div><h3>현재 개발 화면</h3><div class="shot">
+              <img src="img/home-fold-dev.webp?v=2" width="750" height="252" alt="개발 앱 상단(iPhone 13 mini 375pt, v0.0.12), 별 아이콘과 노란 테두리의 '별빛 2730P' 바" loading="lazy">
+              <div class="mk" data-n="7" style="left:4.27%;top:41.27%;width:91.47%;height:38.1%"><i>7</i></div></div></div>
+          </div>
+          <div class="rv" aria-label="배너 접힘 검수 내역">
+            <div class="rv-h">
+              <h3>검수 내역</h3><span class="rv-scope">배너 접힘</span>
+              <span class="all">수정 필요 1건</span>
+            </div>
+            <div class="f" data-n="7"><span class="no">7</span><div>
+              <p class="t">상단 미션 바</p>
+              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">테두리 색</span><span class="v2"><span class="c">#FFDD9A</span><span class="ar">→</span><span class="n">#DEE9FF</span></span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">노랑 계열</span><span class="ar">→</span><span class="n">그라데이션</span></span></div><div class="sr"><span class="k">그라데이션 시작 색</span><span class="v2"><span class="c">#FFFDFC</span><span class="ar">→</span><span class="n">#FFFFFF</span></span></div><div class="sr"><span class="k">그라데이션 끝 색</span><span class="v2"><span class="c">#FFFBF5</span><span class="ar">→</span><span class="n">#F3FBFF</span></span></div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case" id="home-main-sched-badge">
+        <div class="case-h"><span>다가오는 일정</span>
+          <div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=22298-48305" target="_blank" rel="noopener" title="간소화안_장부 메인_case · 다가오는 일정">피그마 링크 ↗</a></div></div>
+        <div class="s-body">
+          <div class="shots">
+            <div><h3>디자인 원본</h3><div class="shot">
+              <img src="img/home-sched-design.webp" width="718" height="792" alt="피그마 다가오는 일정 케이스, 같은 날 일정은 날짜 박스 하나와 세로선으로 묶이고 '마감일' · '임박' · '예상' 배지" loading="lazy">
+              <div class="mk" data-n="8" style="left:21.45%;top:54.29%;width:12.53%;height:6.57%"><i>8</i></div><div class="mk" data-n="9" style="left:6.13%;top:17.68%;width:13.93%;height:58.08%"><i>9</i></div></div></div>
+            <div><h3>현재 개발 화면</h3><div class="shot">
+              <img src="img/home-sched-dev.webp" width="718" height="792" alt="개발 앱 홈 다가오는 일정(iPhone 13 mini 375pt, v0.0.12), 같은 날 일정 5개마다 '10 오늘' 날짜 박스와 '마감일' 배지" loading="lazy">
+              <div class="mk" data-n="8" style="left:21.50%;top:22.98%;width:12.26%;height:6.06%"><i>8</i></div><div class="mk" data-n="9" style="left:6.13%;top:17.68%;width:13.93%;height:73.23%"><i>9</i></div></div></div>
+          </div>
+          <div class="rv" aria-label="다가오는 일정 검수 내역">
+            <div class="rv-h">
+              <h3>검수 내역</h3><span class="rv-scope">다가오는 일정</span>
+              <span class="all">수정 필요 2건</span>
+            </div>
+            <div class="f" data-n="8"><span class="no">8</span><div>
+              <p class="t">마감일 배지</p>
+              <p class="loc">다가오는 일정 › 제목 아래 배지</p>
+              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">높이</span><span class="v2"><span class="c">18</span><span class="ar">→</span><span class="n">20</span></span></div><div class="sr"><span class="k">좌우 패딩</span><span class="v2"><span class="c">6</span><span class="ar">→</span><span class="n">4</span></span></div><div class="sr"><span class="k">폰트</span><span class="v2"><span class="c">10 Bold</span><span class="ar">→</span><span class="n">12 Bold</span></span></div><div class="sr"><span class="k">배경</span><span class="v2"><span class="c">#FFE5E8</span><span class="ar">→</span><span class="n">#FFE8EA</span></span></div><div class="sr"><span class="k">글자 색</span><span class="v2"><span class="c">#F0384A</span><span class="ar">→</span><span class="n">#FA4553</span></span></div></div></div></div>
+            <div class="f" data-n="9"><span class="no">9</span><div>
+              <p class="t">같은 날짜 일정</p>
+              <p class="loc">다가오는 일정 › 왼쪽 날짜 박스</p>
+              <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">날짜 박스</span><span class="v2"><span class="c">행마다 표시</span><span class="ar">→</span><span class="n">날짜별 첫 행만</span></span></div><div class="sr"><span class="k">이어지는 행</span><span class="v2"><span class="c"></span><span class="ar"></span><span class="n">세로선 · 점 추가</span></span></div></div></div></div>
+          </div>
+        </div>
+        <details class="ok"><summary>측정 방법</summary><p class="method">12/10 재검수(v0.0.12): 다가오는 일정에 '마감일' 배지가 생겨 피그마 다가오는 일정 case(22298:48305)와 비교했어요.</p></details>
+      </div>
+    </div>
+
   </section>
 
 <section class="screen" id="home-edit" data-cat="home" data-menu="home-edit">
@@ -7002,4 +7005,33 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 <script>
 document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go); if(!el) return; if(el.tagName==='DETAILS') el.open=true; const ov=document.getElementById('proc-ov'); ov.scrollTop+=el.getBoundingClientRect().top-80;}));
 </script>
+<style id="read-css">
+/* 가독성 기준 (2026-12-14): 번호+제목 → 속성별 값 → 상태 */
+.s-how{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--sub)}
+.rv-h{justify-content:flex-start;gap:8px}
+.rv-scope{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#f2f3f5;color:var(--sub);font-size:12px;font-weight:600;white-space:nowrap}
+.f .spec{container-type:inline-size}
+.f .sr .k{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
+.f .sr .c{color:#6b7280}
+.f .sr .ar{color:#9aa0aa}
+.f .sr .n,.f.done .sr .n,.f.hold .sr .n,.f.wait .sr .n{color:#1f2328;font-weight:700}
+.f.done .spec,.f.done .note,.f.done .loc{opacity:1}
+.f.done .sr .c,.f.done .sr .ar{display:inline}
+.f.done .sr .n{grid-column:auto}
+@container (max-width:260px){
+  .f .sr{grid-template-columns:minmax(0,auto) 12px minmax(0,1fr);row-gap:0}
+  .f .sr .k{grid-column:1/-1}
+  .f .sr .c,.f .sr .n{max-width:none;text-align:left}
+  .f .sr .c:empty,.f .sr .c:empty+.ar{display:none}
+}
+/* 가이드 첫 화면 */
+.proc .who-l{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:15px;line-height:1.6;color:var(--body)}
+.proc .who-l b{color:var(--fg)}
+.proc .gs-note{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.proc .g-folds{display:grid;gap:10px;margin-top:24px}
+.proc .g-folds details.crit{margin:0}
+.proc .g-folds blockquote.msg{margin:8px 0 0}
+/* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
+@media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
+</style>
 </body></html>
