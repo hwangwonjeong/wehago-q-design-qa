@@ -795,7 +795,7 @@ Figma: (프레임 링크)
         <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
       </div></details>
-      <details class="gf" id="g-prep"><summary>초기 환경 설정<span>검수 담당자용 세팅 안내</span></summary>
+      <details class="gf" id="g-prep"><summary>초기 환경 설정<span class="who d">검수 담당자용</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
@@ -7248,5 +7248,6 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 /* 참고 자료: 선만 있는 박스 */
 .proc details.gf{border:1px solid var(--g-line);background:#fff}
 .proc details.gf .gs-need,.proc details.gf .gs-tip,.proc details.gf .gs-cmd:not(.pr){background:#f5f6f8}
+.proc details.gf>summary span.who{font-size:12px;font-weight:600;color:var(--blue);margin-left:2px}
 </style>
 </body></html>
