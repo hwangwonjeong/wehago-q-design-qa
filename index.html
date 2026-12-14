@@ -92,6 +92,9 @@
 .proc .gs-fig{margin:12px 0 0}
 .proc .gs-fig img{display:block;max-width:240px;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 .proc .gs-slot{display:grid;place-items:center;min-height:120px;padding:16px;border:1.5px dashed var(--line2);border-radius:10px;background:#FAFAFB;font-size:13px;color:var(--mute);text-align:center;line-height:1.5}
+.proc .gs-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}
+.proc .gs-pair .gs-fig img{max-width:100%}
+@media (max-width:560px){.proc .gs-pair{grid-template-columns:1fr}}
 .proc .gs-fig figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
 .proc .gs-step kbd{display:inline-block;padding:0 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--card);font:inherit;font-size:13px;line-height:20px;color:var(--fg)}
 .proc .gs-step .path{font-weight:700;color:var(--fg)}
@@ -759,7 +762,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
             <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 눌러요.</li>
             <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 거예요.</li>
           </ol>
-          <figure class="gs-fig"><div class="gs-slot">스크린샷 추가 예정<br>프레임 우클릭 › Copy link to selection 메뉴</div></figure>
+          <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">5</span><div>
@@ -767,10 +770,10 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <p>여러 화면을 한꺼번에 검수하거나 파일 전체를 전달할 때 써요.</p>
           <ol class="gs-do">
             <li>Figma 오른쪽 위 <span class="path">Share</span>를 눌러요.</li>
-            <li>창 아래 <span class="path">Copy link</span>를 눌러요.</li>
+            <li>창 오른쪽 위 <span class="path">Copy link</span>를 눌러요.</li>
           </ol>
           <p class="gs-tip">링크를 받는 사람에게 파일 보기 권한이 있어야 열려요.</p>
-          <figure class="gs-fig"><div class="gs-slot">스크린샷 추가 예정<br>Share 창의 Copy link 버튼</div></figure>
+          <div class="gs-pair"><figure class="gs-fig"><img src="img/gs-figma-share-btn.jpg" width="550" height="340" alt="Figma 오른쪽 위 Share 버튼 강조" loading="lazy"><figcaption>① 오른쪽 위 Share</figcaption></figure><figure class="gs-fig"><img src="img/gs-figma-share-dialog.jpg" width="1080" height="992" alt="Share this file 창 오른쪽 위 Copy link 강조" loading="lazy"><figcaption>② 창 오른쪽 위 Copy link</figcaption></figure></div>
         </div></div>
 
         <div class="gs-step"><span class="gs-n">6</span><div>
