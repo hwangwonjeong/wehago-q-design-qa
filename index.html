@@ -815,19 +815,19 @@ body.cm-hide .shot .cm-pin{display:none!important}
       </div>
     </details>
     <h3 class="sec" id="g-fix">검수 절차</h3>
-    <ol class="flow3">
-      <li><span class="f3-n">1</span><h4>최초 검수</h4>
-        <div class="f3-r"><span class="who c">Claude</span><p>개발 화면을 캡처해 Figma와 비교하고 카드를 만듭니다.</p></div>
-        <div class="f3-r"><span class="who d">검수 담당자</span><p>카드를 확인하고 문서 링크를 개발자에게 보냅니다.</p></div>
-      </li>
-      <li><span class="f3-n">2</span><h4>수정 및 반영</h4>
-        <div class="f3-r"><span class="who">개발자</span><p>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 누릅니다.</p><p>반영이 어려우면 <span class="ex">보류</span>를 누르고 사유를 적습니다.</p></div>
-      </li>
-      <li><span class="f3-n">3</span><h4>재검수</h4>
-        <div class="f3-r"><span class="who d">검수 담당자</span><p>Claude에 재검수를 요청합니다.</p></div>
-        <div class="f3-r"><span class="who c">Claude</span><p><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.</p></div>
-        <ul class="f3-res"><li><span class="r-ok">차이 없음</span>검수 완료</li><li><span class="r-ng">차이 남음</span>수정 필요 → 2단계부터 다시</li></ul>
-      </li>
+    <ol class="tl3">
+      <li class="st"><span class="sn">1</span><div>
+        <h3>최초 검수</h3>
+        <ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교하고 카드를 만듭니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 확인하고 문서 링크를 개발자에게 보냅니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">2</span><div>
+        <h3>수정 및 반영</h3>
+        <ul class="role"><li><span class="who">개발자</span><div>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 누릅니다.<br>반영이 어려우면 <span class="ex">보류</span>를 누르고 사유를 적습니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">3</span><div>
+        <h3>재검수</h3>
+        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.<ul class="res"><li><span class="r-ok">차이 없음</span>검수 완료</li><li><span class="r-ng">차이 남음</span>수정 필요 → 2단계부터 다시</li></ul></div></li></ul>
+      </div></li>
     </ol>
     <div class="g-folds">
       <details class="crit"><summary class="crit-t">Claude 요청 예시</summary>
@@ -7079,6 +7079,42 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .g-folds details.crit[open]>summary.crit-t{margin-bottom:4px;border-bottom:1px solid var(--line)}
 .proc .who-l li{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:baseline}
 .proc .who-l li>b{white-space:nowrap}
+/* 토스 스타일: 면으로 구분, 선 최소화 (2026-12-14) */
+.proc{--t-sf:#f2f4f6;--t-sf2:#f9fafb;--t-fg:#191f28;--t-body:#4e5968;--t-sub:#6b7684;--t-blue:#3182f6}
+.proc h3.sec{margin-top:44px;font-size:20px;font-weight:700;color:var(--t-fg)}
+.proc .who-l{margin-top:16px;padding:16px 20px;border-radius:16px;background:var(--t-sf2);color:var(--t-body)}
+.proc details.gs,.proc .g-folds details.crit{margin-top:20px;padding:0;border:0;border-radius:16px;background:var(--t-sf)}
+.proc details.gs>summary,.proc .g-folds details.crit>summary.crit-t{min-height:56px;margin:0;padding:0 20px;border:0;box-sizing:border-box}
+.proc details.gs>summary b,.proc .g-folds details.crit>summary.crit-t{font-size:17px;font-weight:700;color:var(--t-fg)}
+.proc details.gs>summary span{color:var(--t-sub)}
+.proc .g-folds details.crit[open]{padding:0 0 20px}
+.proc .g-folds details.crit[open]>summary.crit-t{margin:0 0 4px;border:0}
+.proc .g-folds details.crit>:not(summary){margin-left:20px;margin-right:20px}
+.proc .g-folds{gap:8px;margin-top:28px}
+.proc .g-folds details.crit{margin:0}
+.proc .gs-in{border-top:0;padding:0 20px 24px}
+.proc .gs-need,.proc .gs-cmd,.proc .gs-tip,.proc details.gs .msg,.proc .g-folds .msg,.proc .crit-tb{border:0;border-radius:12px;background:#fff}
+.proc .gs-tip{padding:12px 14px;color:var(--t-body)}
+.proc .gs-tip.warn{background:#fff4f4}
+.proc .gs-fig img{border:0;border-radius:12px}
+.proc details.gs .ex,.proc .g-folds .ex,.proc .crit code{background:#fff}
+.proc .crit-tb th,.proc .crit-tb td{border-bottom:0}
+.proc .crit-tb thead th{background:var(--t-sf2)}
+.proc ol.tl3{margin-top:20px}
+.proc ol.tl3 li.st{padding-bottom:28px}
+.proc ol.tl3 li.st:last-child{padding-bottom:0}
+.proc ol.tl3 .sn{background:var(--t-blue);color:#fff}
+.proc ol.tl3 li.st:not(:last-child)::before{background:#e5e8eb}
+.proc ol.tl3 h3{color:var(--t-fg)}
+.proc ol.tl3 ul.role div{color:var(--t-body)}
+.proc dl.use-g{padding:6px 20px;border-radius:16px;background:var(--t-sf2)}
+.proc dl.use-g dt,.proc dl.use-g dd{border-top:0;padding:12px 0}
+.proc .faq{margin-top:16px;border-top:0;display:grid;gap:8px}
+.proc .faq details{border:0;border-radius:16px;background:var(--t-sf);padding:0 20px}
+.proc .faq summary{padding:17px 0;color:var(--t-fg)}
+.proc .faq p{margin:0 0 18px;padding:0;color:var(--t-body)}
+@media (max-width:560px){.proc dl.use-g dd{padding-top:0}}
+.proc dl.use-g .ex,.proc ol.tl3 .ex{background:#e9ecf0}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
 </style>
