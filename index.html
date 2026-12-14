@@ -98,6 +98,11 @@
 .proc .gs-fig figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
 .proc .gs-step kbd{display:inline-block;padding:0 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--card);font:inherit;font-size:13px;line-height:20px;color:var(--fg)}
 .proc .gs-cmd{margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#F7F8FA;border:1px solid var(--line);overflow-x:auto;font-size:13px;line-height:1.5}
+.proc .gs-cmd.has-copy{position:relative;padding-right:44px}
+.proc .gs-copy{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer}
+.proc .gs-copy:hover{background:#ECEEF2;color:var(--fg)}
+.proc .gs-copy svg{width:17px;height:17px}
+.proc .gs-copy.ok{color:#105AFF}
 .proc .gs-cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg)}
 .proc .gs-step .path{font-weight:700;color:var(--fg)}
 </style>
@@ -750,7 +755,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
             <li>받은 앱 파일(.tar.gz)을 더블클릭해서 압축을 풀어요. <span class="path">WEHAGOQ.app</span>이 생겨요. Downloads 폴더에 두면 편해요.</li>
-            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요.<pre class="gs-cmd"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어가요.</li>
+            <li>Device Hub에서 iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 눌러요.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>파일이 다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력한 뒤, <span class="path">WEHAGOQ.app</span>을 터미널 창에 끌어다 놓으면 경로가 자동으로 들어가요.</li>
             <li>파일이 커서 설치에 몇 분 걸려요. 터미널에 다시 입력 줄이 나오면 끝난 거예요.</li>
             <li>iPhone 13 mini 홈 화면에 생긴 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인해요.</li>
           </ol>
@@ -6960,5 +6965,12 @@ button,input,textarea,select{letter-spacing:inherit}
 (()=>{const fit=t=>{t.style.height='auto'; t.style.height=Math.min(160,t.scrollHeight+2)+'px';};
 document.addEventListener('input',e=>{const t=e.target; if(t.matches&&t.matches('.hc-in textarea,.hc-c textarea')) fit(t);});
 new MutationObserver(()=>document.querySelectorAll('.hc-in textarea,.hc-c textarea').forEach(t=>{if(t.value&&!t.dataset.fit){t.dataset.fit=1; fit(t);}})).observe(document.body,{childList:true,subtree:true});})();
+</script>
+<script>
+document.querySelectorAll('.gs-copy').forEach(b=>{const ico=b.innerHTML, ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+b.addEventListener('click',()=>{const c=b.parentElement.querySelector('code'), txt=c.textContent;
+const done=()=>{b.innerHTML=ok;b.classList.add('ok');b.title='복사됨';setTimeout(()=>{b.innerHTML=ico;b.classList.remove('ok');b.title='복사';},1500);};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=false;try{k=document.execCommand('copy');}catch(e){} if(k){s.removeAllRanges();done();}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel);}else sel();});});
 </script>
 </body></html>
