@@ -744,10 +744,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="proc-t">디자인 검수 가이드</h2>
     <p class="lead">캡처에 표시된 번호로 수정 위치를 찾고, 같은 번호의 카드에서 수정 내용을 확인합니다.<br>카드의 값은 <b>개발 현재값 → 디자인 기준값</b> 순서로 표시합니다.</p>
-
-    <div class="flow" role="navigation" aria-label="검수 흐름"><button type="button" data-go="g-prep"><b>①</b> 처음 준비<small>한 번만</small></button><span class="flow-ar" aria-hidden="true">→</span><button type="button" data-go="g-req"><b>②</b> 검수 요청</button><span class="flow-ar" aria-hidden="true">→</span><button type="button" data-go="g-fix"><b>③</b> 반영 확인</button></div>
     <details class="gs" id="g-prep">
-      <summary><b>검수 환경 준비</b><span>처음 검수하는 담당자용</span></summary>
+      <summary><b>① 처음 준비</b><span>처음 한 번만 · 눌러서 펼치기</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
@@ -793,7 +791,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
       </div>
     </details>
-    <h3 class="sec" id="g-req">검수 요청</h3>
+    <h3 class="sec" id="g-req">② 검수 요청</h3>
     <div class="gs-req">
         <div class="gs-step"><span class="gs-n">1</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
@@ -812,21 +810,17 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>검수 절차</b>를 따릅니다.</p>
+          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>③ 수정·반영 확인</b>으로 넘어갑니다.</p>
         </div></div>
     </div>
 
-    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <h3 class="sec" id="g-fix">③ 수정·반영 확인</h3>
     <ol>
       <li class="st"><span class="sn">1</span><div>
-        <h3>최초 검수</h3>
-        <ul class="role"><li><span class="who c">Claude</span><div>시뮬레이터에서 개발 화면을 캡처하고 Figma와 비교해 검수 카드 초안을 작성합니다.</div></li><li><span class="who d">검수 담당자</span><div>수정 요청을 확정하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">2</span><div>
         <h3>수정 및 배포</h3>
         <ul class="role"><li><span class="who">개발자</span><div>수정·배포 후 반영한 카드에서 <span class="ex">반영 완료</span>를 선택합니다.<br>반영하기 어려운 항목은 <span class="ex">보류</span>를 선택하고 사유를 입력합니다.<br>확인이 필요한 내용은 캡처 위치에 코멘트로 남깁니다.</div></li></ul>
       </div></li>
-      <li class="st"><span class="sn">3</span><div>
+      <li class="st"><span class="sn">2</span><div>
         <h3>정기 반영 확인</h3>
         <ul class="role"><li><span class="who d">검수 담당자</span><div>기간을 정해 Claude에 반영 확인을 요청합니다.</div></li><li><span class="who c">Claude</span><div>지난 반영 확인 이후 <span class="ex">반영 완료</span>로 표시된 항목을 최신 빌드에서 다시 검수합니다.<ul><li><b>검수 완료</b> — 디자인 기준을 충족한 항목</li><li><b>수정 필요</b> — 차이가 남은 항목. 카드를 수정 필요로 되돌리고 남은 차이를 캡처 위치에 코멘트로 남깁니다.</li></ul></div></li></ul>
         <details class="ask-ex"><summary>Claude 요청 예시 <span class="who d">검수 담당자</span></summary>
