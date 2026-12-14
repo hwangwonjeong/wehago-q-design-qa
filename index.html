@@ -745,9 +745,56 @@ body.cm-hide .shot .cm-pin{display:none!important}
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="proc-t">디자인 검수 가이드</h2>
-    <ul class="who-l"><li><b>개발자</b><span>검수 카드에서 수정 사항을 확인하고, 빌드에 반영한 뒤 ‘반영 완료’를 선택해요.</span></li><li><b>검수 담당자</b><span>처음 검수한다면 ‘처음 시작하기’를 펼쳐 주세요. 환경이 준비됐다면 ‘검수 절차’부터 보면 돼요.</span></li></ul>
-    <details class="gs" id="g-prep">
-      <summary><b>처음 시작하기</b><span>환경 설정부터 첫 검수까지</span></summary>
+    <ul class="who-l"><li><b>개발자</b><span>검수 카드에서 수정 사항을 확인하고, 수정 사항이 검수용 빌드에 반영되면 ‘반영 완료’를 선택합니다.</span></li><li><b>검수 담당자</b><span>처음 검수하는 경우 <button type="button" class="g-go" data-go="g-prep">‘처음 시작하기’</button>를 먼저 확인합니다. 환경 설정을 마쳤다면 <button type="button" class="g-go" data-go="g-fix">‘검수 절차’</button>부터 진행합니다.</span></li></ul>
+
+    <h3 class="sec" id="g-use">검수 내역 사용법</h3>
+    <dl class="use-g">
+      <dt>상태 필터</dt><dd>검수 내역 상단 탭을 선택하면 해당 상태의 카드만 볼 수 있습니다. 카드 수는 화면 블록별로 집계됩니다. ‘완료’ 탭에는 반영 완료와 검수 완료 항목이 표시됩니다.</dd>
+      <dt>이름 설정</dt><dd>오른쪽 위 ‘이름 설정’에서 등록한 이름이 상태 변경 내역과 코멘트에 표시됩니다.</dd>
+      <dt>반영 완료 · 보류</dt><dd>상태를 변경할 수 있는 카드에 마우스를 올리면 오른쪽 위에 ‘반영 완료’와 ‘보류’ 버튼이 나타납니다. 선택한 버튼을 다시 누르면 해제됩니다.</dd>
+      <dt>보류 사유</dt><dd>‘보류’를 선택하면 사유 입력창이 열립니다. 등록한 사유는 클릭해 수정할 수 있습니다.</dd>
+      <dt>코멘트</dt><dd>오른쪽 아래 ‘코멘트 남기기’를 켜고 캡처에서 해당 위치를 클릭합니다. 확인이 끝나면 ‘해결’을 선택합니다.</dd>
+      <dt>코멘트 보기</dt><dd>‘미해결’은 열린 코멘트만 표시합니다. ‘전체’는 해결된 코멘트까지 표시합니다. ‘숨김’을 선택하면 코멘트 표시를 끕니다.</dd>
+    </dl>
+
+    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <ol class="tl3">
+      <li class="st"><span class="sn">1</span><div>
+        <h3>최초 검수</h3>
+        <ul class="role"><li><b class="rn">Claude</b><div>개발 화면을 캡처해 Figma와 비교한 뒤 검수 카드를 작성합니다.</div></li><li><b class="rn">검수 담당자</b><div>카드를 검토하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">2</span><div>
+        <h3>수정 및 반영</h3>
+        <ul class="role"><li><b class="rn">개발자</b><div>수정 사항이 검수용 빌드에 반영되면 카드에서 ‘반영 완료’를 선택합니다. 반영이 어려운 경우 ‘보류’를 선택하고 사유를 입력합니다.</div></li></ul>
+      </div></li>
+      <li class="st"><span class="sn">3</span><div>
+        <h3>재검수</h3>
+        <ul class="role"><li><b class="rn">검수 담당자</b><div>Claude에 재검수를 요청합니다.</div></li><li><b class="rn">Claude</b><div>‘반영 완료’로 표시된 항목을 최신 빌드에서 다시 확인합니다. 디자인 기준을 충족하면 ‘검수 완료’로 처리합니다. 차이가 남으면 ‘수정 필요’로 되돌리고, 남은 차이를 캡처의 해당 위치에 코멘트로 남깁니다.</div></li></ul>
+      </div></li>
+    </ol>
+
+    <div class="gf-list">
+      <details class="gf" id="g-ask"><summary>Claude 요청 예시</summary><div class="gf-in">
+        <h4>최초 검수</h4>
+        <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
+Figma: (프레임 링크)
+재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
+        <p class="gs-note">재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다. 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
+        <h4>재검수</h4>
+        <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
+        <p class="gs-note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
+      </div></details>
+      <details class="gf" id="g-crit"><summary>측정 기준 · 카드 작성 규칙</summary><div class="gf-in">
+        <h4>측정 기준</h4>
+        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 화면 아래 ‘측정 방법’에 적습니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 같은 데이터 차이는 검수하지 않습니다.</li></ul>
+        <h4>카드 작성</h4>
+        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에 적습니다.</li><li>특정 계정이나 화면 상태에서만 보이는 항목은 위치란에 재현 조건을 <code>진입 경로 · 화면 상태</code> 한 줄로 적습니다. 예 <code>홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상</code></li></ul>
+        <h4>검수 제한 및 메뉴 상태</h4>
+        <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>Claude는 신청·연결·탈퇴처럼 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
+        <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
+        <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
+      </div></details>
+      <details class="gf" id="g-prep"><summary>처음 시작하기<span>환경 설정부터 첫 검수까지</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
@@ -763,10 +810,10 @@ body.cm-hide .shot .cm-pin{display:none!important}
           <p>시뮬레이터는 Xcode 안에 들어 있어 Xcode를 먼저 설치합니다.</p>
           <ol class="gs-do">
             <li><a href="https://apps.apple.com/kr/app/xcode/id497799835?mt=12" target="_blank" rel="noopener">Mac App Store의 Xcode</a>에서 받기를 누릅니다. 용량이 커서 오래 걸립니다.</li>
-            <li>Xcode를 처음 실행하면 받을 플랫폼을 고르는 창이 뜹니다. <span class="path">iOS</span>를 선택하고 설치합니다.</li>
-            <li>창을 닫았다면 <span class="path">Xcode › Settings › Components</span>에서 iOS를 받습니다.</li>
+            <li>Xcode를 처음 실행하면 받을 플랫폼을 고르는 창이 표시됩니다. <span class="path">iOS</span>를 선택하고 설치합니다.</li>
+            <li>창을 닫았다면 <span class="path">Xcode › Settings › Components</span>에서 iOS를 받습니다. iOS 옆에 ‘Get’이 있으면 눌러 받고, 용량만 표시되면 이미 설치된 상태입니다.</li>
           </ol>
-          <figure class="gs-fig"><img src="img/gs-xcode-components.jpg?v=3" width="1200" height="788" alt="Xcode Settings의 Components 화면, Platform Support에서 iOS 항목 강조" loading="lazy" style="max-width:100%;border-radius:2.9%/4.4%"><figcaption>Xcode › Settings › Components — iOS 옆에 Get이 있으면 눌러 받습니다. 용량만 보이면 이미 설치된 상태입니다.</figcaption></figure>
+          <figure class="gs-fig"><img src="img/gs-xcode-components.jpg?v=3" width="1200" height="788" alt="Xcode Settings의 Components 화면, Platform Support에서 iOS 항목 강조" loading="lazy" style="max-width:100%;border-radius:2.9%/4.4%"><figcaption>Components 화면</figcaption></figure>
         </div></div>
         <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>검수용 기기 만들기 — iPhone 13 mini</h4>
@@ -775,21 +822,21 @@ body.cm-hide .shot .cm-pin{display:none!important}
             <li>Spotlight(<kbd>⌘</kbd> <kbd>Space</kbd>)에서 <span class="path">터미널</span>을 엽니다.</li>
             <li>아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl create "iPhone 13 mini" "iPhone 13 mini"</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre></li>
             <li><span class="path">Xcode › Open Developer Tool › Device Hub</span>를 엽니다.</li>
-            <li>왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 뜹니다.</li>
+            <li>왼쪽 <span class="path">Available</span> 목록에서 <span class="path">iPhone 13 mini</span>를 선택하면 오른쪽에 기기 화면이 표시됩니다.</li>
           </ol>
           <p class="gs-tip">Xcode 27부터는 Simulator 앱 대신 Device Hub에서 시뮬레이터를 엽니다.</p>
-          <div class="gs-pair eq"><figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg?v=2" width="1102" height="768" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Xcode › Open Developer Tool › Device Hub</figcaption></figure><figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub — 왼쪽에서 iPhone 13 mini를 선택하면 오른쪽에 기기 화면이 뜹니다</figcaption></figure></div>
+          <div class="gs-pair eq"><figure class="gs-fig"><img src="img/gs-xcode-devicehub.jpg?v=2" width="1102" height="768" alt="Xcode 메뉴의 Open Developer Tool 하위 Device Hub 강조" loading="lazy" style="max-width:100%"><figcaption>Device Hub 메뉴</figcaption></figure><figure class="gs-fig"><img src="img/gs-devicehub.jpg?v=2" width="1200" height="874" alt="Device Hub 왼쪽 목록에서 iPhone 13 mini 시뮬레이터를 선택한 화면" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>Device Hub 기기 화면</figcaption></figure></div>
         </div></div>
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>앱 설치하고 실행하기</h4>
           <ol class="gs-do">
             <li>받은 빌드(.tar.gz)를 더블클릭해 압축을 풉니다. <span class="path">WEHAGOQ.app</span>은 Downloads 폴더에 둡니다.</li>
             <li>iPhone 13 mini를 켜 둔 상태로 터미널에 아래 명령을 붙여넣고 <kbd>Enter</kbd>를 누릅니다.<pre class="gs-cmd has-copy"><code>xcrun simctl install booted ~/Downloads/WEHAGOQ.app</code><button type="button" class="gs-copy" aria-label="명령 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>다른 폴더에 있으면 <code>xcrun simctl install booted </code>까지 입력하고 앱 파일을 터미널 창에 끌어다 놓습니다.</li>
-            <li>몇 분 뒤 터미널에 입력 줄이 다시 나오면 설치가 끝난 것입니다.</li>
-            <li>홈 화면의 WEHAGO Q 아이콘을 눌러 실행하고, 검증용 계정으로 로그인합니다.</li>
+            <li>몇 분 뒤 터미널에 입력 줄이 다시 표시되면 설치가 완료된 것입니다.</li>
+            <li>홈 화면에서 WEHAGO Q 아이콘을 눌러 실행한 뒤 검증용 계정으로 로그인합니다.</li>
           </ol>
           <p>새 빌드를 받으면 같은 명령으로 다시 설치합니다.</p>
-          <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치를 마치고 로그인하면 Device Hub에 이렇게 홈 화면이 뜹니다</figcaption></figure>
+          <figure class="gs-fig"><img src="img/gs-devicehub-home.jpg" width="1200" height="874" alt="Device Hub의 iPhone 13 mini에서 WEHAGO Q 홈 화면이 열린 모습" loading="lazy" style="max-width:100%;border-radius:2.4%/3.3%"><figcaption>설치 후 홈 화면</figcaption></figure>
         </div></div>
         <div class="gs-step"><span class="gs-n">4</span><div>
           <h4>검수할 Figma 프레임 링크 복사</h4>
@@ -798,84 +845,34 @@ body.cm-hide .shot .cm-pin{display:none!important}
             <li>우클릭 › <span class="path">Copy/Paste as › Copy link to selection</span>을 누릅니다.</li>
             <li>복사된 링크 끝에 <code>node-id=</code>가 붙어 있으면 맞게 복사된 것입니다.</li>
           </ol>
-          <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 우클릭 › Copy/Paste as › Copy link to selection (단축키 ⌘L)</figcaption></figure>
+          <figure class="gs-fig"><img src="img/gs-figma-copylink.jpg" width="1076" height="600" alt="Figma 프레임 우클릭 메뉴에서 Copy/Paste as 하위의 Copy link to selection 강조" loading="lazy" style="max-width:100%"><figcaption>프레임 링크 복사 메뉴 (단축키 ⌘L)</figcaption></figure>
           <p class="gs-note">여러 화면을 한꺼번에 맡길 때는 Figma 오른쪽 위 <span class="path">Share › Copy link</span>로 파일 전체 링크를 복사합니다.</p>
         </div></div>
         <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
-          <p>Claude 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열고 이렇게 요청합니다.</p>
-          <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
-Figma: (4번에서 복사한 링크)
-재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-          <p class="gs-note">재현 조건 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
-          <p class="gs-tip">시뮬레이터 접근 허용 창이 뜨면 <b>허용</b>을 누릅니다. Claude가 조작하는 화면은 오른쪽 시뮬레이터 패널에 보입니다.</p>
+          <p>Claude 앱 ‘Code’ 탭에서 검수 문서 폴더를 열고, <button type="button" class="g-go" data-go="g-ask">‘Claude 요청 예시’</button>의 최초 검수 프롬프트로 요청합니다.</p>
+          <p class="gs-tip">시뮬레이터 접근 허용 창이 표시되면 ‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p>
         </div></div>
         <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
-          <p>Claude가 카드를 추가하고 검수 문서에 배포하면 새 카드를 확인합니다. 고칠 내용은 같은 대화에서 요청합니다.<br>확인이 끝나면 문서 링크를 개발자에게 전달하고, 이후는 아래 <b>검수 절차</b>를 따릅니다.</p>
+          <p>Claude가 카드를 추가해 검수 문서에 반영하면 새 카드를 확인합니다. 수정할 내용은 같은 대화에서 요청합니다.<br>확인을 마치면 문서 링크를 개발자에게 전달하고, 이후에는 <button type="button" class="g-go" data-go="g-fix">‘검수 절차’</button>를 따릅니다.</p>
         </div></div>
-      </div>
-    </details>
-    <p class="eb">PROCESS</p><h3 class="sec" id="g-fix">검수 절차</h3>
-    <ol class="tl3">
-      <li class="st"><span class="sn">1</span><div>
-        <h3>최초 검수</h3>
-        <ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교하고 카드를 만듭니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 확인하고 문서 링크를 개발자에게 보냅니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">2</span><div>
-        <h3>수정 및 반영</h3>
-        <ul class="role"><li><span class="who">개발자</span><div>수정한 빌드를 배포하고 카드에서 <span class="ex">반영 완료</span>를 누릅니다.<br>반영이 어려우면 <span class="ex">보류</span>를 누르고 사유를 적습니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">3</span><div>
-        <h3>재검수</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div><span class="ex">반영 완료</span> 카드를 최신 빌드에서 다시 비교합니다.<ul class="res plain"><li>차이가 없으면 검수 완료</li><li>차이가 남으면 수정 필요 → 2단계부터 다시</li></ul></div></li></ul>
-      </div></li>
-    </ol>
-    <div class="g-folds">
-      <details class="crit"><summary class="crit-t">Claude 요청 예시</summary>
-        <h4>최초 검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
-Figma: (프레임 링크)
-재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <h4>재검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <p class="crit-p">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다. 재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다.</p>
-      </details>
-      <details class="crit">
-        <summary class="crit-t">측정 기준 · 카드 작성 규칙</summary>
-        <h4>측정 기준</h4>
-        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 검수 화면 상단에 표시합니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 등 데이터 차이는 검수 범위에서 제외합니다.</li></ul>
-        <h4>카드 작성</h4>
-        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에 적습니다.</li><li>특정 계정이나 화면 상태에서만 보이는 항목은 위치란에 재현 조건을 <code>진입 경로 · 화면 상태</code> 한 줄로 적습니다. 예 <code>홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상</code></li></ul>
-        <h4>검수 제한 및 메뉴 상태</h4>
-        <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>자동 검수 중에는 신청·연결·탈퇴 등 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
-        <p class="crit-p">왼쪽 목록에서 회색으로 표시된 메뉴의 상태입니다.</p>
-        <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
       </details>
     </div>
-    <p class="eb">HOW TO USE</p><h3 class="sec">검수 내역 사용법</h3>
-    <dl class="use-g">
-      <dt>상태 필터</dt><dd>탭을 누르면 그 상태의 카드만 봅니다. 숫자는 블록(기본 화면, 케이스)별로 셉니다.</dd>
-      <dt>이름 설정</dt><dd>오른쪽 위 <span class="ex">이름 설정</span>에서 정한 이름이 반영 완료·보류·코멘트에 표시됩니다.</dd>
-      <dt>반영 완료 · 보류</dt><dd>카드에 마우스를 올리면 오른쪽 위에 <span class="ex ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.4 10.2l2.5 2.5 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>반영 완료</span> <span class="ex ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v6M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>보류</span> 버튼이 나옵니다. 다시 누르면 취소됩니다.</dd>
-      <dt>보류 사유</dt><dd>보류를 누르면 사유를 적습니다. 적은 사유를 누르면 고칠 수 있습니다.</dd>
-      <dt>코멘트</dt><dd>오른쪽 아래 <span class="ex">코멘트 남기기</span>를 켜고 캡처를 누릅니다. 이야기가 끝나면 <span class="ex">해결</span>을 누릅니다.</dd>
-      <dt>코멘트 보기</dt><dd><span class="ex">미해결</span> 열린 코멘트만 · <span class="ex">전체</span> 해결된 것까지 · <span class="ex">숨김</span> 코멘트 끄기</dd>
-    </dl>
 
-      <p class="eb">FAQ</p><h3 class="sec">문제가 생기면</h3>
-      <div class="faq">
-        <details><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’이 떠요</summary><p>macOS가 이 Xcode의 요구 사항에 맞는지 확인합니다. 맞지 않으면 macOS를 업데이트하거나, <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 맞는 버전을 받습니다. 다운로드에는 Apple 계정 로그인이 필요합니다.</p></details>
-        <details><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’가 떠요</summary><p>시뮬레이터용 앱이라 더블클릭으로는 열리지 않습니다. <b>처음 시작하기 3단계</b>의 터미널 명령으로 설치합니다.</p></details>
-        <details><summary>시뮬레이터 접근 허용 창이 떠요</summary><p><b>허용</b>을 누릅니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에 보입니다.</p></details>
-        <details><summary>검수 문서 폴더가 없어요</summary><p>검수 문서 담당자에게 GitHub 저장소 주소와 권한을 받습니다. 내려받은 폴더를 Claude 앱 <b>Code</b> 탭에서 엽니다.</p></details>
-        <details><summary>검수 중 로그인이 풀렸어요</summary><p>시뮬레이터에서 직접 다시 로그인하고, Claude에 <b>“이어서 검수해줘”</b>라고 보냅니다. 계정 정보는 Claude에 알려주지 않습니다.</p></details>
-      </div>
+    <h3 class="sec" id="g-faq">자주 묻는 질문</h3>
+    <div class="faq">
+      <details><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’ 메시지가 표시됩니다.</summary><p>현재 macOS가 설치하려는 Xcode의 요구 사항을 충족하는지 확인합니다. 필요하면 macOS를 업데이트하거나 <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 호환되는 Xcode 버전을 내려받습니다. 다운로드하려면 Apple 계정으로 로그인합니다.</p></details>
+      <details><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’ 메시지가 표시됩니다.</summary><p>이 파일은 시뮬레이터용 빌드입니다. ‘처음 시작하기’의 3단계 ‘앱 설치하고 실행하기’에 나온 터미널 명령으로 설치합니다.</p></details>
+      <details><summary>시뮬레이터 접근 허용 창이 표시됩니다.</summary><p>‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p></details>
+      <details><summary>검수 문서 폴더가 없습니다.</summary><p>검수 문서 담당자에게 GitHub 저장소 주소와 접근 권한을 요청합니다. 내려받은 폴더를 Claude 앱의 ‘Code’ 탭에서 엽니다.</p></details>
+      <details><summary>검수 중 로그인이 풀렸습니다.</summary><p>시뮬레이터에서 직접 다시 로그인한 뒤 Claude에 “이어서 검수해줘”라고 요청합니다. 계정 정보는 시뮬레이터에 직접 입력합니다.</p></details>
+    </div>
   </div></div>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="qa-store.js?v=f24a557e"></script>
+<script src="qa-store.js?v=a55925bf"></script>
 <script>
 (function(){const t=document.querySelector('.tl-date'); if(!t) return; let m=''; document.querySelectorAll('p.method').forEach(p=>{const d=(p.textContent.match(/20\d\d\.\d\d\.\d\d/g)||[]); d.forEach(x=>{if(x>m) m=x;});}); if(m){const [y,mo,d]=m.split('.').map(Number), w='일월화수목금토'[new Date(y,mo-1,d).getDay()], b=document.createElement('b'); b.textContent=String(mo).padStart(2,'0')+'.'+String(d).padStart(2,'0')+' ('+w+')'; t.replaceChildren('최근 검수 ',b);}})();
 (function(){const ov=document.getElementById('proc-ov'),b=document.querySelector('.proc-b[aria-controls="proc-ov"]'); if(!ov||!b) return;
@@ -907,12 +904,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
   <aside class="side" aria-label="메뉴"></aside><div class="side-ft"><button type="button" class="side-guide"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".9" fill="currentColor"/></svg>검수 가이드</button></div>
   </div>
   <div class="content">
-  <p class="empty" hidden>아직 출시 전이라 검수한 화면이 없어요.<br>메뉴별 출시 예정 시기는 왼쪽 메뉴에서 볼 수 있어요.</p>
+  <p class="empty" hidden>아직 출시 전이라 검수한 화면이 없습니다.<br>메뉴별 출시 예정 시기는 왼쪽 메뉴에서 확인할 수 있습니다.</p>
   <section class="screen" id="home-main" data-cat="home" data-menu="main">
     <div class="s-top">
     <div class="crumb"><span>홈 / 홈 메인</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21846-38421" target="_blank" rel="noopener" title="간소화안_장부 메인_Full case">피그마 링크 ↗</a></div></div>
     <div class="s-tr"><h2>홈 메인</h2></div>
-    <p class="s-how">캡처의 번호와 같은 카드에서 수정 내용을 확인하세요.</p>
+    <p class="s-how">캡처 번호에 해당하는 카드에서 수정 사항을 확인합니다.</p>
     </div>
 
     <div class="s-body">
@@ -2858,7 +2855,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
           <h3>검수 내역</h3>
           <span class="all zero">수정 필요 0건</span>
         </div>
-        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같아요.</p>
+        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같습니다.</p>
       </div>
     </div>
 
@@ -4684,7 +4681,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
           <h3>검수 내역</h3>
           <span class="all zero">수정 필요 0건</span>
         </div>
-        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같아요.</p>
+        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같습니다.</p>
       </div>
     </div>
 
@@ -5088,7 +5085,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
           <h3>검수 내역</h3>
           <span class="all zero">수정 필요 0건</span>
         </div>
-        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같아요.</p>
+        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같습니다.</p>
       </div>
     </div>
 
@@ -5519,7 +5516,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
           <h3>검수 내역</h3>
           <span class="all zero">수정 필요 0건</span>
         </div>
-        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같아요.</p>
+        <p class="note" style="margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5">레이아웃·간격·크기가 모두 디자인과 같습니다.</p>
       </div>
     </div>
 
@@ -6409,7 +6406,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
   const keyOf=f=>f.closest('section.screen').id+'--'+f.dataset.n;
   const mkOf=f=>[...f.closest('section.screen').querySelectorAll('.mk[data-n="'+f.dataset.n+'"]')];
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-  if(!db){document.querySelectorAll('.rv').forEach(rv=>{const h=rv.querySelector('.rv-h'); if(h&&!rv.querySelector('.qa-login')){const p=document.createElement('p'); p.className='qa-login'; p.textContent='이 페이지는 지금 보기 전용이에요. 저장 연결 후 완료·보류를 표시할 수 있어요.'; h.after(p);}}); return;}
+  if(!db){document.querySelectorAll('.rv').forEach(rv=>{const h=rv.querySelector('.rv-h'); if(h&&!rv.querySelector('.qa-login')){const p=document.createElement('p'); p.className='qa-login'; p.textContent='이 페이지는 보기 전용입니다. 저장이 연결되면 반영 완료·보류를 표시할 수 있습니다.'; h.after(p);}}); return;}
   if(!db) return;
   let me=null,canW=null,canE=false;
   if(user){try{me=await user.id();}catch(e){} try{canW=await user.can('data.write');}catch(e){} try{canE=!!(await user.canEdit());}catch(e){}}
@@ -6427,7 +6424,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
   const rqSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 13.6V6.6M7 9.4l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const bkSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.2 8.2h4.3a2.4 2.4 0 010 4.8H9M8.8 6.4L7 8.2l1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const hdSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v6M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const errTxt=e=>e&&e.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요. 잠시 후 다시 시도해 주세요';
+  const errTxt=e=>e&&e.code==='invalid_argument'?'저장 권한이 없습니다':'저장하지 못했습니다. 잠시 후 다시 시도해 주십시오';
   const PST={};
   const setSt=(k,st)=>{const had=k in ST, prev=ST[k], d={st,at:Date.now(),by:me||''}; ST[k]=d; PST[k]={d,t:Date.now()}; later(); return db.doc('status/'+k).set(d).catch(e=>{delete PST[k]; if(had) ST[k]=prev; else delete ST[k]; later(); throw e;});};
   const editR=new Set();
@@ -6457,14 +6454,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       if(canW!==false&&(canE||(me&&qaMe(c.by,me)))){const d=el('button','qa-lk','삭제'); d.type='button'; d.addEventListener('click',async e=>{e.stopPropagation(); d.disabled=true; try{await db.doc('fcomments/'+id).delete();}catch(err){d.disabled=false;}}); h.appendChild(d);}
       m.append(h,el('p','fb',c.text)); fc.appendChild(m);});
     if(canW!==false){
-      const ta=el('textarea'); ta.rows=2; ta.placeholder=info(k).st==='hold'?'보류 사유를 남겨 주세요':'댓글을 남겨 주세요'; ta.setAttribute('aria-label','댓글'); ta.value=draft;
+      const ta=el('textarea'); ta.rows=2; ta.placeholder=info(k).st==='hold'?'보류 사유 입력':'댓글 입력'; ta.setAttribute('aria-label','댓글'); ta.value=draft;
       const row=el('div','fa'), go=el('button','go','남기기'); go.type='button'; go.disabled=!draft.trim();
       ta.addEventListener('input',()=>{go.disabled=!ta.value.trim();});
       ta.addEventListener('click',e=>e.stopPropagation());
       const send=async()=>{const v=ta.value.trim(); if(!v) return; go.disabled=true; try{await db.doc('fcomments/'+newId()).set({k,text:v.slice(0,2000),by:me||'',at:Date.now()}); ta.value='';}catch(err){showErr(f,err); go.disabled=false;}};
       go.addEventListener('click',e=>{e.stopPropagation(); send();}); ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault(); send();}});
       row.append(el('span','hint','⌘ Enter로 보내기'),go); fc.append(ta,row); if(focused) ta.focus();
-    }else if(!list.length) fc.appendChild(el('p','fb mute','아직 댓글이 없어요'));
+    }else if(!list.length) fc.appendChild(el('p','fb mute','아직 댓글이 없습니다'));
   }
 
   async function render(){
@@ -6489,7 +6486,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
       else if(st==='hold'){
         if(editR.has(k)&&canW!==false){
           const w=el('label','qa-rin'); w.appendChild(el('span','l','보류'));
-          const inp=document.createElement('input'); inp.type='text'; inp.maxLength=200; inp.value=I.reason||''; inp.placeholder='보류 사유를 적어주세요.'; inp.setAttribute('aria-label','보류 사유'); w.appendChild(inp); box.append(w);
+          const inp=document.createElement('input'); inp.type='text'; inp.maxLength=200; inp.value=I.reason||''; inp.placeholder='보류 사유 입력'; inp.setAttribute('aria-label','보류 사유'); w.appendChild(inp); box.append(w);
           let done=false; const fin=async save=>{if(done) return; done=true; const v=inp.value.trim(); editR.delete(k); if(save&&v!==(I.reason||'')){try{await setReason(k,v);}catch(e){showErr(f,e);}} later();};
           inp.addEventListener('keydown',e=>{if(e.isComposing) return; if(e.key==='Enter'){e.preventDefault(); fin(true);} else if(e.key==='Escape'){e.preventDefault(); e.stopPropagation(); fin(false);}});
           inp.addEventListener('blur',()=>fin(true));
@@ -6562,7 +6559,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
   /* 오른쪽 아래 도구 막대 */
   const dock=el('div','cm-dock'); dock.setAttribute('role','toolbar'); dock.setAttribute('aria-label','코멘트 도구');
   const addB=el('button','add'); addB.type='button'; addB.setAttribute('aria-pressed','false'); addB.innerHTML=ic.cm+'<span class="lb">코멘트 남기기</span>';
-  if(canW===false){addB.disabled=true; addB.dataset.tip='코멘트를 남길 권한이 없어요';}
+  if(canW===false){addB.disabled=true; addB.dataset.tip='코멘트를 남길 권한이 없습니다';}
   const vw=el('div','vw'), vwB=el('button'); vwB.type='button'; vwB.setAttribute('aria-haspopup','menu'); vwB.setAttribute('aria-expanded','false');
   const vwL=el('span','lb'), cnt=el('span','n'); vwB.append(vwL); vwB.insertAdjacentHTML('beforeend',ic.chev); vw.appendChild(vwB);
   dock.append(addB,el('span','sep'),vw); document.body.appendChild(dock);
@@ -6600,7 +6597,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     if(r.right+10+w<=vw0-16) left=r.right+10; else if(r.left-10-w>=16) left=r.left-10-w; else {left=Math.max(16,Math.min(vw0-16-w,r.left)); top=r.bottom+8;}
     if(top+h>vh-76) top=vh-76-h; top=Math.max(72,top);
     pop.style.left=(left+scrollX)+'px'; pop.style.top=(top+scrollY)+'px';}
-  const errOf=e=>e&&e.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요. 잠시 후 다시 시도해 주세요';
+  const errOf=e=>e&&e.code==='invalid_argument'?'저장 권한이 없습니다':'저장하지 못했습니다. 잠시 후 다시 시도해 주십시오';
   function form(ph,onSend,first){
     const wrap=el('div'), f=el('div','fm'+(first?' first':'')), ta=el('textarea'); ta.rows=1; ta.placeholder=ph; ta.setAttribute('aria-label',ph);
     const go=el('button','go'); go.type='button'; go.disabled=true; go.setAttribute('aria-label','보내기'); go.innerHTML=ic.send;
@@ -6620,7 +6617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     pop.append(f); document.body.appendChild(pop); place(draftPin); ta.focus();
   }
   const PCM={};
-  const toggleRes=id=>{const cur=CM[id]; if(!cur){cmErr('코멘트를 찾지 못했어요'); return;} const prev={done:cur.done,doneBy:cur.doneBy,doneAt:cur.doneAt}; const patch=cur.done?{done:false}:{done:true,doneBy:me||'',doneAt:Date.now()};
+  const toggleRes=id=>{const cur=CM[id]; if(!cur){cmErr('코멘트를 찾지 못했습니다'); return;} const prev={done:cur.done,doneBy:cur.doneBy,doneAt:cur.doneAt}; const patch=cur.done?{done:false}:{done:true,doneBy:me||'',doneAt:Date.now()};
     let req; try{req=db.doc('comments/'+id).update(patch);}catch(e){cmErr(errOf(e)+' ['+((e&&(e.code||e.message))||e)+']'); return;}
     Object.assign(cur,patch); PCM[id]={p:patch,t:Date.now()}; try{render();}catch(e){}
     Promise.resolve(req).catch(e=>{delete PCM[id]; if(CM[id]) Object.assign(CM[id],prev); render(); cmErr(errOf(e)+' ['+((e&&(e.code||e.message))||e)+']');});};
@@ -6635,7 +6632,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
         if(canDel){const db0=el('button','tb del'); db0.type='button'; const lbl='삭제'; db0.setAttribute('aria-label',lbl); db0.innerHTML=ic.trash+'<span class="tip">'+lbl+'</span>';
           let armed=false, tm=null; const disarm=()=>{armed=false; clearTimeout(tm); db0.classList.remove('arm'); db0.innerHTML=ic.trash+'<span class="tip">'+lbl+'</span>'; db0.setAttribute('aria-label',lbl); tools.classList.remove('open');};
           db0.onclick=async e=>{e.stopPropagation(); hideTip();
-            if(!armed){armed=true; db0.classList.add('arm'); db0.textContent='삭제'; db0.setAttribute('aria-label',lbl+' 확인: 한 번 더 누르면 삭제돼요'); tools.classList.add('open'); tm=setTimeout(disarm,3000); return;}
+            if(!armed){armed=true; db0.classList.add('arm'); db0.textContent='삭제'; db0.setAttribute('aria-label',lbl+' 확인: 한 번 더 누르면 삭제됩니다'); tools.classList.add('open'); tm=setTimeout(disarm,3000); return;}
             clearTimeout(tm); db0.disabled=true; try{if(isRoot){await Promise.all(Object.keys(RP).filter(k=>RP[k].cid===id).map(k=>db.doc('creplies/'+k).delete())); await db.doc('comments/'+id).delete(); closePop();}else await db.doc('creplies/'+rid).delete();}catch(err){db0.disabled=false; disarm();}};
           db0.addEventListener('blur',()=>{if(armed) setTimeout(()=>{if(armed&&document.activeElement!==db0) disarm();},150);});
           tools.appendChild(db0);}
@@ -6650,8 +6647,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){pin=fals
     const pin=document.querySelector('.cm-pin[data-id="'+id+'"]'); if(!pin) return; pin.classList.add('on');
     pop=el('div','cm-pop'); pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','코멘트 '+pin.textContent);
     const tb0=threadBody(id); tb0.dataset.sig=threadSig(id); pop.append(tb0);
-    if(canW!==false){const {f}=form('답글을 입력해주세요.',async v=>{const rid=newId(), d={cid:id,text:v.slice(0,2000),by:me||'',at:Date.now()}; await db.doc('creplies/'+rid).set(d); RP[rid]=RP[rid]||d; refreshPop();}); pop.appendChild(f);}
-    else pop.appendChild(el('div','ro','코멘트를 남길 권한이 없어요'));
+    if(canW!==false){const {f}=form('답글 입력',async v=>{const rid=newId(), d={cid:id,text:v.slice(0,2000),by:me||'',at:Date.now()}; await db.doc('creplies/'+rid).set(d); RP[rid]=RP[rid]||d; refreshPop();}); pop.appendChild(f);}
+    else pop.appendChild(el('div','ro','코멘트를 남길 권한이 없습니다'));
     document.body.appendChild(pop); place(pin);
   }
   function refreshPop(){if(!pop||!popFor) return; const c=CM[popFor]; if(!c){closePop(); return;}
@@ -6736,7 +6733,7 @@ const QA_HIST=[
   let db=null,user=null,me=null,canE=false,canW=false; const names={}, CM={}, ED={}, openC=new Set();
   let menuOpen=null, editE=null, editC=null, compose=null, draft={}, busy=false;
   const nm=id=>(id&&names[id]&&names[id].name)||'참여자';
-  const err=(box,e)=>{let x=box.querySelector('.hc-err'); if(!x){x=el('p','hc-err'); box.appendChild(x);} x.textContent=e&&e.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요. 잠시 후 다시 시도해 주세요';};
+  const err=(box,e)=>{let x=box.querySelector('.hc-err'); if(!x){x=el('p','hc-err'); box.appendChild(x);} x.textContent=e&&e.code==='invalid_argument'?'저장 권한이 없습니다':'저장하지 못했습니다. 잠시 후 다시 시도해 주십시오';};
   const closeMenu=()=>{if(menuOpen){menuOpen=null; render();}};
 
   function render(){
@@ -6806,7 +6803,7 @@ const QA_HIST=[
               box.appendChild(it);
             });
             if(comp&&db&&canW!==false){
-              const w=el('div','hc-in'), ta=el('textarea'); ta.rows=1; ta.placeholder='댓글을 입력하세요'; ta.setAttribute('aria-label','댓글'); ta.value=draft['n:'+e.id]||'';
+              const w=el('div','hc-in'), ta=el('textarea'); ta.rows=1; ta.placeholder='댓글 입력'; ta.setAttribute('aria-label','댓글'); ta.value=draft['n:'+e.id]||'';
               const go=el('button','go','등록'); go.type='button'; go.disabled=!ta.value.trim();
               ta.addEventListener('input',()=>{draft['n:'+e.id]=ta.value; go.disabled=!ta.value.trim();});
               const send=async()=>{const v=ta.value.trim(); if(!v||busy) return; busy=true; go.disabled=true; const id=newId(), doc={e:e.id,t:v.slice(0,1000),by:me||'',at:Date.now()};
@@ -6880,7 +6877,7 @@ button,input,textarea,select{letter-spacing:inherit}
     TABS.forEach(([k,l])=>{const b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.setAttribute('role','tab'); b.innerHTML='<span></span><span class="c"></span>'; b.firstChild.textContent=l+' ';
       b.addEventListener('click',()=>{rv.dataset.tab=k; upd(rv);}); bar.appendChild(b);});
     h.after(bar); rv._tabs=bar;
-    const em=document.createElement('p'); em.className='rv-empty'; em.textContent='해당하는 항목이 없어요'; em.hidden=true; bar.after(em); rv._empty=em;
+    const em=document.createElement('p'); em.className='rv-empty'; em.textContent='해당하는 항목이 없습니다'; em.hidden=true; bar.after(em); rv._empty=em;
     upd(rv);
   });
   let t=0; new MutationObserver(()=>{clearTimeout(t); t=setTimeout(()=>rvs.forEach(rv=>rv._tabs&&upd(rv)),30);})
@@ -7015,7 +7012,7 @@ const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=ge
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel);}else sel();});});
 </script>
 <script>
-document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go); if(!el) return; if(el.tagName==='DETAILS') el.open=true; const ov=document.getElementById('proc-ov'); ov.scrollTop+=el.getBoundingClientRect().top-80;}));
+document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go); if(!el) return; if(el.tagName==='DETAILS') el.open=true; const ov=document.getElementById('proc-ov'); ov.scrollTo({top:ov.scrollTop+el.getBoundingClientRect().top-72,behavior:'smooth'});}));
 </script>
 <style id="read-css">
 /* 가독성 기준 (2026-12-14): 번호+제목 → 속성별 값 → 상태 */
@@ -7161,5 +7158,67 @@ document.querySelectorAll('.flow [data-go]').forEach(b=>b.addEventListener('clic
 .proc .faq details:hover,.proc .faq details[open]{background:#f5f6f8}
 /* 좁은 화면: 위쪽 버튼이 잘리지 않게 줄바꿈 */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;min-height:63px;row-gap:6px;padding-block:8px}.top .wrap>.tl-meta{margin-left:auto}}
+</style>
+<style id="guide-final">
+/* 가이드 최종 (2026-12-14): 타이포·여백 중심, 펼침은 구분선+제목+화살표 */
+.proc{--g-ink:#191f28;--g-ink2:#4e5968;--g-sub:#8b95a1;--g-line:#e5e8eb;--g-blue:#0b5cff}
+.proc h2{color:var(--g-ink)}
+.proc .who-l{margin:14px 0 0;padding:0;background:none;border-radius:0;gap:6px;font-size:15px;color:var(--g-ink2)}
+.proc .who-l li{grid-template-columns:88px minmax(0,1fr)}
+.proc .who-l b{font-weight:600;color:var(--g-ink)}
+.proc .g-go{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--g-blue);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--g-blue) 35%,transparent);text-underline-offset:3px}
+.proc .g-go:hover{text-decoration-color:var(--g-blue)}
+.proc h3.sec{margin:48px 0 0;padding:0;border:0;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--g-ink)}
+.proc dl.use-g{margin-top:14px;padding:0;background:none;border-radius:0;gap:0 24px;font-size:15px}
+.proc dl.use-g dt,.proc dl.use-g dd{padding:9px 0;border:0}
+.proc dl.use-g dt{font-weight:600;color:var(--g-ink)}
+.proc dl.use-g dd{color:var(--g-ink2)}
+.proc ol.tl3{margin-top:18px}
+.proc ol.tl3 li.st{padding-bottom:26px}
+.proc ol.tl3 li.st:last-child{padding-bottom:0}
+.proc ol.tl3 .sn{width:28px;height:28px;font-size:14px;background:var(--g-blue);color:#fff}
+.proc ol.tl3 li.st{grid-template-columns:28px minmax(0,1fr);gap:16px}
+.proc ol.tl3 li.st:not(:last-child)::before{left:13px;top:34px;background:var(--g-line)}
+.proc ol.tl3 h3{margin:2px 0 0;font-size:17px;font-weight:600;color:var(--g-ink)}
+.proc ol.tl3 ul.role{margin-top:8px}
+.proc ol.tl3 ul.role>li{grid-template-columns:88px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.6}
+.proc ol.tl3 ul.role>li+li{margin-top:4px}
+.proc ol.tl3 .rn{font-weight:600;color:var(--g-ink)}
+.proc ol.tl3 ul.role div{color:var(--g-ink2)}
+.proc .gf-list{margin-top:40px;border-top:1px solid var(--g-line)}
+.proc details.gf{margin:0;padding:0;border:0;border-bottom:1px solid var(--g-line);border-radius:0;background:none}
+.proc details.gf>summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 2px;list-style:none;cursor:pointer;font-size:17px;font-weight:600;color:var(--g-ink)}
+.proc details.gf>summary::-webkit-details-marker{display:none}
+.proc details.gf>summary span{font-size:14px;font-weight:400;color:var(--g-sub)}
+.proc details.gf>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:1.6px solid var(--g-sub);border-bottom:1.6px solid var(--g-sub);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.proc details.gf[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.proc details.gf>.gf-in,.proc details.gf>.gs-in{padding:2px 2px 28px;border:0}
+.proc .gf h4{margin:20px 0 0;font-size:15px;font-weight:600;color:var(--g-ink)}
+.proc .gf-in>h4:first-child{margin-top:4px}
+.proc .gf ul{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.65;color:var(--g-ink2)}
+.proc .gf .crit-p{font-size:15px;color:var(--g-ink2)}
+.proc .gf code{display:inline-block;padding:0 6px;border-radius:5px;background:#f2f4f6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:400;color:var(--g-ink)}
+.proc .gf .crit-tb{border:1px solid var(--g-line);background:#fff}
+.proc .gf .crit-tb th,.proc .gf .crit-tb td{border-bottom:1px solid var(--g-line)}
+.proc .gf .crit-tb tbody tr:last-child>*{border-bottom:0}
+.proc .gs-step h4{font-size:16px;font-weight:600;color:var(--g-ink)}
+.proc .gs-step p,.proc .gs-step ol.gs-do{color:var(--g-ink2)}
+.proc .gs-n{width:26px;height:26px;font-size:13px;background:var(--g-ink);color:#fff}
+.proc .gs-need,.proc .gs-cmd:not(.pr){background:#f5f6f8;border:0;border-radius:10px}
+.proc .gs-tip{padding:10px 14px;border:0;border-radius:10px;background:#f5f6f8;color:var(--g-ink2);font-size:14px}
+.proc .gs-note{color:var(--g-sub);font-size:14px}
+.proc .gs-fig figcaption{color:var(--g-sub)}
+.proc .path{font-weight:500;color:var(--g-ink)}
+.proc .faq{margin-top:10px;border-top:1px solid var(--g-line);display:block}
+.proc .faq details{margin:0;padding:0 2px;border:0;border-bottom:1px solid var(--g-line);border-radius:0;background:none}
+.proc .faq details:hover,.proc .faq details[open]{background:none}
+.proc .faq summary{min-height:54px;padding:12px 0;box-sizing:border-box;font-size:15px;font-weight:500;color:var(--g-ink)}
+.proc .faq p{margin:-2px 0 16px;color:var(--g-ink2)}
+@media (max-width:560px){
+  .proc .who-l li,.proc ol.tl3 ul.role>li{grid-template-columns:1fr;gap:0}
+  .proc dl.use-g{grid-template-columns:1fr}
+  .proc dl.use-g dt{padding-bottom:0}
+  .proc dl.use-g dd{padding-top:2px}
+}
 </style>
 </body></html>

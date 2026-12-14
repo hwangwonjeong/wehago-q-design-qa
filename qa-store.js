@@ -186,10 +186,10 @@
     try{ await load('people'); }catch(e){}
     const bg = document.createElement('div'); bg.className = 'qn-bg';
     bg.innerHTML = '<div class="qn-box" role="dialog" aria-modal="true" aria-labelledby="qn-h"><button type="button" class="qn-x" aria-label="닫기"><img src="img/ic_close.svg" alt=""></button>'
-      + '<section class="qn-pick"><h4 id="qn-h">이름 설정</h4><p>목록에서 내 이름을 골라주세요.<br>코멘트와 상태 변경 내역에 이 이름이 표시됩니다.</p>'
+      + '<section class="qn-pick"><h4 id="qn-h">이름 설정</h4><p>목록에서 내 이름을 선택합니다.<br>코멘트와 상태 변경 내역에 이 이름이 표시됩니다.</p>'
       + '<div class="qn-body"><div class="qn-in qn-sb"><input type="search" placeholder="이름을 검색해주세요." aria-label="이름 검색"><button type="button" class="qn-clr" aria-label="지우기"><img src="img/ic_del_fill.svg" alt=""></button><svg class="qn-sic" viewBox="0 0 18 18" aria-hidden="true"><path transform="translate(1.8 1.8)" d="M6.03735 0C9.37169 0 12.0747 2.70302 12.0747 6.03735C12.0747 7.50198 11.5528 8.84447 10.6853 9.88989L13.5974 12.802C13.817 13.0217 13.8171 13.3778 13.5974 13.5974C13.3778 13.8171 13.0217 13.817 12.802 13.5974L9.88989 10.6853C8.84447 11.5528 7.50198 12.0747 6.03735 12.0747C2.70302 12.0747 0 9.37169 0 6.03735C9.66416e-08 2.70302 2.70302 9.66384e-08 6.03735 0ZM6.03735 1.125C3.32434 1.125 1.125 3.32434 1.125 6.03735C1.125 8.75037 3.32434 10.9497 6.03735 10.9497C8.75037 10.9497 10.9497 8.75037 10.9497 6.03735C10.9497 3.32434 8.75037 1.125 6.03735 1.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></div><div class="qn-list" role="listbox" aria-label="이름 목록"></div></div>'
-      + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없어요 · 직접 입력</button></div></section>'
-      + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 보여요.</p>'
+      + '<div class="qn-foot"><button type="button" class="qn-self">목록에 없음 · 직접 입력</button></div></section>'
+      + '<form class="qn-form" hidden><h4>이름을 입력해주세요</h4><p>등록하면 목록에 추가되고, 화면에는 이름만 표시됩니다.</p>'
       + '<div class="qn-body"><label class="qn-lb">이름</label><div class="qn-in"><input name="n" maxlength="20" placeholder="예: 홍길동" required></div>'
       + '<label class="qn-lb">팀 <span>(선택)</span></label><div class="qn-dd"><button type="button" class="qn-in qn-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="v ph">팀을 선택해주세요.</span><svg viewBox="0 0 12 12" aria-hidden="true"><path transform="translate(1.5 3.5)" d="M0.146468 4.14635C-0.0487942 4.34161 -0.0487942 4.65812 0.146468 4.85338C0.34173 5.04864 0.658237 5.04864 0.853499 4.85338L4.49998 1.2069L8.14647 4.85338C8.34173 5.04864 8.65824 5.04864 8.8535 4.85338C9.04872 4.65812 9.04875 4.3416 8.8535 4.14635L4.8535 0.14635C4.67045 -0.036696 4.38093 -0.0479725 4.18455 0.112171L4.14647 0.14635L0.146468 4.14635Z" fill="currentColor"/></svg></button><div class="qn-ddm" role="listbox" hidden></div></div>'
       + '<div class="qn-in qn-tin" hidden><input name="t" maxlength="40" placeholder="팀 이름을 입력해주세요."></div></div>'
@@ -202,7 +202,7 @@
     const draw = () => {
       const t = norm(q.value), all = roster().filter(p => !t || norm(p.name).includes(t) || norm(p.team).includes(t));
       all.sort((a, b) => (a.team || '￿').localeCompare(b.team || '￿', 'ko') || a.name.localeCompare(b.name, 'ko'));
-      if(!all.length){ list.innerHTML = t ? '<div class="qn-empty qn-es"><img src="img/ic_empty_search.svg" alt="" width="72" height="72"><p>검색결과가 없습니다.<br>검색어를 다시 확인해주세요.</p></div>' : '<p class="qn-empty">아직 등록된 이름이 없어요.</p>'; return; }
+      if(!all.length){ list.innerHTML = t ? '<div class="qn-empty qn-es"><img src="img/ic_empty_search.svg" alt="" width="72" height="72"><p>검색결과가 없습니다.<br>검색어를 다시 확인해주세요.</p></div>' : '<p class="qn-empty">아직 등록된 이름이 없습니다.</p>'; return; }
       let html = '', last = null;
       all.forEach(p => {
         if(p.team !== last){ html += '<div class="qn-g">' + esc(p.team || '팀 미입력') + '</div>'; last = p.team; }
@@ -266,7 +266,7 @@
   const needName = async () => {
     if(myName) return;
     const v = await askName();
-    if(!v) throw new Error('이름이 없어 저장하지 않았어요');
+    if(!v) throw new Error('이름이 없어 저장하지 않았습니다');
   };
 
   const split = path => { const i = path.indexOf('/'); return [path.slice(0,i), path.slice(i+1)]; };
