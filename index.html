@@ -807,11 +807,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
         <div class="gs-step"><span class="gs-n">2</span><div>
           <h4>Claude에게 검수 요청</h4>
-          <ol class="gs-do">
-            <li>Claude 데스크톱 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 엽니다. 처음이면 담당자에게 받은 저장소 주소로 내려받은 뒤 그 폴더를 고릅니다.</li>
-            <li>시뮬레이터에 앱을 띄워 둔 상태에서 화면과 Figma 링크를 적어 요청합니다. 특정 상태에서만 보이는 화면이면 그 조건도 적습니다.</li>
-          </ol>
-          <blockquote class="msg">WEHAGO Q 디자인 검수 문서에 [메뉴 › 화면 이름] 화면을 추가해줘. iPhone 13 mini 시뮬레이터에서 화면을 열어 캡처하고, 아래 Figma 프레임과 비교해서 색·간격·크기·폰트·생김새 같은 디자인 차이만 카드로 넣어줘.<br>Figma: (4번에서 복사한 링크)<br>화면 상태: (필요할 때만) 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</blockquote>
+          <p>Claude 앱 Code 탭에서 <span class="path">검수 문서 저장소 폴더</span>를 열고 이렇게 요청합니다.</p>
+          <blockquote class="msg">[메뉴 › 화면 이름] 화면을 디자인 검수 문서에 추가해줘.<br>Figma: (1번에서 복사한 링크)<br>화면 상태: (특정 상태에서만 보일 때만 적기)</blockquote>
         </div></div>
         <div class="gs-step"><span class="gs-n">3</span><div>
           <h4>결과 확인하고 전달</h4>
@@ -858,6 +855,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
         <details><summary>Xcode가 설치되지 않아요 (“이 Mac과 호환되지 않음”)</summary><p>macOS 버전이 낮은 것입니다. macOS를 업데이트하거나, <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트 다운로드 페이지</a>에서 내 macOS에 맞는 이전 버전을 받습니다. Apple ID로 로그인해야 합니다.</p></details>
         <details><summary>앱을 열면 “지원되지 않기 때문에 열 수 없습니다”가 떠요</summary><p>시뮬레이터 전용 앱이라 더블클릭하거나 Device Hub에 끌어다 놓으면 열리지 않습니다. 처음 준비 3단계의 터미널 명령으로 설치합니다.</p></details>
         <details><summary>시뮬레이터 접근 허용 창이 떠요</summary><p>검수를 요청하면 Claude 앱 오른쪽에 iOS 시뮬레이터 패널이 자동으로 열립니다. 처음에는 접근 허용 창이 뜨니 허용합니다. Claude가 조작하는 화면을 이 패널에서 볼 수 있습니다.</p></details>
+        <details><summary>검수 문서 저장소 폴더가 없어요</summary><p>검수 문서 담당자에게 저장소 주소와 접근 권한을 받아 내려받은 뒤, Claude 앱 Code 탭에서 그 폴더를 엽니다.</p></details>
         <details><summary>검수 중에 로그인이 풀렸어요</summary><p>iOS 시뮬레이터 패널에서 직접 다시 로그인한 뒤, Claude에게 이어서 진행해 달라고 요청합니다. 계정 정보는 Claude에게 알려주지 않습니다.</p></details>
       </div>
   </div></div>
