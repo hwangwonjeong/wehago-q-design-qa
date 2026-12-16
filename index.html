@@ -8557,7 +8557,7 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 #proc-ov .g-tiles[hidden],#proc-ov .g-stage[hidden],#proc-ov .g-pan[hidden],#proc-ov .faq[hidden]{display:none}
 #proc-ov .g-tile{position:relative;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 20px;border:0;border-radius:12px;background:#f5f6f8;font:inherit;text-align:left;cursor:pointer}
 #proc-ov .g-tile:hover,#proc-ov .g-tile[aria-expanded=true]{background:#eceef1}
-#proc-ov .g-tile svg{flex:none;width:32px;height:32px}
+#proc-ov .g-tile svg{flex:none;box-sizing:border-box;width:32px;height:32px;padding:4px;border-radius:8px;background:#fff}
 #proc-ov .g-tile strong{display:block;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
 #proc-ov .g-tile small{display:block;font-size:13px;line-height:20px;color:var(--sub)}
 #proc-ov .g-tile::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.6px solid var(--g-sub);border-bottom:1.6px solid var(--g-sub);transform:rotate(45deg);transition:transform .15s}
