@@ -784,7 +784,7 @@ body.cm-hide .shot .cm-pin{display:none!important}
 
     <h3 class="sec" id="g-ref">참고 자료</h3>
     <div class="gf-list">
-      <details class="gf" id="g-ask"><summary>Claude 요청 예시</summary><div class="gf-in">
+      <details class="gf" name="gf" id="g-ask"><summary>Claude 요청 예시</summary><div class="gf-in">
         <h4>최초 검수</h4>
         <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
 Figma: (프레임 링크)
@@ -794,7 +794,7 @@ Figma: (프레임 링크)
         <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
         <p class="gs-note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
       </div></details>
-      <details class="gf" id="g-crit"><summary>측정 기준 · 카드 작성 규칙</summary><div class="gf-in">
+      <details class="gf" name="gf" id="g-crit"><summary>측정 기준 · 카드 작성 규칙</summary><div class="gf-in">
         <h4>측정 기준</h4>
         <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 화면 아래 ‘측정 방법’에 적습니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 같은 데이터 차이는 검수하지 않습니다.</li></ul>
         <h4>카드 작성</h4>
@@ -804,7 +804,7 @@ Figma: (프레임 링크)
         <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
       </div></details>
-      <details class="gf" id="g-prep"><summary>초기 환경 설정<span class="who d">검수 담당자용</span></summary>
+      <details class="gf" name="gf" id="g-prep"><summary>초기 환경 설정<span class="who d">검수 담당자용</span></summary>
       <div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
