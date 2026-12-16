@@ -772,56 +772,32 @@ body.cm-hide .shot .cm-pin{display:none!important}
 <div class="proc-ov" id="proc-ov" role="dialog" aria-modal="true" aria-labelledby="proc-t" hidden>
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
-    <h2 id="proc-t">디자인 검수 가이드</h2>
-    <div class="g-roles">
-      <div class="g-box"><h3>개발자</h3><p>카드에서 수정 사항을 확인하고, 검수용 빌드에 반영되면 <span class="nb">‘반영 완료’를</span> 선택합니다.</p><div class="g-lns"><button type="button" class="g-go g-ln" data-go="g-card">검수 카드 확인 방법</button><button type="button" class="g-go g-ln" data-go="g-status">검수 상태 안내</button></div></div>
-      <div class="g-box"><h3>검수 담당자</h3><p>처음 검수하는 경우 환경 설정부터 진행합니다. 설정을 마쳤다면 검수 절차를 따릅니다.</p><div class="g-lns"><button type="button" class="g-go g-ln" data-go="g-prep">초기 환경 설정</button><button type="button" class="g-go g-ln" data-go="g-fix">검수 절차</button></div></div>
+    <div class="g-head"><h2 id="proc-t">디자인 검수 가이드</h2>
+      <div class="g-tabs" role="tablist" aria-label="역할 선택"><button type="button" role="tab" id="g-tab-dev" data-role="dev" aria-controls="g-panel" aria-selected="true">개발자</button><button type="button" role="tab" id="g-tab-qa" data-role="qa" aria-controls="g-panel" aria-selected="false" tabindex="-1">검수 담당자</button></div>
     </div>
-
-    <h3 class="sec" id="g-fix">검수 절차</h3>
-    <ol class="g-flow">
-      <li><h3><span>01</span>최초 검수</h3><ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교한 뒤 검수 카드를 작성합니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 검토하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul></li>
-      <li><h3><span>02</span>수정 및 반영</h3><ul class="role"><li><span class="who">개발자</span><div>검수용 빌드에 반영한 항목은 ‘반영 완료’를 선택합니다. 반영이 어려우면 ‘보류’를 선택하고 사유를 입력합니다.</div></li></ul></li>
-      <li><h3><span>03</span>재검수</h3><ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div>‘반영 완료’ 항목을 최신 빌드에서 다시 확인합니다.<dl class="g-res"><dt>기준 충족</dt><dd>‘검수 완료’로 처리합니다.</dd><dt>차이 있음</dt><dd>‘수정 필요’로 되돌리고, 캡처의 해당 위치에 코멘트를 남깁니다.</dd></dl></div></li></ul></li>
-    </ol>
-
-    <h3 class="sec" id="g-card">검수 카드 확인 방법</h3>
-    <p class="g-p">먼저 오른쪽 위 ‘이름 설정’에서 이름을 등록합니다. 등록한 이름은 상태 변경 내역과 코멘트에 표시됩니다.</p>
-    <div class="g-demo">
-      <div><h4>홈 메인 · 4번 카드 예시</h4>
-        <ol>
-          <li>캡처에 표시된 번호와 같은 번호의 카드를 찾습니다.</li>
-          <li><b>개발값 → 디자인값</b> 순으로 읽습니다. 예시에서는 행 높이를 72에서 60으로 수정합니다.</li>
-          <li>카드 오른쪽 위에서 ‘보류’ 또는 ‘반영 완료’를 선택합니다. 다시 누르면 해제됩니다.</li>
-          <li>‘보류’를 선택하면 사유 입력창이 열립니다. 등록한 사유는 클릭해 수정할 수 있습니다.</li>
-        </ol>
+    <div id="g-panel" role="tabpanel" aria-labelledby="g-tab-dev">
+    <div class="g-stage" id="g-card" data-for="dev">
+      <div class="g-les"><h3>검수 카드 읽는 법</h3>
+        <ol><li><b>캡처와 같은 번호 찾기</b><p>캡처의 4번 위치는 4번 카드에서 확인합니다.</p></li><li><b>개발값 → 디자인값 확인하기</b><p>행 높이가 72 → 60이면 60으로 수정합니다.</p></li><li><b>빌드에 반영한 뒤 상태 바꾸기</b><p>오른쪽 위 체크를 누르면 ‘반영 완료’로 표시됩니다. 반영이 어려우면 일시정지를 눌러 ‘보류’로 바꾸고 사유를 입력합니다. 다시 누르면 해제됩니다.</p></li></ol>
       </div>
-      <div class="g-eg"><div id="g-eg"></div><p>버튼을 눌러 연습할 수 있습니다. 실제 검수 내역에는 저장되지 않습니다.<br>실제 카드에서는 마우스를 올리면 버튼이 나타납니다.</p></div>
+      <div class="g-cv"><div class="cap">홈 메인 · 연습용 카드</div><div id="g-eg" class="g-eg"></div><p class="g-sm">버튼을 눌러보세요. 실제 검수 내역은 바뀌지 않습니다.<br>실제 카드에서는 마우스를 올리면 버튼이 나타납니다.</p></div>
+    </div>
+    <div class="g-stage" id="g-ask" data-for="qa" hidden>
+      <div class="g-les"><h3>Claude에 검수 요청하기</h3>
+        <div class="g-sw" role="group" aria-label="요청 종류"><button type="button" data-m="a" aria-pressed="true">최초 검수</button><button type="button" data-m="b" aria-pressed="false">재검수</button></div>
+        <div data-mode="a"><b>화면과 Figma 링크를 준비합니다.</b><p>요청문을 복사해 화면 이름과 프레임 링크를 입력합니다.</p><p>검수가 끝나면 카드와 캡처를 확인하고 개발자에게 문서 링크를 전달합니다.</p></div>
+        <div data-mode="b" hidden><b>최신 빌드에서 반영 결과를 확인합니다.</b><p>‘반영 완료’ 항목을 다시 검수합니다. 기준에 맞으면 ‘검수 완료’로 바뀝니다.</p><p>차이가 남으면 ‘수정 필요’로 돌아갑니다. 캡처의 해당 위치에 남은 코멘트를 확인합니다.</p></div>
+      </div>
+      <div class="g-cv" data-mode="a"><div class="cap">최초 검수 요청문</div><pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
+Figma: (프레임 링크)
+재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre><p class="g-sm">재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다. 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p></div>
+      <div class="g-cv" data-mode="b" hidden><div class="cap">재검수 요청문</div><pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre><p class="g-sm">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p></div>
     </div>
 
-    <h3 class="sec" id="g-status">검수 상태 안내</h3>
-    <div class="g-tb"><table>
-      <thead><tr><th>상태</th><th>의미</th><th>처리 주체</th></tr></thead>
-      <tbody>
-        <tr><td><span class="qa-chip" style="--k:var(--red)">수정 필요</span></td><td>디자인 기준과 차이가 있어 수정이 필요합니다.</td><td>Claude</td></tr>
-        <tr><td><span class="qa-chip" style="--k:var(--amber)">보류</span></td><td>반영이 어렵거나 추가 협의가 필요합니다.</td><td>개발자</td></tr>
-        <tr><td><span class="qa-chip" style="--k:var(--green)">반영 완료</span></td><td>검수용 빌드에 반영되어 재검수를 기다립니다.</td><td>개발자</td></tr>
-        <tr><td><span class="qa-chip" style="--k:var(--green)">검수 완료</span></td><td>재검수 결과 디자인 기준을 충족했습니다.</td><td>Claude</td></tr>
-      </tbody>
-    </table></div>
-    <p class="g-cap">검수 내역 상단 탭을 선택하면 해당 상태의 카드만 볼 수 있습니다. ‘완료’ 탭에는 반영 완료와 검수 완료가 함께 표시됩니다.<br>카드 수는 화면 블록별로 집계됩니다.</p>
-
-    <h3 class="sec" id="g-cmt">코멘트 사용 방법</h3>
-    <dl class="use-g">
-      <dt>등록</dt><dd>오른쪽 아래 ‘코멘트 남기기’를 켜고 캡처에서 해당 위치를 클릭합니다.</dd>
-      <dt>해결</dt><dd>확인이 끝난 코멘트에서 ‘해결’을 선택합니다.</dd>
-      <dt>보기 설정</dt><dd>‘미해결’은 열린 코멘트만, ‘전체’는 해결된 코멘트까지 표시합니다. ‘숨김’은 모든 코멘트를 가립니다.</dd>
-    </dl>
-
-    <h3 class="sec" id="g-ref">검수 담당자용 가이드</h3>
-    <div class="gf-list">
-      <details class="gf" name="gf" id="g-prep"><summary>초기 환경 설정<span>검수에 필요한 준비 사항</span></summary>
-      <div class="gs-in">
+    <div class="g-tiles" data-for="qa" hidden>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3z M8 21h8 M12 17v4 M8.5 10.5l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>초기 환경 설정</strong><small>처음 검수한다면 여기서 시작합니다</small></span></button>
+      <div class="g-pan gf" id="g-prep" hidden>
+<div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
           <li>Apple ID — Xcode를 받을 때 필요합니다</li>
@@ -876,25 +852,17 @@ body.cm-hide .shot .cm-pin{display:none!important}
         </div></div>
         <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
-          <p>Claude 앱 ‘Code’ 탭에서 검수 문서 폴더를 열고, <button type="button" class="g-go" data-go="g-ask">‘Claude 요청 예시’</button>의 최초 검수 프롬프트로 요청합니다.</p>
+          <p>Claude 앱 ‘Code’ 탭에서 검수 문서 폴더를 열고, <button type="button" class="g-go" data-go="g-ask">‘Claude에 검수 요청하기’</button>의 최초 검수 요청문으로 요청합니다.</p>
           <p class="gs-tip">시뮬레이터 접근 허용 창이 표시되면 ‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p>
         </div></div>
         <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
           <p>Claude가 카드를 추가해 검수 문서에 반영하면 새 카드를 확인합니다. 수정할 내용은 같은 대화에서 요청합니다.<br>확인을 마치면 문서 링크를 개발자에게 전달하고, 이후에는 <button type="button" class="g-go" data-go="g-fix">‘검수 절차’</button>를 따릅니다.</p>
-        </div></div>
-      </details>
-      <details class="gf" name="gf" id="g-ask"><summary>Claude 요청 예시<span>최초 검수 및 재검수</span></summary><div class="gf-in">
-        <h4>최초 검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
-Figma: (프레임 링크)
-재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <p class="gs-note">재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다. 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
-        <h4>재검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <p class="gs-note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
-      </div></details>
-      <details class="gf" name="gf" id="g-crit"><summary>측정 기준 · 카드 작성 규칙<span>단위와 값 표기 방법</span></summary><div class="gf-in">
+        </div></div></div>
+      </div>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-crit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>측정 기준 · 카드 작성 규칙</strong><small>허용 오차 · 표기 규칙 · 검수 제한</small></span></button>
+      <div class="g-pan gf" id="g-crit" hidden>
+<div class="gf-in">
         <h4>측정 기준</h4>
         <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 화면 아래 ‘측정 방법’에 적습니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 같은 데이터 차이는 검수하지 않습니다.</li></ul>
         <h4>카드 작성</h4>
@@ -903,24 +871,54 @@ Figma: (프레임 링크)
         <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>Claude는 신청·연결·탈퇴처럼 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
         <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
         <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
-      </div></details>
+      </div>
+      </div>
+    </div>
+    <div class="g-tiles">
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16 M10 10v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>검수 상태와 필터</strong><small>반영 완료와 검수 완료의 차이</small></span></button>
+      <div class="g-pan gf" id="g-status" hidden>
+<div class="g-tb"><table>
+      <thead><tr><th>상태</th><th>의미</th><th>처리 주체</th></tr></thead>
+      <tbody>
+        <tr><td><span class="qa-chip" style="--k:var(--red)">수정 필요</span></td><td>디자인 기준과 차이가 있어 수정이 필요합니다.</td><td>Claude</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--amber)">보류</span></td><td>반영이 어렵거나 추가 협의가 필요합니다.</td><td>개발자</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--green)">반영 완료</span></td><td>검수용 빌드에 반영되어 재검수를 기다립니다.</td><td>개발자</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--green)">검수 완료</span></td><td>재검수 결과 디자인 기준을 충족했습니다.</td><td>Claude</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g-cap">검수 내역 상단 탭을 선택하면 해당 상태의 카드만 볼 수 있습니다. ‘완료’ 탭에는 반영 완료와 검수 완료가 함께 표시됩니다.<br>카드 수는 화면 블록별로 집계됩니다.</p>
+      </div>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-cmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z M8 9h8 M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>코멘트 사용법</strong><small>등록 · 해결 · 보기 설정</small></span></button>
+      <div class="g-pan gf" id="g-cmt" hidden>
+<dl class="use-g">
+      <dt>등록</dt><dd>오른쪽 아래 ‘코멘트 남기기’를 켜고 캡처에서 해당 위치를 클릭합니다.</dd>
+      <dt>해결</dt><dd>확인이 끝난 코멘트에서 ‘해결’을 선택합니다.</dd>
+      <dt>보기 설정</dt><dd>‘미해결’은 열린 코멘트만, ‘전체’는 해결된 코멘트까지 표시합니다. ‘숨김’은 모든 코멘트를 가립니다.</dd>
+    </dl>
+      </div>
     </div>
 
+    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <ol class="g-flow">
+      <li><h4><span>01</span>최초 검수</h4><p><b>Claude</b>가 개발 화면을 캡처해 Figma와 비교하고 검수 카드를 작성합니다. <b>검수 담당자</b>가 카드를 검토한 뒤 개발자에게 문서 링크를 전달합니다.</p></li>
+      <li><h4><span>02</span>수정 및 반영</h4><p><b>개발자</b>가 검수용 빌드에 반영하고 ‘반영 완료’를 선택합니다. 반영이 어려우면 ‘보류’를 선택하고 사유를 입력합니다.</p></li>
+      <li><h4><span>03</span>재검수</h4><p><b>검수 담당자</b>가 재검수를 요청하면 <b>Claude</b>가 최신 빌드에서 확인합니다. 기준을 충족하면 ‘검수 완료’, 차이가 남으면 ‘수정 필요’로 바꿉니다.</p></li>
+    </ol>
+
     <h3 class="sec" id="g-faq">자주 묻는 질문</h3>
-    <h4 class="faq-t">검수 문서 사용</h4>
-    <div class="faq">
-      <details name="g-faq"><summary>반영 완료와 검수 완료는 어떻게 다른가요?</summary><p>반영 완료는 개발자가 검수용 빌드에 수정을 반영한 단계입니다. 재검수에서 디자인 기준을 충족하면 검수 완료로 바뀝니다.</p></details>
+    <div class="faq" data-for="dev">
+      <details name="g-faq"><summary>상태를 바꾸기 전에 이름을 어디서 설정하나요?</summary><p>검수 문서 오른쪽 위 ‘이름 설정’에서 등록합니다. 등록한 이름은 상태 변경 내역과 코멘트에 표시됩니다.</p></details>
       <details name="g-faq"><summary>반영 완료를 잘못 선택했습니다.</summary><p>해당 카드에서 ‘반영 완료 취소’를 선택합니다.</p></details>
       <details name="g-faq"><summary>바로 수정하기 어려운 항목은 어떻게 처리하나요?</summary><p>‘보류’를 선택하고 사유를 입력합니다. 등록한 사유는 클릭해 수정할 수 있습니다.</p></details>
       <details name="g-faq"><summary>다른 사람에게도 변경 사항이 보이나요?</summary><p>상태와 코멘트는 검수 문서를 보는 모든 사람에게 공유됩니다. 이 가이드의 예시 카드에서 누른 내용은 저장되지 않습니다.</p></details>
     </div>
-    <h4 class="faq-t">검수 환경 설정</h4>
-    <div class="faq">
+    <div class="faq" data-for="qa" hidden>
       <details name="g-faq"><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’ 메시지가 표시됩니다.</summary><p>현재 macOS가 설치하려는 Xcode의 요구 사항을 충족하는지 확인합니다. 필요하면 macOS를 업데이트하거나 <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 호환되는 Xcode 버전을 내려받습니다. 다운로드하려면 Apple 계정으로 로그인합니다.</p></details>
       <details name="g-faq"><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’ 메시지가 표시됩니다.</summary><p>이 파일은 시뮬레이터용 빌드입니다. ‘초기 환경 설정’의 3단계 ‘앱 설치하고 실행하기’에 나온 터미널 명령으로 설치합니다.</p></details>
       <details name="g-faq"><summary>시뮬레이터 접근 허용 창이 표시됩니다.</summary><p>‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p></details>
       <details name="g-faq"><summary>검수 문서 폴더가 없습니다.</summary><p>검수 문서 담당자에게 GitHub 저장소 주소와 접근 권한을 요청합니다. 내려받은 폴더를 Claude 앱의 ‘Code’ 탭에서 엽니다.</p></details>
       <details name="g-faq"><summary>검수 중 로그인이 풀렸습니다.</summary><p>시뮬레이터에서 직접 다시 로그인한 뒤 Claude에 “이어서 검수해줘”라고 요청합니다. 계정 정보는 시뮬레이터에 직접 입력합니다.</p></details>
+    </div>
     </div>
     <div class="g-top"><button type="button" class="g-go g-ln up">맨 위로</button></div>
   </div></div>
@@ -8527,61 +8525,93 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 </style>
 <style id="guide-css">
 /* 검수 가이드 개편 (2026-12-16): #proc-ov 안에만 적용 */
-#proc-ov .g-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-#proc-ov .g-box{display:flex;flex-direction:column;padding:20px;border:1px solid var(--g-line);border-radius:12px}
-#proc-ov .g-box h3{margin:0;font-size:17px;font-weight:600;color:var(--g-ink)}
-#proc-ov .g-box p{flex:1;margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-lns{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
-#proc-ov .g-ln{font-size:14px;font-weight:600;text-decoration:none}
-#proc-ov .g-ln::after{content:"→";margin-left:4px}
-#proc-ov .g-ln.up::after{content:"↑"}
-#proc-ov .g-ln:hover{text-decoration:underline}
-#proc-ov .g-flow{list-style:none;margin:14px 0 0;padding:0 20px;border:1px solid var(--g-line);border-radius:12px}
-#proc-ov .g-flow>li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px;padding:18px 0}
-#proc-ov .g-flow>li+li{border-top:1px solid var(--g-line)}
-#proc-ov .g-flow h3{margin:0;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
-#proc-ov .g-flow h3 span{margin-right:10px;font-weight:700;color:var(--g-blue);font-variant-numeric:tabular-nums}
-#proc-ov .g-flow ul.role{list-style:none;margin:0;padding:0}
-#proc-ov .g-flow ul.role>li{grid-template-columns:76px minmax(0,1fr);gap:12px;font-size:15px;line-height:24px}
-#proc-ov .g-flow ul.role>li+li{margin-top:8px}
-#proc-ov .g-flow ul.role .who{margin:2px 0 0;min-width:0}
-#proc-ov .g-flow ul.role>li>div{color:var(--g-ink2)}
-#proc-ov .g-res{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0;font-size:14px;line-height:22px}
-#proc-ov .g-res dt{font-weight:600;color:var(--g-ink)}
-#proc-ov .g-res dd{margin:0}
-#proc-ov .g-p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-cap{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center;margin-top:14px;padding:24px;border-radius:12px;background:#f5f6f8}
-#proc-ov .g-demo h4{margin:0;font-size:16px;font-weight:600;color:var(--g-ink)}
-#proc-ov .g-demo ol{list-style:decimal;margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-demo li+li{margin-top:8px}
-#proc-ov .g-demo li::marker{font-weight:600;color:var(--g-blue)}
-#proc-ov .g-demo li b{font-weight:600;color:var(--g-ink)}
-#proc-ov .g-eg>p{margin:10px 2px 0;font-size:13px;line-height:1.55;color:var(--sub)}
+#proc-ov .g-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#proc-ov .g-tabs{display:flex;padding:4px;border-radius:10px;background:#f1f3f5}
+#proc-ov .g-tabs button{padding:8px 18px;border:0;border-radius:7px;background:none;font:inherit;font-size:15px;font-weight:600;line-height:22px;color:var(--sub);cursor:pointer}
+#proc-ov .g-tabs button[aria-selected=true]{background:#fff;color:var(--g-blue);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#proc-ov .g-stage{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);margin-top:20px;border:1px solid var(--g-line);border-radius:12px;overflow:hidden}
+#proc-ov .g-les{padding:26px 24px 28px}
+#proc-ov .g-les h3{margin:0;font-size:18px;font-weight:700;color:var(--g-ink)}
+#proc-ov .g-les b{font-size:15px;font-weight:600;line-height:22px;color:var(--g-ink)}
+#proc-ov .g-les p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .g-les ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}
+#proc-ov .g-les li{position:relative;padding-left:32px;counter-increment:n}
+#proc-ov .g-les li+li{margin-top:16px}
+#proc-ov .g-les li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#eaf1ff;color:var(--g-blue);font-size:12px;font-weight:700;line-height:22px;text-align:center}
+#proc-ov .g-sw{display:flex;gap:6px;margin:16px 0 18px}
+#proc-ov .g-sw button{height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:17px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}
+#proc-ov .g-sw button[aria-pressed=true]{border-color:var(--g-blue);background:var(--g-blue);color:#fff}
+#proc-ov .g-cv{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:26px 28px;background:#f2f6ff}
+#proc-ov .g-cv[hidden]{display:none}
+#proc-ov .g-cv .cap{margin-bottom:10px;font-size:13px;font-weight:600;color:#2b4380}
+#proc-ov .g-cv .g-sm{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--sub)}
 #proc-ov .g-eg .f{display:grid;margin:0;cursor:default}
 #proc-ov .g-eg .qa-act button{opacity:1}
-#proc-ov .g-tb{margin-top:14px;border:1px solid var(--g-line);border-radius:12px;overflow-x:auto}
+#proc-ov .g-cv pre.gs-cmd{margin:0;padding:18px 52px 18px 18px;border:1px solid var(--g-line);border-radius:10px;background:#fff;white-space:pre-wrap}
+#proc-ov .g-cv pre.gs-cmd code{display:block;padding:0;background:none;font-family:inherit;font-size:14px;line-height:1.7;color:var(--g-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+#proc-ov .g-cv pre.gs-cmd::before{content:none}
+#proc-ov .g-cv pre.gs-cmd code,#proc-ov .g-cv pre.gs-cmd{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+#proc-ov .g-cv .gs-copy{color:var(--g-blue)}
+#proc-ov .g-pan a{color:var(--g-blue);text-underline-offset:3px}
+#proc-ov .g-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#proc-ov .g-tiles[hidden],#proc-ov .g-stage[hidden],#proc-ov .g-pan[hidden],#proc-ov .faq[hidden]{display:none}
+#proc-ov .g-tile{position:relative;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 18px;border:1px solid var(--g-line);border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer}
+#proc-ov .g-tile:hover,#proc-ov .g-tile[aria-expanded=true]{border-color:#b8bfc8}
+#proc-ov .g-tile svg{flex:none;width:22px;height:22px;padding:9px;border-radius:10px;background:#f2f6ff;color:var(--g-blue);box-sizing:content-box}
+#proc-ov .g-tile strong{display:block;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
+#proc-ov .g-tile small{display:block;font-size:13px;line-height:20px;color:var(--sub)}
+#proc-ov .g-tile::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.6px solid var(--g-sub);border-bottom:1.6px solid var(--g-sub);transform:rotate(45deg);transition:transform .15s}
+#proc-ov .g-tile[aria-expanded=true]::after{margin-top:-2px;transform:rotate(-135deg)}
+#proc-ov .g-pan{grid-column:1/-1;order:1;padding:20px;border:1px solid #b8bfc8;border-radius:12px;min-width:0}
+#proc-ov .g-pan>:first-child,#proc-ov .g-pan>.gf-in>h4:first-child,#proc-ov .g-pan>.gs-in>.gs-need{margin-top:0}
+#proc-ov .g-pan>.gs-in,#proc-ov .g-pan>.gf-in{padding:0;border:0}
+#proc-ov .g-tb{border:1px solid var(--g-line);border-radius:12px;overflow-x:auto}
 #proc-ov .g-tb table{width:100%;min-width:0;border-collapse:collapse;font-size:15px;line-height:1.5}
 #proc-ov .g-tb th,#proc-ov .g-tb td{padding:12px 16px;text-align:left;border-top:1px solid var(--g-line);color:var(--g-ink2)}
 #proc-ov .g-tb thead th{border-top:0;background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub)}
 #proc-ov .g-tb :is(th,td):first-child{width:136px}
 #proc-ov .g-tb :is(th,td):last-child{width:120px;white-space:nowrap}
-#proc-ov .faq-t{margin:22px 0 0;font-size:15px;font-weight:600;color:var(--g-ink)}
-#proc-ov .faq-t+.faq{margin-top:8px}
-#proc-ov .nb{white-space:nowrap}
+#proc-ov .g-cap{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .g-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:0;border:1px solid var(--g-line);border-radius:12px}
+#proc-ov .g-flow>li{padding:18px 20px 20px}
+#proc-ov .g-flow>li+li{border-left:1px solid var(--g-line)}
+#proc-ov .g-flow h4{margin:0;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
+#proc-ov .g-flow h4 span{margin-right:8px;font-weight:700;color:var(--g-blue);font-variant-numeric:tabular-nums}
+#proc-ov .g-flow p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .g-flow b{white-space:nowrap;font-weight:600;color:var(--g-ink)}
 #proc-ov .g-top{margin-top:24px;text-align:right}
-@media (max-width:720px){
-#proc-ov .g-roles,#proc-ov .g-demo{grid-template-columns:minmax(0,1fr)}
-#proc-ov .g-demo{gap:18px;padding:18px 16px}
-#proc-ov .g-box{padding:16px}
-#proc-ov .g-flow{padding:0 16px}
-#proc-ov .g-flow>li{grid-template-columns:minmax(0,1fr)}
-#proc-ov .g-tb th,#proc-ov .g-tb td{padding:11px 12px}
-#proc-ov .g-tb :is(th,td):first-child{width:88px}
-#proc-ov .g-tb :is(th,td):last-child{width:72px}
-#proc-ov details.gf>summary span{display:none}
+#proc-ov .g-ln{font-size:14px;font-weight:600;text-decoration:none}
+#proc-ov .g-ln.up::after{content:"↑";margin-left:4px}
+#proc-ov .g-ln:hover{text-decoration:underline}
+@media (max-width:760px){
+#proc-ov .g-head{flex-direction:column;align-items:stretch}
+#proc-ov .g-tabs button{flex:1}
+#proc-ov .g-stage,#proc-ov .g-tiles,#proc-ov .g-flow{grid-template-columns:minmax(0,1fr)}
+#proc-ov .g-les{padding:20px 18px 22px}
+#proc-ov .g-cv{padding:20px 16px}
+#proc-ov .g-pan{order:0;padding:16px}
+#proc-ov .g-flow>li+li{border-left:0;border-top:1px solid var(--g-line)}
+#proc-ov .g-tb th,#proc-ov .g-tb td{padding:11px 10px}
+#proc-ov .g-tb :is(th,td):first-child{width:84px}
+#proc-ov .g-tb :is(th,td):last-child{width:60px}
 }
 </style>
+<script id="guide-tabs">
+/* 역할 탭 · 타일 · 요청 종류 전환. 주소(hash)는 건드리지 않음 */
+(()=>{const ov=document.getElementById('proc-ov'),$=q=>[...ov.querySelectorAll(q)],tabs=$('.g-tabs button'),tiles=$('.g-tile');
+const pan=b=>document.getElementById(b.getAttribute('aria-controls'));
+const open=t=>tiles.forEach(b=>{const on=b===t;b.setAttribute('aria-expanded',on);pan(b).hidden=!on;});
+const role=r=>{tabs.forEach(b=>{const on=b.dataset.role===r;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on) document.getElementById('g-panel').setAttribute('aria-labelledby',b.id);});$('[data-for]').forEach(e=>{e.hidden=e.dataset.for!==r;});};
+const mode=m=>{$('.g-sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('[data-mode]').forEach(e=>{e.hidden=e.dataset.mode!==m;});};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true') return;open(null);role(b.dataset.role);});
+b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;e.preventDefault();const n=tabs[1-i];n.click();n.focus();});});
+tiles.forEach(b=>b.addEventListener('click',()=>open(b.getAttribute('aria-expanded')==='true'?null:b)));
+$('.g-sw button').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.m)));
+/* 본문 링크: 이동하기 전에 대상이 있는 탭과 타일을 먼저 엶 */
+ov.addEventListener('click',e=>{const l=e.target.closest('.g-go[data-go]');if(!l) return;const t=document.getElementById(l.dataset.go);if(!t) return;
+const r=t.closest('[data-for]');if(r) role(r.dataset.for);if(t.id==='g-ask') mode('a');const b=tiles.find(x=>pan(x)===t);if(b) open(b);},true);
+})();
+</script>
 <script id="guide-demo">
 /* 가이드 예시 카드: 저장 코드와 분리된 연습용. 실제 카드 스타일만 사용 */
 document.querySelector('#proc-ov .g-ln.up').addEventListener('click',()=>document.getElementById('proc-ov').scrollTo({top:0,behavior:'smooth'}));
