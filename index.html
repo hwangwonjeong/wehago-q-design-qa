@@ -996,7 +996,7 @@ const box=ov.querySelector('.proc'); let last=null;
 const open=()=>{last=document.activeElement; ov.hidden=false; ov.scrollTop=0; document.documentElement.style.overflow='hidden'; box.focus({preventScroll:true}); requestAnimationFrame(()=>{ov.scrollTop=0;});};
 const close=()=>{ov.hidden=true; document.documentElement.style.overflow=''; if(last&&last.focus) last.focus();};
 document.querySelectorAll('.cmp-b').forEach(b=>b.addEventListener('click',open));
-const addL=()=>document.querySelectorAll('.time-wrap').forEach(w=>{if(w.querySelector('.cmp-l')) return; const l=document.createElement('button'); l.type='button'; l.className='cmp-l'; l.textContent='검수 방식 비교 보기 →'; l.addEventListener('click',open); w.prepend(l);});
+const addL=()=>document.querySelectorAll('.time-wrap').forEach(w=>{const c=w.parentElement.querySelector('.crumb'); if(!c||c.querySelector('.cmp-l')) return; const l=document.createElement('button'); l.type='button'; l.className='cmp-l'; l.textContent='검수 방식 비교 보기 →'; l.addEventListener('click',open); c.append(l);});
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addL); else addL();
 ov.querySelector('.proc-x').addEventListener('click',close);
 ov.querySelectorAll('.tbl a').forEach(a=>a.addEventListener('click',close));
@@ -8519,6 +8519,35 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc details.gf[open]{border-color:#b8bfc8}
 .proc details.gf .gs-need,.proc details.gf .gs-tip,.proc details.gf .gs-cmd:not(.pr){background:#f5f6f8}
 .proc details.gf>summary span.who{font-size:12px;font-weight:600;color:var(--blue);margin-left:2px}
+</style>
+<style id="time-page">
+/* 검수 소요 시간: 비교 페이지와 같은 톤 (2026-12-16) */
+.crumb .cmp-l{flex:none;margin:0 0 0 auto}
+.crumb .cmp-l:hover{text-decoration:underline;text-underline-offset:3px}
+.time-wrap{padding:24px 24px 28px}
+.time-sum{margin-bottom:24px}
+.time-sum div{padding:18px 20px;border-radius:16px;background:#f2f6ff}
+.time-sum small{font-size:14px;line-height:22px;color:var(--sub)}
+.time-sum b{margin-top:2px;font-size:22px;line-height:30px;letter-spacing:-.02em}
+.time-sum div:last-child b{color:var(--blue)}
+.time-wrap .tbl{margin-top:0;border:1px solid var(--line);border-radius:16px}
+.time-wrap .tbl table{width:100%;font-size:15px}
+.time-wrap .tbl th,.time-wrap .tbl td{padding:13px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+.time-wrap .tbl th{background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+.time-wrap .tbl tbody tr:last-child td{border-bottom:0}
+.time-wrap .tbl td:first-child{font-weight:500;color:var(--fg)}
+.time-wrap .tbl td small.rm{font-size:13px;font-weight:400;line-height:20px;color:var(--mute)}
+.time-wrap .tbl :is(th,td):not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time-wrap .tbl td .dash{font-size:14px}
+.time-wrap .method{margin-top:14px;line-height:1.6}
+@media (max-width:700px){
+.time-wrap{padding:16px}
+.time-sum{gap:8px;margin-bottom:16px}
+.time-sum div{padding:14px 16px}
+.time-sum b{font-size:20px;line-height:28px}
+.time-wrap .tbl table{min-width:560px}
+.time-wrap .tbl th,.time-wrap .tbl td{padding:12px 14px}
+}
 </style>
 <style id="cmp-frame">
 /* 검수 방식 비교: 가이드와 같은 틀 (2026-12-16) · #cmp-ov 안에만 적용 */
