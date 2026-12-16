@@ -955,7 +955,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
     <p class="note">직접 검수 시간은 화면당 약 15분으로 잡은 추정치이며, Claude 활용 시간은 검수 요청부터 문서 반영까지의 기록입니다.<br>결과 확인과 대기 시간은 제외했습니다. 디자이너 작업 시간 약 2분은 요청과 결과 확인에 드는 예상치입니다.</p>
 
     <h3 class="sec">단계별 검수 방식 비교</h3>
-    <div class="tbl"><table aria-label="단계별 검수 방식 비교">
+    <div class="tbl vs"><table aria-label="단계별 검수 방식 비교">
       <thead><tr><th>검수 단계</th><th>직접 검수</th><th>Claude 활용</th></tr></thead>
       <tbody>
         <tr><td>검수 요청</td><td>–</td><td><div class="wk"><span class="who">디자이너</span><span>화면과 Figma 링크 전달</span></div></td></tr>
@@ -8525,6 +8525,30 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc details.gf[open]{border-color:#b8bfc8}
 .proc details.gf .gs-need,.proc details.gf .gs-tip,.proc details.gf .gs-cmd:not(.pr){background:#f5f6f8}
 .proc details.gf>summary span.who{font-size:12px;font-weight:600;color:var(--blue);margin-left:2px}
+</style>
+<style id="cmp-frame">
+/* 검수 방식 비교: 가이드와 같은 틀 (2026-12-16) · #cmp-ov 안에만 적용 */
+#cmp-ov #cmp-t{margin:0;padding-top:28px;font-size:32px;font-weight:700;line-height:44px;letter-spacing:-.02em;text-align:center;color:var(--g-ink)}
+#cmp-ov .lead{max-width:none;margin:6px 0 0;font-size:16px;line-height:24px;text-align:center;color:var(--g-ink2)}
+#cmp-ov .cv-h{margin-top:32px;text-align:center}
+#cmp-ov .cv li{padding:24px 20px;border-radius:20px}
+#cmp-ov h3.sec{display:block;margin-top:72px;font-size:26px;line-height:36px;text-align:center}
+#cmp-ov .sec+.sum{margin-top:6px;font-size:16px;text-align:center}
+#cmp-ov .tbl{margin-top:24px;border:0;border-radius:20px;box-shadow:0 6px 24px rgba(32,69,141,.1)}
+#cmp-ov .tbl th,#cmp-ov .tbl td{padding:14px 20px}
+#cmp-ov .wk .who.c{background:#fbeee8;color:#c15f3c}
+#cmp-ov .wk .who:not(.c){background:#e1eaff;color:var(--g-blue)}
+#cmp-ov .vs th:nth-child(2){background:#6b7684;color:#fff;font-weight:600}
+#cmp-ov .vs th:nth-child(3){background:linear-gradient(105deg,#3b6fe6,#6043f4);color:#fff;font-weight:600}
+#cmp-ov .vs tbody td:nth-child(3){background:#f2f6ff}
+#cmp-ov .vs tfoot td:nth-child(3){background:#e6edff}
+@media (max-width:760px){
+#cmp-ov #cmp-t{padding-top:8px;font-size:26px;line-height:36px}
+#cmp-ov .lead,#cmp-ov .sec+.sum{font-size:15px}
+#cmp-ov .cv li{padding:18px 20px}
+#cmp-ov h3.sec{margin-top:52px;font-size:22px;line-height:32px}
+#cmp-ov .tbl th,#cmp-ov .tbl td{padding:12px 16px}
+}
 </style>
 <style id="guide-css">
 /* 검수 가이드 개편 (2026-12-16): #proc-ov 안에만 적용 */
