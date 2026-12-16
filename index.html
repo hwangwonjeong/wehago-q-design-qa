@@ -573,24 +573,43 @@ body.show-done .mk.done,.mk.done.open{display:block}
 .proc .tbl td small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
 .proc .tbl tfoot td{font-weight:700;color:var(--fg);border-bottom:0}
 .proc .tbl a{color:var(--blue);text-decoration:none;font-weight:600}
-#cmp-ov .tbl table{font-size:15px}
-#cmp-ov .tbl th{font-size:14px}
-#cmp-ov .tbl th,#cmp-ov .tbl td{padding-top:10px;padding-bottom:10px}
-#cmp-ov .tbl td small,#cmp-ov .tbl .who{font-size:13px}
 .proc .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:5px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);vertical-align:1px}
 .proc .tag.b{background:#eef3ff;color:var(--blue)}
-.cmp-vs{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
-.cmp-vs .r{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr)}
-.cmp-vs .r>span{display:flex;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
-.cmp-vs .r>span:first-child{background:#f7f8fa}
-.cmp-vs .r>span:not(:first-child){border-left:1px solid var(--line)}
-.cmp-vs .r:first-child>span{justify-content:center;text-align:center}
-.cmp-vs .r:first-child>span{padding:10px 16px;border-top:0;background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub)}
-.cmp-vs .r:first-child>span:last-child{color:var(--blue)}
-.cmp-vs .k{font-size:15px;font-weight:600;color:var(--fg)}
-.cmp-vs .a{font-size:18px;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums}
-.cmp-vs .b{font-size:18px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
-@media (max-width:640px){.cmp-vs .r{grid-template-columns:104px minmax(0,1fr) minmax(0,1fr)}.cmp-vs .r>span,.cmp-vs .r:first-child>span{padding:12px}.cmp-vs .r:first-child>span{font-size:12px}.cmp-vs .k{font-size:13px;word-break:keep-all}.cmp-vs .a{font-size:15px}.cmp-vs .b{font-size:15px}}
+#cmp-ov .cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0;padding:0;list-style:none}
+#cmp-ov .cv-h{margin:24px 0 0;font-size:13px;color:var(--sub)}
+#cmp-ov .cv li{margin:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+#cmp-ov .cv .t{font-size:14px;font-weight:500;line-height:1.4;color:var(--fg)}
+#cmp-ov .cv .v{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#cmp-ov .cv .v i{font-style:normal;color:var(--mute)}
+#cmp-ov .cv .v b{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--blue)}
+#cmp-ov .cv .d{margin-top:4px;font-size:13px;line-height:1.5;color:var(--sub)}
+#cmp-ov .note{font-size:13px}
+#cmp-ov .sec+.sum{margin-top:10px}
+#cmp-ov .sum b{font-weight:700;color:var(--blue)}
+#cmp-ov .tbl{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#cmp-ov .tbl table{width:100%;min-width:680px;font-size:15px}
+#cmp-ov .tbl th,#cmp-ov .tbl td{padding:12px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+#cmp-ov .tbl th{background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+#cmp-ov .tbl tbody td:first-child{font-weight:500;color:var(--fg);white-space:nowrap}
+#cmp-ov .tbl tfoot td{background:#f7f8fa;font-weight:700;color:var(--fg);border-bottom:0}
+#cmp-ov .tbl tfoot .hi{color:var(--blue)}
+#cmp-ov .tbl table:not(:has(tfoot)) tbody tr:last-child td{border-bottom:0}
+#cmp-ov .tbl .tm{margin-left:8px;font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#cmp-ov .wk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+#cmp-ov .wk .who{margin:0;padding:1px 0;font-size:13px;text-align:center}
+#cmp-ov .tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cmp-ov .eg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+#cmp-ov .eg>span{display:inline-flex;align-items:center;gap:6px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#cmp-ov .eg i{font-style:normal;color:var(--mute)}
+#cmp-ov .eg b{font-weight:700;color:var(--fg)}
+#cmp-ov .eg .cc{width:14px;height:14px;margin-right:-2px;border:1px solid rgba(0,0,0,.14);border-radius:4px;box-sizing:border-box}
+#cmp-ov .tbl a{color:var(--fg);font-weight:500;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:4px}
+#cmp-ov .tbl a:hover,#cmp-ov .tbl a:focus-visible{color:var(--blue);text-decoration-color:currentColor}
+#cmp-ov .ti{position:relative;display:inline-flex;margin-left:6px;padding:2px;border:0;background:none;color:var(--mute);vertical-align:-4px;cursor:help}
+#cmp-ov .ti svg{width:16px;height:16px;display:block}
+#cmp-ov .ti span{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);z-index:5;padding:6px 10px;border-radius:6px;background:var(--tip);color:var(--tip-fg);font-size:13px;font-weight:400;line-height:1.4;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none}
+#cmp-ov .ti:hover span,#cmp-ov .ti:focus span{opacity:1;visibility:visible}
+@media (max-width:860px){#cmp-ov .cv{grid-template-columns:minmax(0,1fr)}#cmp-ov .cv li{padding:14px 16px}#cmp-ov .cv .v{margin-top:4px}}
 .tbl table.diff th,.tbl table.diff td:first-child{white-space:nowrap}
 .who{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:6px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);line-height:1.5;vertical-align:1px;white-space:nowrap}
 .who.c{background:color-mix(in srgb,var(--blue) 10%,#fff);color:var(--blue)}
@@ -899,58 +918,55 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>검수 방식 비교</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="cmp-t">디자인 검수 방식 비교</h2>
-    <p class="lead">디자이너 직접 검수와 Claude 활용 검수를 비교했습니다.<br>시범 운영에서 46개 화면을 검수해 수정 필요 항목 <b>159건</b>을 찾았습니다.</p>
-    <div class="cmp-vs" role="table" aria-label="직접 검수와 Claude 활용 비교">
-      <div class="r" role="row"><span role="columnheader"></span><span role="columnheader">직접 검수 · 추정</span><span role="columnheader">Claude 활용 · 기록</span></div>
-      <div class="r" role="row"><span class="k" role="rowheader">화면당 검수 시간</span><span class="a" role="cell">약 15분</span><span class="b" role="cell">4분 18초</span></div>
-      <div class="r" role="row"><span class="k" role="rowheader">화면당 디자이너 작업</span><span class="a" role="cell">약 15분</span><span class="b" role="cell">약 2분</span></div>
-      <div class="r" role="row"><span class="k" role="rowheader">46개 화면 전체</span><span class="a" role="cell">약 11시간 30분</span><span class="b" role="cell">3시간 18분</span></div>
-    </div>
-    <p class="note">직접 검수는 화면당 약 15분으로 잡은 추정치입니다. Claude 활용은 검수 요청부터 문서 반영까지의 기록이며, 결과 확인과 대기 시간은 제외했습니다.<br>디자이너 작업 약 2분은 요청과 결과 확인에 드는 예상 시간입니다.</p>
+    <p class="lead">WEHAGO Q 시범 운영에서 총 46개 화면을 검수하여<br>수정이 필요한 항목 159건을 확인했습니다.</p>
+    <p class="cv-h">직접 검수(추정) → Claude 활용</p>
+    <ul class="cv" aria-label="검수 시간 비교">
+      <li><div class="t">화면당 평균 검수 시간</div><div class="v"><span>약 15분</span><i>→</i><b>4분 18초</b></div><div class="d">약 71% 단축 예상</div></li>
+      <li><div class="t">화면당 디자이너 작업 시간</div><div class="v"><span>약 15분</span><i>→</i><b>약 2분</b></div><div class="d">약 87% 감소 예상</div></li>
+      <li><div class="t">전체 검수 시간</div><div class="v"><span>약 11시간 30분</span><i>→</i><b>3시간 18분</b></div><div class="d">약 8시간 12분 절감 예상</div></li>
+    </ul>
+    <p class="note">직접 검수 시간은 화면당 약 15분으로 잡은 추정치이며, Claude 활용 시간은 검수 요청부터 문서 반영까지의 기록입니다.<br>결과 확인과 대기 시간은 제외했습니다. 디자이너 작업 시간 약 2분은 요청과 결과 확인에 드는 예상치입니다.</p>
 
-    <h3 class="sec">단계별 검수 방식</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>단계</th><th>직접 검수</th><th>Claude 활용</th></tr></thead>
+    <h3 class="sec">단계별 검수 방식 비교</h3>
+    <div class="tbl"><table aria-label="단계별 검수 방식 비교">
+      <thead><tr><th>검수 단계</th><th>직접 검수</th><th>Claude 활용</th></tr></thead>
       <tbody>
-        <tr><td>검수 요청</td><td class="v">–</td><td><span class="who">디자이너</span>화면과 Figma 링크 전달</td></tr>
-        <tr><td>Figma 원본 준비</td><td class="v">약 1~2분</td><td><span class="who c">Claude</span>프레임을 찾아 내보냄</td></tr>
-        <tr><td>개발 화면 캡처</td><td class="v">약 2분</td><td><span class="who c">Claude</span>시뮬레이터에서 바로 캡처</td></tr>
-        <tr><td>비교 화면 구성</td><td class="v">약 1~2분</td><td><span class="who c">Claude</span>나란히 배치하고 번호 표시</td></tr>
-        <tr><td>차이 확인 및 측정</td><td class="v">약 6~8분</td><td><span class="who c">Claude</span>픽셀을 pt로 환산해 Figma 값과 비교</td></tr>
-        <tr><td>검수 카드 작성</td><td class="v">약 3분</td><td><span class="who c">Claude</span>개발값 → 디자인값 카드 작성</td></tr>
-        <tr><td>결과 확인</td><td class="v">–</td><td><span class="who">디자이너</span>카드를 보고 개발에 보낼 항목 확정</td></tr>
+        <tr><td>검수 요청</td><td>–</td><td><div class="wk"><span class="who">디자이너</span><span>화면과 Figma 링크 전달</span></div></td></tr>
+        <tr><td>디자인 원본 준비</td><td>프레임 탐색 및 추출<span class="tm">약 1~2분</span></td><td><div class="wk"><span class="who c">Claude</span><span>프레임을 찾아 추출</span></div></td></tr>
+        <tr><td>개발 화면 캡처</td><td>기기에서 직접 캡처<span class="tm">약 2분</span></td><td><div class="wk"><span class="who c">Claude</span><span>시뮬레이터에서 캡처</span></div></td></tr>
+        <tr><td>비교 화면 구성</td><td>화면 배치 및 번호 표시<span class="tm">약 1~2분</span></td><td><div class="wk"><span class="who c">Claude</span><span>화면 배치 및 번호 표시</span></div></td></tr>
+        <tr><td>차이 확인 및 측정</td><td>육안 확인 및 수치 측정<span class="tm">약 6~8분</span></td><td><div class="wk"><span class="who c">Claude</span><span>픽셀을 pt로 환산해 Figma 값과 대조</span></div></td></tr>
+        <tr><td>검수 내역 작성</td><td>수정 사항 직접 작성<span class="tm">약 3분</span></td><td><div class="wk"><span class="who c">Claude</span><span>개발값 → 디자인값 카드 작성</span></div></td></tr>
+        <tr><td>결과 확인</td><td>검수 과정에서 직접 판단</td><td><div class="wk"><span class="who">디자이너</span><span>개발팀에 전달할 항목 확정</span></div></td></tr>
       </tbody>
-      <tfoot><tr><td>화면당 시간</td><td class="v">약 15분</td><td class="v">4분 18초</td></tr></tfoot>
+      <tfoot><tr><td>화면당 소요 시간</td><td>약 15분</td><td class="hi">4분 18초</td></tr></tfoot>
     </table></div>
+
+    <h3 class="sec">세부 디자인 차이 확인</h3>
+    <p class="sum">전체 검수값 420개 중 <b>145개(약 35%)</b>에서<br>육안으로 구분하기 어려운 미세한 차이를 확인했습니다.</p>
+    <div class="tbl"><table aria-label="세부 디자인 차이 확인">
+      <thead><tr><th>검수 항목</th><th>분류 기준</th><th class="num">검수값 수</th><th>대표 사례 (개발값 → 디자인값)</th></tr></thead>
+      <tbody>
+        <tr><td>글자 크기·굵기</td><td>1~2pt 또는 굵기 한 단계</td><td class="num">61개</td><td><div class="eg">필터 칩<span>14 Bold<i>→</i><b>14 Medium</b></span></div></td></tr>
+        <tr><td>위치·크기·간격</td><td>4pt 이하</td><td class="num">53개</td><td><div class="eg">입력창 왼쪽 여백<span>50<i>→</i><b>48</b></span></div></td></tr>
+        <tr><td>색상</td><td>유사한 색상값</td><td class="num">31개</td><td><div class="eg">구분선<span><span class="cc" style="background:#F3F3F3"></span>#F3F3F3<i>→</i><span class="cc" style="background:#EDEDED"></span><b>#EDEDED</b></span></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">차이가 0.5pt 이하이면 측정 오차로 보고 일치로 처리했습니다. 직접 검수 시 누락 건수는 별도로 측정하지 않았습니다.</p>
 
     <h3 class="sec">메뉴별 검수 소요 시간</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>메뉴</th><th>화면 수</th><th>수정 필요</th><th>직접 검수</th><th>Claude 활용</th><th>화면당</th></tr></thead>
+    <div class="tbl"><table aria-label="메뉴별 검수 소요 시간">
+      <thead><tr><th>메뉴</th><th class="num">화면 수</th><th class="num">수정 필요</th><th class="num">직접 검수(추정)</th><th class="num">Claude 검수</th><th class="num">화면당 평균</th></tr></thead>
       <tbody>
-        <tr><td><a href="#qa-time">홈</a><small>Figma 원본 탐색 및 재검수 포함</small></td><td class="v">10</td><td class="v">61</td><td class="v">약 150분</td><td class="v">49분 3초</td><td class="v">4분 54초</td></tr>
-        <tr><td><a href="#qa-time-tax">세금</a></td><td class="v">18</td><td class="v">61</td><td class="v">약 270분</td><td class="v">41분 51초</td><td class="v">2분 20초</td></tr>
-        <tr><td><a href="#qa-time-config">설정</a><small>앱 업데이트 후 재검수 포함</small></td><td class="v">9</td><td class="v">23</td><td class="v">약 135분</td><td class="v">70분</td><td class="v">8분</td></tr>
-        <tr><td><a href="#qa-time-ai">AI모드</a></td><td class="v">5</td><td class="v">7</td><td class="v">약 75분</td><td class="v">약 10분</td><td class="v">약 2분</td></tr>
-        <tr><td><a href="#qa-time-common">공통</a><small>이용 가이드의 단계별 화면 확인 포함</small></td><td class="v">4</td><td class="v">7</td><td class="v">약 60분</td><td class="v">약 27분</td><td class="v">약 7분</td></tr>
+        <tr><td><a href="#qa-time">홈</a><button type="button" class="ti" aria-label="홈 검수 시간 안내: Figma 원본 탐색 및 재검수 포함"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.3v3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".85" fill="currentColor"/></svg><span aria-hidden="true">Figma 원본 탐색 및 재검수 포함</span></button></td><td class="num">10</td><td class="num">61</td><td class="num">150분</td><td class="num">49분 3초</td><td class="num">4분 54초</td></tr>
+        <tr><td><a href="#qa-time-tax">세금</a></td><td class="num">18</td><td class="num">61</td><td class="num">270분</td><td class="num">41분 51초</td><td class="num">2분 20초</td></tr>
+        <tr><td><a href="#qa-time-config">설정</a><button type="button" class="ti" aria-label="설정 검수 시간 안내: 앱 업데이트 후 재검수 포함"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.3v3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".85" fill="currentColor"/></svg><span aria-hidden="true">앱 업데이트 후 재검수 포함</span></button></td><td class="num">9</td><td class="num">23</td><td class="num">135분</td><td class="num">70분</td><td class="num">8분</td></tr>
+        <tr><td><a href="#qa-time-ai">AI모드</a></td><td class="num">5</td><td class="num">7</td><td class="num">75분</td><td class="num">약 10분</td><td class="num">약 2분</td></tr>
+        <tr><td><a href="#qa-time-common">공통</a><button type="button" class="ti" aria-label="공통 검수 시간 안내: 이용 가이드의 단계별 화면 확인 포함"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.3v3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".85" fill="currentColor"/></svg><span aria-hidden="true">이용 가이드의 단계별 화면 확인 포함</span></button></td><td class="num">4</td><td class="num">7</td><td class="num">60분</td><td class="num">약 27분</td><td class="num">약 7분</td></tr>
       </tbody>
-      <tfoot><tr><td>합계</td><td class="v">46</td><td class="v">159</td><td class="v">약 11시간 30분</td><td class="v">3시간 18분</td><td class="v">4분 18초</td></tr></tfoot>
+      <tfoot><tr><td>합계</td><td class="num">46</td><td class="num">159</td><td class="num">11시간 30분</td><td class="num">3시간 18분</td><td class="num">4분 18초</td></tr></tfoot>
     </table></div>
-    <p class="note">메뉴 이름을 누르면 해당 메뉴의 검수 기록으로 이동합니다.<br>메뉴별 시간에는 Figma 원본 탐색, 재검수 등 각 행에 적힌 작업이 포함됩니다.</p>
-
-    <h3 class="sec">Claude 활용 검수의 효과</h3>
-    <p>Claude가 <b>화면 캡처, Figma 비교, 검수 카드 작성</b>을 맡아 디자이너의 반복 작업을 줄였습니다.<br>시범 운영에서는 <b>46개 화면을 화면당 평균 4분 18초</b>에 검수 문서로 정리했습니다.</p>
-    <p>개발 화면을 Figma 기준값과 pt 단위로 대조해 <b>글자 크기·굵기, 간격, 색상의 미세한 차이</b>도 기록했습니다.<br>전체 검수값 <b>420개 중 145개(약 35%)</b>가 이런 차이였습니다.</p>
-    <h4 class="why-t">육안 식별이 어려운 미세 차이</h4>
-    <div class="tbl"><table class="diff">
-      <thead><tr><th>차이</th><th>값 수</th><th>예시 (개발값 → 디자인값)</th></tr></thead>
-      <tbody>
-        <tr><td>글자 크기·굵기<small>1~2 pt 또는 굵기 한 단계</small></td><td class="v">61</td><td>장부 거래 상세 라벨 15 → 16<br>필터 칩 14 Bold → 14 Medium</td></tr>
-        <tr><td>위치·크기·간격<small>4 pt 이하</small></td><td class="v">53</td><td>세무사와의 대화 입력창 좌측 50 → 48<br>장부 캘린더 선택 날짜 원 24.3 → 28</td></tr>
-        <tr><td>비슷한 색</td><td class="v">31</td><td>일정 · 장부 탭 선택 글자 #2F55F5 → #105AFF<br>구분선 #F3F3F3 → #EDEDED</td></tr>
-      </tbody>
-      <tfoot><tr><td>합계</td><td class="v">145</td><td></td></tr></tfoot>
-    </table></div>
-    <p class="note">차이가 0.5 pt 이하면 일치로 봤습니다. 직접 검수에서 실제로 몇 개를 놓치는지는 따로 측정하지 않았습니다.</p>
+    <p class="note">메뉴 이름을 누르면 해당 메뉴의 검수 기록으로 이동합니다.</p>
   </div></div>
 </div>
 <script>
