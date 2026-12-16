@@ -578,11 +578,11 @@ body.show-done .mk.done,.mk.done.open{display:block}
 #cmp-ov .cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0;padding:0;list-style:none}
 #cmp-ov .cv-h{margin:24px 0 0;font-size:13px;color:var(--sub)}
 #cmp-ov .cv li{margin:0;padding:20px;border-radius:12px;background:#f2f6ff;min-width:0}
-#cmp-ov .cv .t{font-size:14px;font-weight:600;line-height:1.4;color:var(--fg)}
-#cmp-ov .cv .v{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#cmp-ov .cv .t{font-size:15px;font-weight:700;line-height:1.4;color:var(--fg)}
+#cmp-ov .cv .v{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 #cmp-ov .cv .v i{font-style:normal;color:var(--mute)}
 #cmp-ov .cv .v b{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--blue)}
-#cmp-ov .cv .d{margin-top:4px;font-size:13px;font-weight:500;line-height:1.5;color:#2b4380}
+#cmp-ov .cv .d{margin-top:10px;font-size:13px;font-weight:500;line-height:1.5;color:#2b4380}
 #cmp-ov .note{font-size:13px}
 #cmp-ov .sec+.sum{margin-top:10px;font-size:15px;line-height:1.6;color:var(--g-ink2)}
 #cmp-ov .sum b{font-weight:700;color:var(--blue)}
@@ -943,7 +943,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
     </table></div>
 
     <h3 class="sec">세부 디자인 차이 확인</h3>
-    <p class="sum">전체 검수값 420개 중 <b>145개(약 35%)</b>에서<br>육안으로 구분하기 어려운 미세한 차이를 확인했습니다.</p>
+    <p class="sum">전체 검수값 420개 중 <b>145개(약 35%)</b>에서 육안으로 구분하기 어려운 미세한 차이를 확인했습니다.</p>
     <div class="tbl"><table aria-label="세부 디자인 차이 확인">
       <thead><tr><th>검수 항목</th><th>분류 기준</th><th class="num">검수값 수</th><th>대표 사례 (개발값 → 디자인값)</th></tr></thead>
       <tbody>
