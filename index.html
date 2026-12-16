@@ -576,13 +576,8 @@ body.show-done .mk.done,.mk.done.open{display:block}
 .proc .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:5px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);vertical-align:1px}
 .proc .tag.b{background:#eef3ff;color:var(--blue)}
 #cmp-ov .cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0;padding:0;list-style:none}
-#cmp-ov .cv-h{margin:24px 0 0;font-size:13px;color:var(--sub)}
 #cmp-ov .cv li{margin:0;padding:20px;border-radius:12px;background:#f2f6ff;min-width:0}
 #cmp-ov .cv .t{font-size:15px;font-weight:700;line-height:1.4;color:var(--fg)}
-#cmp-ov .cv .v{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-#cmp-ov .cv .v i{font-style:normal;color:var(--mute)}
-#cmp-ov .cv .v b{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--blue)}
-#cmp-ov .cv .d{margin-top:10px;font-size:13px;font-weight:500;line-height:1.5;color:#2b4380}
 #cmp-ov .note{font-size:13px}
 #cmp-ov .sec+.sum{margin-top:10px;font-size:15px;line-height:1.6;color:var(--g-ink2)}
 #cmp-ov .sum b{font-weight:700;color:var(--blue)}
@@ -609,7 +604,7 @@ body.show-done .mk.done,.mk.done.open{display:block}
 #cmp-ov .ti svg{width:16px;height:16px;display:block}
 #cmp-ov .ti span{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);z-index:5;padding:6px 10px;border-radius:6px;background:var(--tip);color:var(--tip-fg);font-size:13px;font-weight:400;line-height:1.4;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none}
 #cmp-ov .ti:hover span,#cmp-ov .ti:focus span{opacity:1;visibility:visible}
-@media (max-width:860px){#cmp-ov .cv{grid-template-columns:minmax(0,1fr)}#cmp-ov .cv li{padding:14px 16px}#cmp-ov .cv .v{margin-top:4px}}
+@media (max-width:860px){#cmp-ov .cv{grid-template-columns:minmax(0,1fr)}}
 .tbl table.diff th,.tbl table.diff td:first-child{white-space:nowrap}
 .who{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:6px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);line-height:1.5;vertical-align:1px;white-space:nowrap}
 .who.c{background:color-mix(in srgb,var(--blue) 10%,#fff);color:var(--blue)}
@@ -946,11 +941,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="cmp-t">디자인 검수 방식 비교</h2>
     <p class="lead">WEHAGO Q 시범 운영에서 총 46개 화면을 검수하여 수정이 필요한 항목 159건을 확인했습니다.</p>
-    <p class="cv-h">직접 검수(추정) → Claude 활용</p>
     <ul class="cv" aria-label="검수 시간 비교">
-      <li><div class="t">화면당 평균 검수 시간</div><div class="v"><span>약 15분</span><i>→</i><b>4분 18초</b></div><div class="d">약 71% 단축 예상</div></li>
-      <li><div class="t">화면당 디자이너 작업 시간</div><div class="v"><span>약 15분</span><i>→</i><b>약 2분</b></div><div class="d">약 87% 감소 예상</div></li>
-      <li><div class="t">전체 검수 시간</div><div class="v"><span>약 11시간 30분</span><i>→</i><b>3시간 18분</b></div><div class="d">약 8시간 12분 절감 예상</div></li>
+      <li><div class="t">화면당 평균 검수 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 15분</dd><dt>Claude 활용</dt><dd class="hi">4분 18초</dd></dl><div class="d">약 71% 단축 예상</div></li>
+      <li><div class="t">화면당 디자이너 작업 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 15분</dd><dt>Claude 활용</dt><dd class="hi">약 2분</dd></dl><div class="d">약 87% 감소 예상</div></li>
+      <li><div class="t">전체 검수 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 11시간 30분</dd><dt>Claude 활용</dt><dd class="hi">3시간 18분</dd></dl><div class="d">약 8시간 12분 절감 예상</div></li>
     </ul>
     <p class="note">직접 검수 시간은 화면당 약 15분으로 잡은 추정치이며, Claude 활용 시간은 검수 요청부터 문서 반영까지의 기록입니다.<br>결과 확인과 대기 시간은 제외했습니다. 디자이너 작업 시간 약 2분은 요청과 결과 확인에 드는 예상치입니다.</p>
 
@@ -8530,8 +8524,15 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 /* 검수 방식 비교: 가이드와 같은 틀 (2026-12-16) · #cmp-ov 안에만 적용 */
 #cmp-ov #cmp-t{margin:0;padding-top:28px;font-size:32px;font-weight:700;line-height:44px;letter-spacing:-.02em;text-align:center;color:var(--g-ink)}
 #cmp-ov .lead{max-width:none;margin:6px 0 0;font-size:16px;line-height:24px;text-align:center;color:var(--g-ink2)}
-#cmp-ov .cv-h{margin-top:32px;text-align:center}
-#cmp-ov .cv li{padding:24px 20px;border-radius:20px}
+#cmp-ov .cv{margin-top:32px}
+#cmp-ov .cv li{display:flex;flex-direction:column;padding:24px 20px 20px;border-radius:20px}
+#cmp-ov .cv .t{font-size:16px;line-height:24px;color:var(--g-ink)}
+#cmp-ov .cv dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;margin:14px 0 0}
+#cmp-ov .cv dt{font-size:14px;line-height:22px;color:var(--g-ink2)}
+#cmp-ov .cv dd{margin:0;font-size:16px;line-height:24px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--g-ink2)}
+#cmp-ov .cv dt:has(+.hi){font-weight:600;color:var(--g-ink)}
+#cmp-ov .cv dd.hi{font-size:28px;font-weight:700;line-height:38px;letter-spacing:-.02em;color:var(--g-blue)}
+#cmp-ov .cv .d{margin-top:16px;padding:9px 12px;border-radius:10px;background:#fff;font-size:15px;font-weight:600;line-height:22px;text-align:center;color:#2b4380}
 #cmp-ov h3.sec{display:block;margin-top:72px;font-size:26px;line-height:36px;text-align:center}
 #cmp-ov .sec+.sum{margin-top:6px;font-size:16px;text-align:center}
 #cmp-ov .tbl{margin-top:24px;border:1px solid var(--g-line);border-radius:16px}
