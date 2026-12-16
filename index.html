@@ -772,8 +772,8 @@ body.cm-hide .shot .cm-pin{display:none!important}
 <div class="proc-ov" id="proc-ov" role="dialog" aria-modal="true" aria-labelledby="proc-t" hidden>
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
-    <div class="g-head"><h2 id="proc-t">디자인 검수 가이드</h2>
-      <div class="g-tabs" role="tablist" aria-label="역할 선택"><button type="button" role="tab" id="g-tab-dev" data-role="dev" aria-controls="g-panel" aria-selected="true">개발자</button><button type="button" role="tab" id="g-tab-qa" data-role="qa" aria-controls="g-panel" aria-selected="false" tabindex="-1">검수 담당자</button></div>
+    <div class="g-head"><h2 id="proc-t">디자인 검수 가이드</h2><p>역할을 선택하면 필요한 안내만 모아서 볼 수 있습니다.</p>
+      <div class="g-tabs" role="tablist" aria-label="역할 선택"><button type="button" role="tab" id="g-tab-dev" data-role="dev" aria-controls="g-panel" aria-selected="true"><strong>개발자</strong><span>카드를 확인하고 반영 상태를 바꿉니다.</span></button><button type="button" role="tab" id="g-tab-qa" data-role="qa" aria-controls="g-panel" aria-selected="false" tabindex="-1"><strong>검수 담당자</strong><span>Claude에 검수와 재검수를 요청합니다.</span></button></div>
     </div>
     <div id="g-panel" role="tabpanel" aria-labelledby="g-tab-dev">
     <div class="g-stage" id="g-card" data-for="dev">
@@ -900,9 +900,12 @@ Figma: (프레임 링크)
 
     <h3 class="sec" id="g-fix">검수 절차</h3>
     <ol class="g-flow">
-      <li><h4><span>01</span>최초 검수</h4><p><b>Claude</b>가 개발 화면을 캡처해 Figma와 비교하고 검수 카드를 작성합니다. <b>검수 담당자</b>가 카드를 검토한 뒤 개발자에게 문서 링크를 전달합니다.</p></li>
-      <li><h4><span>02</span>수정 및 반영</h4><p><b>개발자</b>가 검수용 빌드에 반영하고 ‘반영 완료’를 선택합니다. 반영이 어려우면 ‘보류’를 선택하고 사유를 입력합니다.</p></li>
-      <li><h4><span>03</span>재검수</h4><p><b>검수 담당자</b>가 재검수를 요청하면 <b>Claude</b>가 최신 빌드에서 확인합니다. 기준을 충족하면 ‘검수 완료’, 차이가 남으면 ‘수정 필요’로 바꿉니다.</p></li>
+      <li><span class="stp">Step 1</span><span class="ic"><svg viewBox="-0 -0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5C3 4.567 4.567 3 6.5 3H17.5C19.433 3 21 4.567 21 6.5V17.5C21 19.433 19.433 21 17.5 21H6.5C4.567 21 3 19.433 3 17.5V6.5Z" fill="#D0D8E6"/><path d="M8 15C8.55228 15 9 15.4477 9 16C9 16.5523 8.55228 17 8 17H7C6.44772 17 6 16.5523 6 16C6 15.4477 6.44772 15 7 15H8ZM10.5 11C11.0523 11 11.5 11.4477 11.5 12C11.5 12.5523 11.0523 13 10.5 13H7C6.44772 13 6 12.5523 6 12C6 11.4477 6.44772 11 7 11H10.5ZM14 7C14.5523 7 15 7.44772 15 8C15 8.55228 14.5523 9 14 9H7C6.44772 9 6 8.55228 6 8C6 7.44772 6.44772 7 7 7H14Z" fill-rule="evenodd" clip-rule="evenodd" fill="#687B8C"/><path d="M15.8389 11C17.9591 11 19.6785 12.7187 19.6787 14.8389C19.6787 15.7335 19.3715 16.5562 18.8584 17.209L19.2256 17.5762C19.4347 17.3757 19.7667 17.3783 19.9727 17.584L21.8438 19.4551C22.0524 19.6637 22.0524 20.0023 21.8438 20.2109L21.2422 20.8125C21.0335 21.0211 20.695 21.0211 20.4863 20.8125L18.6152 18.9414C18.4069 18.7329 18.407 18.3951 18.6152 18.1865L18.6406 18.1611L18.2812 17.8018C17.6176 18.3494 16.7665 18.6787 15.8389 18.6787C13.7187 18.6785 12 16.9591 12 14.8389C12.0002 12.7188 13.7188 11.0002 15.8389 11Z" fill="#1F252C"/><path d="M18.4193 14.8391C18.4193 16.2641 17.2641 17.4193 15.8391 17.4193C14.414 17.4193 13.2588 16.2641 13.2588 14.8391C13.2588 13.414 14.414 12.2588 15.8391 12.2588C17.2641 12.2588 18.4193 13.414 18.4193 14.8391Z" fill="white"/></svg></span><h4>최초 검수</h4>
+        <ul class="role"><li><span class="who c">Claude</span><p>개발 화면을 캡처해 Figma와 비교하고 검수 카드를 작성합니다.</p></li><li><span class="who d">검수 담당자</span><p>카드를 검토하고 개발자에게 문서 링크를 전달합니다.</p></li></ul></li>
+      <li><span class="stp">Step 2</span><span class="ic"><svg viewBox="-3 -3 24 24" fill="none" aria-hidden="true"><path d="M0 3.5C0 1.567 1.567 0 3.5 0H14.5C16.433 0 18 1.567 18 3.5V14.5C18 16.433 16.433 18 14.5 18H3.5C1.567 18 0 16.433 0 14.5V3.5Z" fill="#FFA800"/><path d="M9.62402 3.65394C9.73128 3.25392 10.1429 3.01647 10.543 3.12367C10.943 3.23092 11.1804 3.64255 11.0732 4.04261L8.3125 14.3463C8.20501 14.746 7.79343 14.9837 7.39355 14.8766C6.99363 14.7694 6.75631 14.3576 6.86328 13.9577L9.62402 3.65394ZM4.96973 5.80336C5.26263 5.51062 5.73743 5.51052 6.03027 5.80336C6.32294 6.09621 6.32295 6.57105 6.03027 6.8639L3.89355 8.99964L6.03027 11.1364C6.32283 11.4293 6.32302 11.9041 6.03027 12.1969C5.73749 12.4897 5.26265 12.4895 4.96973 12.1969L2.31055 9.53773C2.30807 9.53533 2.30518 9.53334 2.30273 9.53089C2.0829 9.31106 2.02847 8.98841 2.13867 8.71742C2.17528 8.62733 2.22964 8.54246 2.30273 8.46937L4.96973 5.80336ZM11.9697 5.80336C12.2626 5.51052 12.7374 5.51062 13.0303 5.80336L15.6973 8.46937C15.7704 8.54246 15.8247 8.62733 15.8613 8.71742C15.9715 8.98841 15.9171 9.31106 15.6973 9.53089C15.6947 9.53351 15.6911 9.53517 15.6885 9.53773L13.0303 12.1969C12.7374 12.4895 12.2625 12.4897 11.9697 12.1969C11.677 11.9041 11.6772 11.4293 11.9697 11.1364L14.1055 8.99964L11.9697 6.8639C11.6771 6.57105 11.6771 6.09621 11.9697 5.80336Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7C2"/></svg></span><h4>수정 및 반영</h4>
+        <ul class="role"><li><span class="who">개발자</span><p>검수용 빌드에 반영하고 ‘반영 완료’를 선택합니다. 반영이 어려우면 ‘보류’를 선택하고 사유를 입력합니다.</p></li></ul></li>
+      <li><span class="stp">Step 3</span><span class="ic"><svg viewBox="-3 -3 24 24" fill="none" aria-hidden="true"><path d="M3 18H15C16.6569 18 18 16.6569 18 15V7.78925C18 7.26351 17.793 6.75892 17.4238 6.38465L11.7124 0.595396C11.3366 0.21445 10.8238 0 10.2886 0H3C1.34315 0 0 1.34315 0 3V15C0 16.6569 1.34315 18 3 18Z" fill="#A698FF"/><path d="M6.08775 11.1943C6.48484 10.8106 7.118 10.8207 7.50181 11.2177C7.88545 11.6148 7.87428 12.248 7.4774 12.6318L5.21861 14.8154C5.01648 15.0107 4.74133 15.1123 4.4608 15.0947C4.18009 15.0769 3.91896 14.9411 3.74302 14.7216L2.71959 13.4443C2.37419 13.0133 2.4439 12.3844 2.87486 12.039C3.30577 11.6938 3.93476 11.7625 4.28013 12.1933L4.61802 12.6142L6.08775 11.1943ZM14.0956 12.0048C14.6478 12.0049 15.0956 12.4526 15.0956 13.0048C15.0955 13.557 14.6478 14.0047 14.0956 14.0048H10.5956C10.0433 14.0048 9.59558 13.5571 9.59556 13.0048C9.59556 12.4525 10.0433 12.0048 10.5956 12.0048H14.0956ZM6.08775 6.78119C6.48484 6.39748 7.118 6.40761 7.50181 6.80463C7.88545 7.20167 7.87428 7.83488 7.4774 8.21869L5.21861 10.4023C5.01648 10.5976 4.74133 10.6992 4.4608 10.6816C4.18009 10.6638 3.91896 10.528 3.74302 10.3085L2.71959 9.03119C2.37419 8.60023 2.4439 7.97131 2.87486 7.62591C3.30577 7.2807 3.93476 7.34942 4.28013 7.78021L4.61802 8.20111L6.08775 6.78119ZM14.0956 7.49994C14.6478 7.50001 15.0956 7.9477 15.0956 8.49994C15.0955 9.05216 14.6478 9.49986 14.0956 9.49994H10.5956C10.0433 9.49994 9.59558 9.05221 9.59556 8.49994C9.59556 7.94765 10.0433 7.49994 10.5956 7.49994H14.0956Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M11.125 0.185547C11.3416 0.285382 11.5411 0.42261 11.7119 0.595703L17.4238 6.38477C17.5752 6.53822 17.6973 6.71456 17.791 6.9043L13.1162 6.88379C12.0151 6.87895 11.1251 5.98489 11.125 4.88379V0.185547Z" fill="#755EFF"/></svg></span><h4>재검수</h4>
+        <ul class="role"><li><span class="who d">검수 담당자</span><p>Claude에 재검수를 요청합니다.</p></li><li><span class="who c">Claude</span><p>최신 빌드에서 확인합니다. 기준을 충족하면 ‘검수 완료’, 차이가 남으면 ‘수정 필요’로 바꿉니다.</p></li></ul></li>
     </ol>
 
     <h3 class="sec" id="g-faq">자주 묻는 질문</h3>
@@ -8525,13 +8528,21 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 </style>
 <style id="guide-css">
 /* 검수 가이드 개편 (2026-12-16): #proc-ov 안에만 적용 */
-#proc-ov .g-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-#proc-ov .g-tabs{display:flex;padding:4px;border-radius:10px;background:#f1f3f5}
-#proc-ov .g-tabs button{padding:8px 18px;border:0;border-radius:7px;background:none;font:inherit;font-size:15px;font-weight:600;line-height:22px;color:var(--sub);cursor:pointer}
-#proc-ov .g-tabs button[aria-selected=true]{background:#fff;color:var(--g-blue);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-#proc-ov .g-stage{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);margin-top:20px;border:1px solid var(--g-line);border-radius:12px;overflow:hidden}
-#proc-ov .g-les{padding:26px 24px 28px}
-#proc-ov .g-les h3{margin:0;font-size:18px;font-weight:700;color:var(--g-ink)}
+#proc-ov{background:linear-gradient(180deg,rgba(255,255,255,0) 45%,#fff) 0 0/100% 440px no-repeat local,linear-gradient(105deg,#d8e9ff,#fafbff 44%,#e7e8ff) 0 0/100% 440px no-repeat local,#fff}
+#proc-ov .g-head{padding:28px 0 0;text-align:center}
+#proc-ov .g-head h2{margin:0;font-size:32px;font-weight:700;line-height:44px;letter-spacing:-.02em;color:var(--g-ink)}
+#proc-ov .g-head>p{margin:6px 0 0;font-size:16px;line-height:24px;color:var(--g-ink2)}
+#proc-ov .g-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:12px;margin-top:24px}
+#proc-ov .g-tabs button{padding:18px 16px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);font:inherit;text-align:center;color:var(--g-ink2);cursor:pointer}
+#proc-ov .g-tabs strong{display:block;font-size:18px;font-weight:700;line-height:27px;color:var(--g-ink)}
+#proc-ov .g-tabs span{display:block;margin-top:2px;font-size:14px;line-height:21px}
+#proc-ov .g-tabs button[aria-selected=true]{background:linear-gradient(105deg,#3b6fe6,#6043f4);color:#fff}
+#proc-ov .g-tabs button[aria-selected=true] strong{color:#fff}
+#proc-ov .g-tabs button:focus-visible,#proc-ov .g-tile:focus-visible{outline:2px solid var(--g-blue);outline-offset:2px}
+#proc-ov #g-panel>h3.sec{display:block;margin-top:72px;text-align:center;font-size:26px;line-height:36px}
+#proc-ov .g-stage{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);margin-top:36px;border-radius:20px;background:#fff;box-shadow:0 6px 24px rgba(32,69,141,.1);overflow:hidden}
+#proc-ov .g-les{padding:32px 28px 34px}
+#proc-ov .g-les h3{margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--g-ink)}
 #proc-ov .g-les b{font-size:15px;font-weight:600;line-height:22px;color:var(--g-ink)}
 #proc-ov .g-les p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
 #proc-ov .g-les ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}
@@ -8541,21 +8552,22 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 #proc-ov .g-sw{display:flex;gap:6px;margin:16px 0 18px}
 #proc-ov .g-sw button{height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:17px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}
 #proc-ov .g-sw button[aria-pressed=true]{border-color:var(--g-blue);background:var(--g-blue);color:#fff}
-#proc-ov .g-cv{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:26px 28px;background:#f2f6ff}
+#proc-ov .g-cv{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:32px 36px;background:#eef3fd}
 #proc-ov .g-cv[hidden]{display:none}
 #proc-ov .g-cv .cap{margin-bottom:10px;font-size:13px;font-weight:600;color:#2b4380}
-#proc-ov .g-cv .g-sm{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--sub)}
-#proc-ov .g-eg .f{display:grid;margin:0;cursor:default}
+#proc-ov .g-cv .g-sm{margin:18px 0 0;font-size:13px;line-height:1.55;color:var(--sub)}
+#proc-ov .g-eg .f{display:grid;margin:0;padding:18px 18px 16px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(32,69,141,.12);cursor:default}
 #proc-ov .g-eg .qa-act button{opacity:1}
-#proc-ov .g-cv pre.gs-cmd{margin:0;padding:18px 52px 18px 18px;border:1px solid var(--g-line);border-radius:10px;background:#fff;white-space:pre-wrap}
+#proc-ov .g-cv pre.gs-cmd{margin:0;padding:18px 52px 18px 18px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(32,69,141,.12);white-space:pre-wrap}
 #proc-ov .g-cv pre.gs-cmd code{display:block;padding:0;background:none;font-family:inherit;font-size:14px;line-height:1.7;color:var(--g-ink);white-space:pre-wrap;overflow-wrap:anywhere}
 #proc-ov .g-cv pre.gs-cmd::before{content:none}
 #proc-ov .g-cv pre.gs-cmd code,#proc-ov .g-cv pre.gs-cmd{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
 #proc-ov .g-cv .gs-copy{color:var(--g-blue)}
-#proc-ov .g-pan a{color:var(--g-blue);text-underline-offset:3px}
+#proc-ov .g-pan a,#proc-ov .faq a{color:var(--g-blue);text-underline-offset:3px}
 #proc-ov .g-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#proc-ov .g-stage+.g-tiles,#proc-ov .g-tiles[hidden]+.g-tiles{margin-top:20px}
 #proc-ov .g-tiles[hidden],#proc-ov .g-stage[hidden],#proc-ov .g-pan[hidden],#proc-ov .faq[hidden]{display:none}
-#proc-ov .g-tile{position:relative;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 20px;border:0;border-radius:12px;background:#f5f6f8;font:inherit;text-align:left;cursor:pointer}
+#proc-ov .g-tile{position:relative;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 20px;border:0;border-radius:16px;background:#f5f6f8;font:inherit;text-align:left;cursor:pointer}
 #proc-ov .g-tile:hover,#proc-ov .g-tile[aria-expanded=true]{background:#eceef1}
 #proc-ov .g-tile svg{flex:none;box-sizing:border-box;width:32px;height:32px;padding:4px;border-radius:8px;background:#fff}
 #proc-ov .g-tile strong{display:block;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
@@ -8572,25 +8584,47 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 #proc-ov .g-tb :is(th,td):first-child{width:136px}
 #proc-ov .g-tb :is(th,td):last-child{width:120px;white-space:nowrap}
 #proc-ov .g-cap{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:0;border:1px solid var(--g-line);border-radius:12px}
-#proc-ov .g-flow>li{padding:18px 20px 20px}
-#proc-ov .g-flow>li+li{border-left:1px solid var(--g-line)}
-#proc-ov .g-flow h4{margin:0;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
-#proc-ov .g-flow h4 span{margin-right:8px;font-weight:700;color:var(--g-blue);font-variant-numeric:tabular-nums}
-#proc-ov .g-flow p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
-#proc-ov .g-flow b{white-space:nowrap;font-weight:600;color:var(--g-ink)}
+#proc-ov .g-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:24px 0 0;padding:0}
+#proc-ov .g-flow>li{position:relative;display:flex;flex-direction:column;align-items:center;padding:24px 20px 26px;border-radius:20px;background:#f2f4fe}
+#proc-ov .g-flow>li+li::before{content:"";position:absolute;left:-27px;top:88px;width:22px;height:24px;background:linear-gradient(90deg,#c9d6ff,#7f95f7);clip-path:polygon(0 28%,46% 28%,46% 0,100% 50%,46% 100%,46% 72%,0 72%)}
+#proc-ov .g-flow .stp{height:24px;padding:0 10px;border-radius:12px;background:#5d61ea;color:#fff;font-size:13px;font-weight:600;line-height:24px}
+#proc-ov .g-flow .ic{display:grid;place-items:center;width:68px;height:68px;margin-top:14px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(32,69,141,.08)}
+#proc-ov .g-flow .ic svg{width:36px;height:36px}
+#proc-ov .g-flow h4{margin:12px 0 0;font-size:18px;font-weight:700;line-height:27px;color:var(--g-ink)}
+#proc-ov .g-flow ul.role{list-style:none;display:grid;gap:12px;width:100%;margin:14px 0 0;padding:0}
+#proc-ov .g-flow ul.role li{display:block;margin:0}
+#proc-ov .g-flow ul.role .who{min-width:0;margin:0;background:#fff}
+#proc-ov .g-flow ul.role .who.c{background:#fbeee8}
+#proc-ov .g-flow ul.role .who.d{background:#e1eaff}
+#proc-ov .g-flow ul.role p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .faq{margin-top:24px;border-top:1px solid var(--g-ink2)}
+#proc-ov .faq details{padding:0}
+#proc-ov .faq summary{min-height:60px;padding:14px 8px;font-size:16px;font-weight:600;color:var(--g-ink)}
+#proc-ov .faq summary::before{content:"Q.";width:20px;font-weight:700;color:var(--g-ink)}
+#proc-ov .faq p{position:relative;margin:0 0 16px;padding:18px 20px 18px 46px;border-radius:16px;background:#f2f4f7;font-size:15px;line-height:1.65;color:var(--g-ink)}
+#proc-ov .faq p::before{content:"A.";position:absolute;left:20px;font-weight:700;color:var(--g-blue)}
 #proc-ov .g-top{margin-top:24px;text-align:right}
 #proc-ov .g-ln{font-size:14px;font-weight:600;text-decoration:none}
 #proc-ov .g-ln.up::after{content:"↑";margin-left:4px}
 #proc-ov .g-ln:hover{text-decoration:underline}
 @media (max-width:760px){
-#proc-ov .g-head{flex-direction:column;align-items:stretch}
-#proc-ov .g-tabs button{flex:1}
-#proc-ov .g-stage,#proc-ov .g-tiles,#proc-ov .g-flow{grid-template-columns:minmax(0,1fr)}
-#proc-ov .g-les{padding:20px 18px 22px}
+#proc-ov .g-head{padding-top:8px}
+#proc-ov .g-head h2{font-size:26px;line-height:36px}
+#proc-ov .g-head>p{font-size:15px}
+#proc-ov .g-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+#proc-ov .g-tabs button{padding:14px 10px}
+#proc-ov .g-tabs strong{font-size:16px;line-height:24px}
+#proc-ov .g-tabs span{font-size:13px;line-height:19px;word-break:keep-all}
+#proc-ov #g-panel>h3.sec{margin-top:52px;font-size:22px;line-height:32px}
+#proc-ov .g-stage{margin-top:20px}
+#proc-ov .g-flow{grid-template-columns:minmax(0,1fr);gap:34px}
+#proc-ov .g-flow>li+li::before{left:calc(50% - 11px);top:-29px;transform:rotate(90deg)}
+#proc-ov .faq p{padding:16px 16px 16px 40px}
+#proc-ov .faq p::before{left:16px}
+#proc-ov .g-stage,#proc-ov .g-tiles{grid-template-columns:minmax(0,1fr)}
+#proc-ov .g-les{padding:22px 18px 24px}
 #proc-ov .g-cv{padding:20px 16px}
 #proc-ov .g-pan{order:0;padding:16px}
-#proc-ov .g-flow>li+li{border-left:0;border-top:1px solid var(--g-line)}
 #proc-ov .g-tb th,#proc-ov .g-tb td{padding:11px 10px}
 #proc-ov .g-tb :is(th,td):first-child{width:84px}
 #proc-ov .g-tb :is(th,td):last-child{width:60px}
