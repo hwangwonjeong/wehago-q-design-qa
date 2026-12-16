@@ -576,13 +576,8 @@ body.show-done .mk.done,.mk.done.open{display:block}
 .proc .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:5px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);vertical-align:1px}
 .proc .tag.b{background:#eef3ff;color:var(--blue)}
 #cmp-ov .cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0;padding:0;list-style:none}
-#cmp-ov .cv-h{margin:24px 0 0;font-size:13px;color:var(--sub)}
 #cmp-ov .cv li{margin:0;padding:20px;border-radius:12px;background:#f2f6ff;min-width:0}
 #cmp-ov .cv .t{font-size:15px;font-weight:700;line-height:1.4;color:var(--fg)}
-#cmp-ov .cv .v{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-#cmp-ov .cv .v i{font-style:normal;color:var(--mute)}
-#cmp-ov .cv .v b{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--blue)}
-#cmp-ov .cv .d{margin-top:10px;font-size:13px;font-weight:500;line-height:1.5;color:#2b4380}
 #cmp-ov .note{font-size:13px}
 #cmp-ov .sec+.sum{margin-top:10px;font-size:15px;line-height:1.6;color:var(--g-ink2)}
 #cmp-ov .sum b{font-weight:700;color:var(--blue)}
@@ -609,7 +604,7 @@ body.show-done .mk.done,.mk.done.open{display:block}
 #cmp-ov .ti svg{width:16px;height:16px;display:block}
 #cmp-ov .ti span{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);z-index:5;padding:6px 10px;border-radius:6px;background:var(--tip);color:var(--tip-fg);font-size:13px;font-weight:400;line-height:1.4;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none}
 #cmp-ov .ti:hover span,#cmp-ov .ti:focus span{opacity:1;visibility:visible}
-@media (max-width:860px){#cmp-ov .cv{grid-template-columns:minmax(0,1fr)}#cmp-ov .cv li{padding:14px 16px}#cmp-ov .cv .v{margin-top:4px}}
+@media (max-width:860px){#cmp-ov .cv{grid-template-columns:minmax(0,1fr)}}
 .tbl table.diff th,.tbl table.diff td:first-child{white-space:nowrap}
 .who{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:6px;background:#f1f2f5;font-size:12px;font-weight:600;color:var(--sub);line-height:1.5;vertical-align:1px;white-space:nowrap}
 .who.c{background:color-mix(in srgb,var(--blue) 10%,#fff);color:var(--blue)}
@@ -772,59 +767,32 @@ body.cm-hide .shot .cm-pin{display:none!important}
 <div class="proc-ov" id="proc-ov" role="dialog" aria-modal="true" aria-labelledby="proc-t" hidden>
   <div class="proc-bar"><button type="button" class="proc-x" aria-label="검수 문서로 돌아가기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong>가이드</strong></div>
   <div class="proc-in"><div class="proc" tabindex="-1">
-    <h2 id="proc-t">디자인 검수 가이드</h2>
-    <ul class="who-l"><li><span class="who">개발자</span><span>검수 카드에서 수정 사항을 확인하고, 수정 사항이 검수용 빌드에 반영되면 ‘반영 완료’를 선택합니다.</span></li><li><span class="who d">검수 담당자</span><span>처음 검수하는 경우 <button type="button" class="g-go" data-go="g-prep">‘초기 환경 설정’</button>를 먼저 확인합니다. 환경 설정을 마쳤다면 <button type="button" class="g-go" data-go="g-fix">‘검수 절차’</button>부터 진행합니다.</span></li></ul>
-
-    <h3 class="sec" id="g-use">검수 내역 사용법</h3>
-    <dl class="use-g">
-      <dt>상태 필터</dt><dd>검수 내역 상단 탭을 선택하면 해당 상태의 카드만 볼 수 있습니다. 카드 수는 화면 블록별로 집계됩니다. ‘완료’ 탭에는 반영 완료와 검수 완료 항목이 표시됩니다.</dd>
-      <dt>이름 설정</dt><dd>오른쪽 위 ‘이름 설정’에서 등록한 이름이 상태 변경 내역과 코멘트에 표시됩니다.</dd>
-      <dt>반영 완료 · 보류</dt><dd>상태를 변경할 수 있는 카드에 마우스를 올리면 오른쪽 위에 ‘반영 완료’와 ‘보류’ 버튼이 나타납니다. 선택한 버튼을 다시 누르면 해제됩니다.</dd>
-      <dt>보류 사유</dt><dd>‘보류’를 선택하면 사유 입력창이 열립니다. 등록한 사유는 클릭해 수정할 수 있습니다.</dd>
-      <dt>코멘트</dt><dd>오른쪽 아래 ‘코멘트 남기기’를 켜고 캡처에서 해당 위치를 클릭합니다. 확인이 끝나면 ‘해결’을 선택합니다.</dd>
-      <dt>코멘트 보기</dt><dd>‘미해결’은 열린 코멘트만 표시합니다. ‘전체’는 해결된 코멘트까지 표시합니다. ‘숨김’을 선택하면 코멘트 표시를 끕니다.</dd>
-    </dl>
-
-    <h3 class="sec" id="g-fix">검수 절차</h3>
-    <ol class="tl3">
-      <li class="st"><span class="sn">1</span><div>
-        <h3>최초 검수</h3>
-        <ul class="role"><li><span class="who c">Claude</span><div>개발 화면을 캡처해 Figma와 비교한 뒤 검수 카드를 작성합니다.</div></li><li><span class="who d">검수 담당자</span><div>카드를 검토하고 검수 문서 링크를 개발자에게 전달합니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">2</span><div>
-        <h3>수정 및 반영</h3>
-        <ul class="role"><li><span class="who">개발자</span><div>수정 사항이 검수용 빌드에 반영되면 카드에서 ‘반영 완료’를 선택합니다. 반영이 어려운 경우 ‘보류’를 선택하고 사유를 입력합니다.</div></li></ul>
-      </div></li>
-      <li class="st"><span class="sn">3</span><div>
-        <h3>재검수</h3>
-        <ul class="role"><li><span class="who d">검수 담당자</span><div>Claude에 재검수를 요청합니다.</div></li><li><span class="who c">Claude</span><div>‘반영 완료’로 표시된 항목을 최신 빌드에서 다시 확인합니다. 디자인 기준을 충족하면 ‘검수 완료’로 처리합니다. 차이가 남으면 ‘수정 필요’로 되돌리고, 남은 차이를 캡처의 해당 위치에 코멘트로 남깁니다.</div></li></ul>
-      </div></li>
-    </ol>
-
-    <h3 class="sec" id="g-ref">참고 자료</h3>
-    <div class="gf-list">
-      <details class="gf" name="gf" id="g-ask"><summary>Claude 요청 예시</summary><div class="gf-in">
-        <h4>최초 검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
+    <div class="g-head"><h2 id="proc-t">디자인 검수 가이드</h2><p>역할을 선택하면 필요한 안내만 모아서 볼 수 있습니다.</p>
+      <div class="g-tabs" role="tablist" aria-label="역할 선택"><button type="button" role="tab" id="g-tab-dev" data-role="dev" aria-controls="g-panel" aria-selected="true"><strong>개발자</strong><span>카드를 확인하고 반영 상태를 바꿉니다.</span></button><button type="button" role="tab" id="g-tab-qa" data-role="qa" aria-controls="g-panel" aria-selected="false" tabindex="-1"><strong>검수 담당자</strong><span>Claude에 검수와 재검수를 요청합니다.</span></button></div>
+    </div>
+    <div id="g-panel" role="tabpanel" aria-labelledby="g-tab-dev">
+    <div class="g-stage" id="g-card" data-for="dev">
+      <div class="g-les"><h3>검수 카드 읽는 법</h3>
+        <ol><li><b>캡처와 같은 번호 찾기</b><p>캡처의 4번 위치는 4번 카드에서 확인합니다.</p></li><li><b>개발값 → 디자인값 확인하기</b><p>행 높이가 72 → 60이면 60으로 수정합니다.</p></li><li><b>빌드에 반영한 뒤 상태 바꾸기</b><p>오른쪽 위 체크를 누르면 ‘반영 완료’로 표시됩니다. 반영이 어려우면 일시정지를 눌러 ‘보류’로 바꾸고 사유를 입력합니다. 다시 누르면 해제됩니다.</p></li></ol>
+      </div>
+      <div class="g-cv"><div class="cap">홈 메인 · 연습용 카드</div><div id="g-eg" class="g-eg"></div><p class="g-sm">버튼을 눌러보세요. 실제 검수 내역은 바뀌지 않습니다.<br>실제 카드에서는 마우스를 올리면 버튼이 나타납니다.</p></div>
+    </div>
+    <div class="g-stage" id="g-ask" data-for="qa" hidden>
+      <div class="g-les"><h3>Claude에 검수 요청하기</h3>
+        <div class="g-sw" role="group" aria-label="요청 종류"><button type="button" data-m="a" aria-pressed="true">최초 검수</button><button type="button" data-m="b" aria-pressed="false">재검수</button></div>
+        <div data-mode="a"><b>화면과 Figma 링크를 준비합니다.</b><p>요청문을 복사해 화면 이름과 프레임 링크를 입력합니다.</p><p>검수가 끝나면 카드와 캡처를 확인하고 개발자에게 문서 링크를 전달합니다.</p></div>
+        <div data-mode="b" hidden><b>최신 빌드에서 반영 결과를 확인합니다.</b><p>‘반영 완료’ 항목을 다시 검수합니다. 기준에 맞으면 ‘검수 완료’로 바뀝니다.</p><p>차이가 남으면 ‘수정 필요’로 돌아갑니다. 캡처의 해당 위치에 남은 코멘트를 확인합니다.</p></div>
+      </div>
+      <div class="g-cv" data-mode="a"><div class="cap">최초 검수 요청문</div><pre class="gs-cmd has-copy pr"><code>[메뉴 › 화면 이름] 화면을 Figma와 비교해서 디자인 차이만 검수 문서에 추가해줘.
 Figma: (프레임 링크)
-재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <p class="gs-note">재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다. 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p>
-        <h4>재검수</h4>
-        <pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre>
-        <p class="gs-note">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p>
-      </div></details>
-      <details class="gf" name="gf" id="g-crit"><summary>측정 기준 · 카드 작성 규칙</summary><div class="gf-in">
-        <h4>측정 기준</h4>
-        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 화면 아래 ‘측정 방법’에 적습니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 같은 데이터 차이는 검수하지 않습니다.</li></ul>
-        <h4>카드 작성</h4>
-        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에 적습니다.</li><li>특정 계정이나 화면 상태에서만 보이는 항목은 위치란에 재현 조건을 <code>진입 경로 · 화면 상태</code> 한 줄로 적습니다. 예 <code>홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상</code></li></ul>
-        <h4>검수 제한 및 메뉴 상태</h4>
-        <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>Claude는 신청·연결·탈퇴처럼 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
-        <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
-        <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
-      </div></details>
-      <details class="gf" name="gf" id="g-prep"><summary>초기 환경 설정<span class="who d">검수 담당자용</span></summary>
-      <div class="gs-in">
+재현 조건: (필요할 때만) 진입 경로 · 화면 상태</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre><p class="g-sm">재현 조건은 특정 상태에서만 보이는 항목에만 한 줄로 적습니다. 예) 홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상 있는 상태</p></div>
+      <div class="g-cv" data-mode="b" hidden><div class="cap">재검수 요청문</div><pre class="gs-cmd has-copy pr"><code>WEHAGO Q 디자인 검수 문서에서 지난 재검수 이후 반영 완료로 표시된 항목을 최신 빌드로 확인해줘. 검수 가이드에 따라 비교하고, 차이가 남은 카드는 수정 필요로 되돌리고 해당 위치에 코멘트를 남겨줘.</code><button type="button" class="gs-copy" aria-label="프롬프트 복사" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg></button></pre><p class="g-sm">새 대화에서 요청할 때는 검수 문서 링크를 함께 붙입니다.</p></div>
+    </div>
+
+    <div class="g-tiles" data-for="qa" hidden>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-prep"><svg viewBox="-2 -2 24 24" fill="none" aria-hidden="true"><path d="M11.8547 0.0050813C12.1199 0.0273478 12.3769 0.115975 12.6016 0.262957L12.7122 0.340447L12.8151 0.42937C13.0128 0.61325 13.1619 0.845731 13.2444 1.10645L13.28 1.23984L13.6332 2.82901C13.9559 2.98465 14.2677 3.16066 14.5669 3.3562L16.2043 2.84553L16.2094 2.84299C16.507 2.75197 16.8246 2.74978 17.1228 2.8341L17.2498 2.87475L17.3718 2.92683C17.6128 3.04055 17.8242 3.21346 17.9828 3.43242L18.0577 3.54675L18.059 3.54802L19.779 6.42785C19.967 6.74254 20.039 7.11488 19.9798 7.47968C19.9204 7.84387 19.7343 8.17088 19.4615 8.40955L18.2127 9.49949C18.2243 9.66373 18.2319 9.8289 18.233 9.99365V10.0064C18.2319 10.1707 18.2243 10.3354 18.2127 10.4992L19.4615 11.5892C19.7343 11.8278 19.9204 12.1561 19.9798 12.5203C20.039 12.8851 19.967 13.2575 19.779 13.5722L18.059 16.452L18.0577 16.4533C17.8706 16.7652 17.5836 17.0003 17.2498 17.1253C16.9162 17.2501 16.5495 17.261 16.2094 17.157L16.2043 17.1545L14.5669 16.6425C14.2677 16.8381 13.9559 17.014 13.6332 17.1697L13.28 18.7602C13.2001 19.1199 12.9971 19.4367 12.7122 19.6596C12.4279 19.8819 12.0777 19.9995 11.7213 20H8.2787C7.92231 19.9996 7.57216 19.8819 7.28784 19.6596C7.00285 19.4367 6.79994 19.1199 6.72 18.7602L6.36557 17.1697C6.04284 17.014 5.73099 16.8381 5.43188 16.6425L3.79569 17.1545L3.7906 17.157C3.45046 17.261 3.08378 17.2501 2.7502 17.1253C2.41624 17.0002 2.12933 16.765 1.94227 16.4533L1.941 16.452L0.220962 13.5722C0.0329712 13.2574 -0.0390159 12.8851 0.0202493 12.5203C0.0795676 12.1561 0.265684 11.8291 0.538546 11.5904L1.78474 10.5005C1.76134 10.1668 1.76128 9.83193 1.78474 9.49822L0.538546 8.41082C0.265684 8.17215 0.0795678 7.84388 0.0202493 7.47968C-0.0390159 7.11487 0.0329715 6.74255 0.220962 6.42785L1.941 3.54802L1.94227 3.54675C2.12933 3.235 2.41624 2.99978 2.7502 2.87475C3.04225 2.76546 3.35966 2.74393 3.6623 2.80996L3.7906 2.84299L3.79569 2.84553L5.43188 3.3562C5.73097 3.16064 6.04288 2.98468 6.36557 2.82901L6.72 1.23984L6.75557 1.10645C6.85199 0.80202 7.03852 0.535422 7.28784 0.340447L7.39836 0.262957C7.6606 0.0914558 7.9669 0.0003876 8.2787 0H11.7213L11.8547 0.0050813ZM10 6.82927C8.24884 6.82927 6.82925 8.24885 6.82925 10C6.82925 11.7511 8.24884 13.1707 10 13.1707C11.7512 13.1707 13.1708 11.7511 13.1708 10C13.1708 8.24885 11.7512 6.82927 10 6.82927Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0B72E6"/><path d="M14.0002 10.0002C14.0002 12.2093 12.2093 14.0002 10.0002 14.0002C7.79107 14.0002 6.00021 12.2093 6.00021 10.0002C6.00021 7.79107 7.79107 6.00021 10.0002 6.00021C12.2093 6.00021 14.0002 7.79107 14.0002 10.0002Z" fill="#BBE0FF"/></svg><span><strong>초기 환경 설정</strong><small>처음 검수한다면 여기서 시작합니다</small></span></button>
+      <div class="g-pan gf" id="g-prep" hidden>
+<div class="gs-in">
         <div class="gs-need"><b>준비물</b><ul>
           <li>Mac (Apple 칩, M1 이상)</li>
           <li>Apple ID — Xcode를 받을 때 필요합니다</li>
@@ -879,24 +847,78 @@ Figma: (프레임 링크)
         </div></div>
         <div class="gs-step"><span class="gs-n">5</span><div>
           <h4>Claude에게 검수 요청</h4>
-          <p>Claude 앱 ‘Code’ 탭에서 검수 문서 폴더를 열고, <button type="button" class="g-go" data-go="g-ask">‘Claude 요청 예시’</button>의 최초 검수 프롬프트로 요청합니다.</p>
+          <p>Claude 앱 ‘Code’ 탭에서 검수 문서 폴더를 열고, <button type="button" class="g-go" data-go="g-ask">‘Claude에 검수 요청하기’</button>의 최초 검수 요청문으로 요청합니다.</p>
           <p class="gs-tip">시뮬레이터 접근 허용 창이 표시되면 ‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p>
         </div></div>
         <div class="gs-step"><span class="gs-n">6</span><div>
           <h4>결과 확인하고 전달</h4>
           <p>Claude가 카드를 추가해 검수 문서에 반영하면 새 카드를 확인합니다. 수정할 내용은 같은 대화에서 요청합니다.<br>확인을 마치면 문서 링크를 개발자에게 전달하고, 이후에는 <button type="button" class="g-go" data-go="g-fix">‘검수 절차’</button>를 따릅니다.</p>
-        </div></div>
-      </details>
+        </div></div></div>
+      </div>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-crit"><svg viewBox="-3 -3 24 24" fill="none" aria-hidden="true"><path d="M0 3.5C0 1.567 1.567 0 3.5 0H14.5C16.433 0 18 1.567 18 3.5V14.5C18 16.433 16.433 18 14.5 18H3.5C1.567 18 0 16.433 0 14.5V3.5Z" fill="#19B6B6"/><path d="M0 3C0 1.34315 1.34315 0 3 0V18C1.34315 18 0 16.6569 0 15V3Z" fill="#009C9C"/><path d="M8.99805 0H14.998V6.17763C14.998 6.55252 14.6008 6.79406 14.2679 6.62153L12.1821 5.54031C12.0667 5.48048 11.9294 5.48048 11.814 5.54031L9.72815 6.62153C9.39533 6.79406 8.99805 6.55251 8.99805 6.17763V0Z" fill="#0B807D"/><path d="M14 13C14.5523 13 15 13.4477 15 14C15 14.5523 14.5523 15 14 15H7C6.44772 15 6 14.5523 6 14C6 13.4477 6.44772 13 7 13H14ZM14 9.625C14.5523 9.625 15 10.0727 15 10.625C15 11.1773 14.5523 11.625 14 11.625H7C6.44772 11.625 6 11.1773 6 10.625C6 10.0727 6.44772 9.625 7 9.625H14Z" fill-rule="evenodd" clip-rule="evenodd" fill="#90E5E2"/></svg><span><strong>측정 기준 · 카드 작성 규칙</strong><small>허용 오차 · 표기 규칙 · 검수 제한</small></span></button>
+      <div class="g-pan gf" id="g-crit" hidden>
+<div class="gf-in">
+        <h4>측정 기준</h4>
+        <ul><li>iPhone 13 mini 시뮬레이터(iOS 26.3.1)에서 캡처합니다. 캡처 날짜와 빌드는 각 화면 아래 ‘측정 방법’에 적습니다.</li><li>캡처 치수를 pt로 환산해 Figma 375 기준값과 비교합니다. <b>차이가 0.5 pt 이하</b>이면 일치로 판단합니다.</li><li>카드에 적힌 Figma 기준값은 iOS(pt)와 React Native(dp)에 동일하게 적용합니다.</li><li>문구와 금액·날짜·이름 같은 데이터 차이는 검수하지 않습니다.</li></ul>
+        <h4>카드 작성</h4>
+        <ul><li>값에는 <code>개발 현재값 → 디자인 기준값</code>을 적습니다. 예 <code>72 → 60</code></li><li>측정 기준점은 항목명에 적습니다.</li><li>특정 계정이나 화면 상태에서만 보이는 항목은 위치란에 재현 조건을 <code>진입 경로 · 화면 상태</code> 한 줄로 적습니다. 예 <code>홈 › 다가오는 일정 · 같은 날짜 일정이 2개 이상</code></li></ul>
+        <h4>검수 제한 및 메뉴 상태</h4>
+        <p class="crit-p">PIN·비밀번호 입력, 로그인, 본인인증은 검수 담당자가 직접 진행합니다.<br>Claude는 신청·연결·탈퇴처럼 실제 처리가 발생하는 버튼을 누르지 않습니다.</p>
+        <p class="crit-p">왼쪽 메뉴에서 회색으로 표시된 항목의 상태입니다.</p>
+        <div class="crit-tb"><table><thead><tr><th>상태 표시</th><th>의미</th></tr></thead><tbody><tr><th><span class="chip rel">출시 예정 주차 표시</span></th><td>출시 후 검수합니다.</td></tr><tr><th><span class="chip na">검수 불가</span></th><td>현재 환경에서 접근하거나 확인하기 어렵습니다.<br>상태 표시에 마우스를 올리면 사유를 확인할 수 있습니다.</td></tr><tr><th><span class="chip none">상태 표시 없음</span></th><td>외부 서비스로 이동하거나 선택 즉시 처리가 실행되어 이번 검수 범위에서 제외합니다.</td></tr></tbody></table></div>
+      </div>
+      </div>
+    </div>
+    <div class="g-tiles">
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-status"><svg viewBox="-2 -2 24 24" fill="none" aria-hidden="true"><path d="M20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10Z" fill="#009552"/><path d="M13.3741 5.87832C13.9599 5.29267 14.9095 5.29257 15.4952 5.87832C16.0809 6.46406 16.0809 7.41365 15.4952 7.99941L9.37317 14.1215C9.08003 14.4146 8.67814 14.5733 8.26379 14.56C7.84952 14.5466 7.45933 14.3625 7.18567 14.0512L4.4386 10.9271C3.89167 10.3049 3.95311 9.35689 4.57532 8.80996C5.1975 8.26305 6.14556 8.32356 6.6925 8.9457L8.38196 10.8686L13.3741 5.87832Z" fill="white"/></svg><span><strong>검수 상태와 필터</strong><small>반영 완료와 검수 완료의 차이</small></span></button>
+      <div class="g-pan gf" id="g-status" hidden>
+<div class="g-tb"><table>
+      <thead><tr><th>상태</th><th>의미</th><th>처리 주체</th></tr></thead>
+      <tbody>
+        <tr><td><span class="qa-chip" style="--k:var(--red)">수정 필요</span></td><td>디자인 기준과 차이가 있어 수정이 필요합니다.</td><td>Claude</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--amber)">보류</span></td><td>반영이 어렵거나 추가 협의가 필요합니다.</td><td>개발자</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--green)">반영 완료</span></td><td>검수용 빌드에 반영되어 재검수를 기다립니다.</td><td>개발자</td></tr>
+        <tr><td><span class="qa-chip" style="--k:var(--green)">검수 완료</span></td><td>재검수 결과 디자인 기준을 충족했습니다.</td><td>Claude</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g-cap">검수 내역 상단 탭을 선택하면 해당 상태의 카드만 볼 수 있습니다. ‘완료’ 탭에는 반영 완료와 검수 완료가 함께 표시됩니다.<br>카드 수는 화면 블록별로 집계됩니다.</p>
+      </div>
+      <button type="button" class="g-tile" aria-expanded="false" aria-controls="g-cmt"><svg viewBox="-2 -2.74075 24 24" fill="none" aria-hidden="true"><path d="M10.0099 0C4.49704 0 0 3.65196 0 8.14974C0 10.9957 1.78501 13.5829 4.72387 15.0656C4.64497 15.4736 4.47732 15.9412 4.07298 16.5881C3.91519 16.8368 3.83629 17.1353 3.8856 17.4339C3.99408 18.1006 4.53649 18.5185 5.1282 18.5185C5.2071 18.5185 5.27613 18.5185 5.35503 18.4986C5.46351 18.4787 7.83037 18.0309 10.1775 16.3094C15.6213 16.2298 20 12.6077 20 8.14974C20 3.69176 15.5325 0 10.0099 0Z" fill="#A698FF"/><path d="M5.90857 6.84552C6.66157 6.84552 7.27264 7.45585 7.27283 8.2088C7.27283 8.96192 6.66168 9.57306 5.90857 9.57306C5.15562 9.57287 4.54529 8.9618 4.54529 8.2088C4.54548 7.45597 5.15574 6.84571 5.90857 6.84552Z" fill="white"/><path d="M10.0004 6.84552C10.7534 6.84552 11.3644 7.45585 11.3646 8.2088C11.3646 8.96192 10.7535 9.57306 10.0004 9.57306C9.24741 9.57287 8.63708 8.9618 8.63708 8.2088C8.63728 7.45597 9.24753 6.84571 10.0004 6.84552Z" fill="white"/><path d="M14.0902 6.84552C14.8432 6.84552 15.4543 7.45585 15.4545 8.2088C15.4545 8.96192 14.8433 9.57306 14.0902 9.57306C13.3373 9.57287 12.7269 8.9618 12.7269 8.2088C12.7271 7.45597 13.3374 6.84571 14.0902 6.84552Z" fill="white"/></svg><span><strong>코멘트 사용법</strong><small>등록 · 해결 · 보기 설정</small></span></button>
+      <div class="g-pan gf" id="g-cmt" hidden>
+<dl class="use-g">
+      <dt>등록</dt><dd>오른쪽 아래 ‘코멘트 남기기’를 켜고 캡처에서 해당 위치를 클릭합니다.</dd>
+      <dt>해결</dt><dd>확인이 끝난 코멘트에서 ‘해결’을 선택합니다.</dd>
+      <dt>보기 설정</dt><dd>‘미해결’은 열린 코멘트만, ‘전체’는 해결된 코멘트까지 표시합니다. ‘숨김’은 모든 코멘트를 가립니다.</dd>
+    </dl>
+      </div>
     </div>
 
+    <h3 class="sec" id="g-fix">검수 절차</h3>
+    <ol class="g-flow">
+      <li><span class="stp">Step 1</span><span class="ic"><svg viewBox="-0 -0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5C3 4.567 4.567 3 6.5 3H17.5C19.433 3 21 4.567 21 6.5V17.5C21 19.433 19.433 21 17.5 21H6.5C4.567 21 3 19.433 3 17.5V6.5Z" fill="#D0D8E6"/><path d="M8 15C8.55228 15 9 15.4477 9 16C9 16.5523 8.55228 17 8 17H7C6.44772 17 6 16.5523 6 16C6 15.4477 6.44772 15 7 15H8ZM10.5 11C11.0523 11 11.5 11.4477 11.5 12C11.5 12.5523 11.0523 13 10.5 13H7C6.44772 13 6 12.5523 6 12C6 11.4477 6.44772 11 7 11H10.5ZM14 7C14.5523 7 15 7.44772 15 8C15 8.55228 14.5523 9 14 9H7C6.44772 9 6 8.55228 6 8C6 7.44772 6.44772 7 7 7H14Z" fill-rule="evenodd" clip-rule="evenodd" fill="#687B8C"/><path d="M15.8389 11C17.9591 11 19.6785 12.7187 19.6787 14.8389C19.6787 15.7335 19.3715 16.5562 18.8584 17.209L19.2256 17.5762C19.4347 17.3757 19.7667 17.3783 19.9727 17.584L21.8438 19.4551C22.0524 19.6637 22.0524 20.0023 21.8438 20.2109L21.2422 20.8125C21.0335 21.0211 20.695 21.0211 20.4863 20.8125L18.6152 18.9414C18.4069 18.7329 18.407 18.3951 18.6152 18.1865L18.6406 18.1611L18.2812 17.8018C17.6176 18.3494 16.7665 18.6787 15.8389 18.6787C13.7187 18.6785 12 16.9591 12 14.8389C12.0002 12.7188 13.7188 11.0002 15.8389 11Z" fill="#1F252C"/><path d="M18.4193 14.8391C18.4193 16.2641 17.2641 17.4193 15.8391 17.4193C14.414 17.4193 13.2588 16.2641 13.2588 14.8391C13.2588 13.414 14.414 12.2588 15.8391 12.2588C17.2641 12.2588 18.4193 13.414 18.4193 14.8391Z" fill="white"/></svg></span><h4>최초 검수</h4>
+        <ul class="role"><li><span class="who c">Claude</span><p>개발 화면을 캡처해 Figma와 비교하고 검수 카드를 작성합니다.</p></li><li><span class="who d">검수 담당자</span><p>카드를 검토하고 개발자에게 문서 링크를 전달합니다.</p></li></ul></li>
+      <li><span class="stp">Step 2</span><span class="ic"><svg viewBox="-2.49725 -1.50015 24 24" fill="none" aria-hidden="true"><path d="M16 16.5V3.5C16 1.567 14.433 0 12.5 0H8.82843C8.29799 0 7.78929 0.210713 7.41421 0.585786L0.585786 7.41421C0.210714 7.78929 0 8.29799 0 8.82843V16.5C0 18.433 1.567 20 3.5 20H12.5C14.433 20 16 18.433 16 16.5Z" fill="#D0D8E6"/><path d="M8 7C8 7.55228 7.55228 8 7 8H0.182617C0.280864 7.78446 0.415218 7.58478 0.585938 7.41406L7.41406 0.585938C7.58488 0.415121 7.78432 0.279899 8 0.181641V7Z" fill="#9DAEC2"/><path d="M17.7876 9.66472C16.7356 8.61273 15.0304 8.61273 13.9784 9.66472L7.27422 16.3645C7.02144 16.6171 6.87941 16.9598 6.87941 17.3172V20.3263C6.87941 20.6982 7.18093 20.9997 7.55287 20.9997H10.4577C10.8114 20.9997 11.1508 20.8607 11.4028 20.6125L18.2164 13.9028C19.2684 12.8508 19.2684 11.1449 18.2164 10.0929L17.7876 9.66472Z" fill="#1088FF"/><path d="M13.9785 9.66388C15.0305 8.61204 16.7358 8.61204 17.7877 9.66388L18.2165 10.092C19.2685 11.144 19.2684 12.8499 18.2165 13.9019L17.4951 14.6122L13.2623 10.3794L13.9785 9.66388Z" fill="#0A58CC"/></svg></span><h4>수정 및 반영</h4>
+        <ul class="role"><li><span class="who">개발자</span><p>검수용 빌드에 반영하고 ‘반영 완료’를 선택합니다. 반영이 어려우면 ‘보류’를 선택하고 사유를 입력합니다.</p></li></ul></li>
+      <li><span class="stp">Step 3</span><span class="ic"><svg viewBox="-2 -2 24 24" fill="none" aria-hidden="true"><path d="M0 3.5C0 1.567 1.567 0 3.5 0H14.5C16.433 0 18 1.567 18 3.5V14.5C18 16.433 16.433 18 14.5 18H3.5C1.567 18 0 16.433 0 14.5V3.5Z" fill="#4BA9FF"/><path d="M4.66699 11.041C4.7408 11.041 4.81372 11.0619 4.87598 11.1016C4.93813 11.1411 4.98732 11.1979 5.01855 11.2646L5.46582 12.2227C5.5042 12.3051 5.57098 12.3715 5.65332 12.4102L6.61035 12.8574C6.67712 12.8886 6.73384 12.9378 6.77344 13C6.81299 13.0621 6.8339 13.1344 6.83398 13.208C6.83398 13.2818 6.81307 13.3547 6.77344 13.417C6.73383 13.4791 6.67711 13.5284 6.61035 13.5596L5.65332 14.0068C5.57101 14.0453 5.50433 14.112 5.46582 14.1943L5.01855 15.1514C4.98734 15.2181 4.93813 15.2748 4.87598 15.3145C4.81372 15.3541 4.7408 15.375 4.66699 15.375C4.59335 15.3749 4.52111 15.354 4.45898 15.3145C4.39682 15.2749 4.34763 15.2181 4.31641 15.1514L3.86914 14.1943C3.83048 14.112 3.7641 14.0452 3.68164 14.0068L2.72363 13.5596C2.6569 13.5283 2.60013 13.4791 2.56055 13.417C2.52092 13.3547 2.5 13.2818 2.5 13.208C2.50009 13.1344 2.521 13.0621 2.56055 13C2.60012 12.9378 2.6569 12.8887 2.72363 12.8574L3.68164 12.4102C3.76415 12.3716 3.83061 12.3052 3.86914 12.2227L4.31641 11.2646C4.34765 11.1979 4.39682 11.1411 4.45898 11.1016C4.52111 11.062 4.59335 11.0411 4.66699 11.041ZM7.54785 2.6543C7.69054 2.6543 7.83077 2.69492 7.95117 2.77148C8.07157 2.84812 8.16806 2.95763 8.22852 3.08691L9.09277 4.93945C9.167 5.09928 9.29556 5.22882 9.45508 5.30371L11.3076 6.16797C11.437 6.22841 11.5464 6.32485 11.623 6.44531C11.6996 6.56562 11.7401 6.70507 11.7402 6.84766C11.7402 6.99042 11.6997 7.13053 11.623 7.25098C11.5464 7.37144 11.437 7.46788 11.3076 7.52832L9.45508 8.39258C9.29582 8.46709 9.16728 8.59562 9.09277 8.75488L8.22852 10.6074C8.16807 10.7368 8.07164 10.8462 7.95117 10.9229C7.83073 10.9995 7.69061 11.04 7.54785 11.04C7.40526 11.04 7.26581 10.9994 7.14551 10.9229C7.02504 10.8462 6.92861 10.7368 6.86816 10.6074L6.00391 8.75488C5.92902 8.59537 5.79947 8.4668 5.63965 8.39258L3.78711 7.52832C3.65783 7.46787 3.54832 7.37137 3.47168 7.25098C3.39511 7.13057 3.35449 6.99035 3.35449 6.84766C3.35458 6.70514 3.39521 6.56558 3.47168 6.44531C3.54831 6.32492 3.65784 6.22842 3.78711 6.16797L5.63965 5.30371C5.79973 5.22911 5.92931 5.09953 6.00391 4.93945L6.86816 3.08691C6.92862 2.95764 7.02512 2.84812 7.14551 2.77148C7.26577 2.69501 7.40533 2.65438 7.54785 2.6543Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M20 15C20 17.7614 17.7614 20 15 20C12.2386 20 10 17.7614 10 15C10 12.2386 12.2386 10 15 10C17.7614 10 20 12.2386 20 15Z" fill="#0A58CC"/><path d="M16.6866 12.9394C16.9795 12.6465 17.4543 12.6465 17.7472 12.9394C18.04 13.2322 18.04 13.707 17.7472 13.9999L14.6861 17.0609C14.5395 17.2075 14.3386 17.2868 14.1314 17.2802C13.9243 17.2735 13.7292 17.1814 13.5924 17.0258L12.2188 15.4638C11.9454 15.1527 11.9761 14.6787 12.2872 14.4052C12.5983 14.1317 13.0723 14.162 13.3458 14.4731L14.1905 15.4345L16.6866 12.9394Z" fill="white"/></svg></span><h4>재검수</h4>
+        <ul class="role"><li><span class="who d">검수 담당자</span><p>Claude에 재검수를 요청합니다.</p></li><li><span class="who c">Claude</span><p>최신 빌드에서 확인합니다. 기준을 충족하면 ‘검수 완료’, 차이가 남으면 ‘수정 필요’로 바꿉니다.</p></li></ul></li>
+    </ol>
+
     <h3 class="sec" id="g-faq">자주 묻는 질문</h3>
-    <div class="faq">
-      <details><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’ 메시지가 표시됩니다.</summary><p>현재 macOS가 설치하려는 Xcode의 요구 사항을 충족하는지 확인합니다. 필요하면 macOS를 업데이트하거나 <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 호환되는 Xcode 버전을 내려받습니다. 다운로드하려면 Apple 계정으로 로그인합니다.</p></details>
-      <details><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’ 메시지가 표시됩니다.</summary><p>이 파일은 시뮬레이터용 빌드입니다. ‘초기 환경 설정’의 3단계 ‘앱 설치하고 실행하기’에 나온 터미널 명령으로 설치합니다.</p></details>
-      <details><summary>시뮬레이터 접근 허용 창이 표시됩니다.</summary><p>‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p></details>
-      <details><summary>검수 문서 폴더가 없습니다.</summary><p>검수 문서 담당자에게 GitHub 저장소 주소와 접근 권한을 요청합니다. 내려받은 폴더를 Claude 앱의 ‘Code’ 탭에서 엽니다.</p></details>
-      <details><summary>검수 중 로그인이 풀렸습니다.</summary><p>시뮬레이터에서 직접 다시 로그인한 뒤 Claude에 “이어서 검수해줘”라고 요청합니다. 계정 정보는 시뮬레이터에 직접 입력합니다.</p></details>
+    <div class="faq" data-for="dev">
+      <details name="g-faq"><summary>상태를 바꾸기 전에 이름을 어디서 설정하나요?</summary><p>검수 문서 오른쪽 위 ‘이름 설정’에서 등록합니다. 등록한 이름은 상태 변경 내역과 코멘트에 표시됩니다.</p></details>
+      <details name="g-faq"><summary>반영 완료를 잘못 선택했습니다.</summary><p>해당 카드에서 ‘반영 완료 취소’를 선택합니다.</p></details>
+      <details name="g-faq"><summary>바로 수정하기 어려운 항목은 어떻게 처리하나요?</summary><p>‘보류’를 선택하고 사유를 입력합니다. 등록한 사유는 클릭해 수정할 수 있습니다.</p></details>
+      <details name="g-faq"><summary>다른 사람에게도 변경 사항이 보이나요?</summary><p>상태와 코멘트는 검수 문서를 보는 모든 사람에게 공유됩니다. 이 가이드의 예시 카드에서 누른 내용은 저장되지 않습니다.</p></details>
     </div>
+    <div class="faq" data-for="qa" hidden>
+      <details name="g-faq"><summary>Xcode 설치 시 ‘이 Mac과 호환되지 않음’ 메시지가 표시됩니다.</summary><p>현재 macOS가 설치하려는 Xcode의 요구 사항을 충족하는지 확인합니다. 필요하면 macOS를 업데이트하거나 <a href="https://developer.apple.com/download/all/?q=xcode" target="_blank" rel="noopener">Apple 개발자 사이트</a>에서 호환되는 Xcode 버전을 내려받습니다. 다운로드하려면 Apple 계정으로 로그인합니다.</p></details>
+      <details name="g-faq"><summary>앱을 열면 ‘지원되지 않기 때문에 열 수 없습니다’ 메시지가 표시됩니다.</summary><p>이 파일은 시뮬레이터용 빌드입니다. ‘초기 환경 설정’의 3단계 ‘앱 설치하고 실행하기’에 나온 터미널 명령으로 설치합니다.</p></details>
+      <details name="g-faq"><summary>시뮬레이터 접근 허용 창이 표시됩니다.</summary><p>‘허용’을 선택합니다. Claude가 조작하는 화면은 오른쪽 iOS 시뮬레이터 패널에서 확인할 수 있습니다.</p></details>
+      <details name="g-faq"><summary>검수 문서 폴더가 없습니다.</summary><p>검수 문서 담당자에게 GitHub 저장소 주소와 접근 권한을 요청합니다. 내려받은 폴더를 Claude 앱의 ‘Code’ 탭에서 엽니다.</p></details>
+      <details name="g-faq"><summary>검수 중 로그인이 풀렸습니다.</summary><p>시뮬레이터에서 직접 다시 로그인한 뒤 Claude에 “이어서 검수해줘”라고 요청합니다. 계정 정보는 시뮬레이터에 직접 입력합니다.</p></details>
+    </div>
+    </div>
+    <div class="g-top"><button type="button" class="g-go g-ln up">맨 위로</button></div>
   </div></div>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
@@ -919,16 +941,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
   <div class="proc-in"><div class="proc" tabindex="-1">
     <h2 id="cmp-t">디자인 검수 방식 비교</h2>
     <p class="lead">WEHAGO Q 시범 운영에서 총 46개 화면을 검수하여 수정이 필요한 항목 159건을 확인했습니다.</p>
-    <p class="cv-h">직접 검수(추정) → Claude 활용</p>
     <ul class="cv" aria-label="검수 시간 비교">
-      <li><div class="t">화면당 평균 검수 시간</div><div class="v"><span>약 15분</span><i>→</i><b>4분 18초</b></div><div class="d">약 71% 단축 예상</div></li>
-      <li><div class="t">화면당 디자이너 작업 시간</div><div class="v"><span>약 15분</span><i>→</i><b>약 2분</b></div><div class="d">약 87% 감소 예상</div></li>
-      <li><div class="t">전체 검수 시간</div><div class="v"><span>약 11시간 30분</span><i>→</i><b>3시간 18분</b></div><div class="d">약 8시간 12분 절감 예상</div></li>
+      <li><div class="t">화면당 평균 검수 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 15분</dd><dt>Claude 활용</dt><dd class="hi">4분 18초</dd></dl><div class="d">약 71% 단축 예상</div></li>
+      <li><div class="t">화면당 디자이너 작업 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 15분</dd><dt>Claude 활용</dt><dd class="hi">약 2분</dd></dl><div class="d">약 87% 감소 예상</div></li>
+      <li><div class="t">전체 검수 시간</div><dl><dt>직접 검수(추정)</dt><dd>약 11시간 30분</dd><dt>Claude 활용</dt><dd class="hi">3시간 18분</dd></dl><div class="d">약 8시간 12분 절감 예상</div></li>
     </ul>
     <p class="note">직접 검수 시간은 화면당 약 15분으로 잡은 추정치이며, Claude 활용 시간은 검수 요청부터 문서 반영까지의 기록입니다.<br>결과 확인과 대기 시간은 제외했습니다. 디자이너 작업 시간 약 2분은 요청과 결과 확인에 드는 예상치입니다.</p>
 
     <h3 class="sec">단계별 검수 방식 비교</h3>
-    <div class="tbl"><table aria-label="단계별 검수 방식 비교">
+    <div class="tbl vs"><table aria-label="단계별 검수 방식 비교">
       <thead><tr><th>검수 단계</th><th>직접 검수</th><th>Claude 활용</th></tr></thead>
       <tbody>
         <tr><td>검수 요청</td><td>–</td><td><div class="wk"><span class="who">디자이너</span><span>화면과 Figma 링크 전달</span></div></td></tr>
@@ -975,7 +996,7 @@ const box=ov.querySelector('.proc'); let last=null;
 const open=()=>{last=document.activeElement; ov.hidden=false; ov.scrollTop=0; document.documentElement.style.overflow='hidden'; box.focus({preventScroll:true}); requestAnimationFrame(()=>{ov.scrollTop=0;});};
 const close=()=>{ov.hidden=true; document.documentElement.style.overflow=''; if(last&&last.focus) last.focus();};
 document.querySelectorAll('.cmp-b').forEach(b=>b.addEventListener('click',open));
-const addL=()=>document.querySelectorAll('.time-wrap').forEach(w=>{if(w.querySelector('.cmp-l')) return; const l=document.createElement('button'); l.type='button'; l.className='cmp-l'; l.textContent='검수 방식 비교 보기 →'; l.addEventListener('click',open); w.prepend(l);});
+const addL=()=>document.querySelectorAll('.time-wrap').forEach(w=>{const c=w.parentElement.querySelector('.crumb'); if(!c||c.querySelector('.cmp-l')) return; const l=document.createElement('button'); l.type='button'; l.className='cmp-l'; l.textContent='검수 방식 비교 보기 →'; l.addEventListener('click',open); c.append(l);});
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addL); else addL();
 ov.querySelector('.proc-x').addEventListener('click',close);
 ov.querySelectorAll('.tbl a').forEach(a=>a.addEventListener('click',close));
@@ -1304,6 +1325,55 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 홈 › 매출 › 장부 캘린더 · 피그마 1차출시_장부_캘린더_장부 2배 이미지와 비교<br>제외: AI 예상 매출 배너 같은 데이터 영역, 홈 메인과 같은 하단 탭 바<br>참고: 간격은 위 텍스트 하단~아래 텍스트 상단 거리</p>
     </details>
   </section>
+  <section class="screen" id="ledger-first" data-cat="home" data-menu="this-month-pl">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 매출 (오늘 얼마 벌었지) / 장부 캘린더 › 최초 진입</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19412-22239" target="_blank" rel="noopener" title="1차출시_장부_캘린더_최초진입">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>장부 최초 진입 안내</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/ledger-first-design.jpg" width="750" height="1624" alt="피그마 장부 최초 진입 안내 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:1.35%;width:93.60%;height:2.96%"><i>1</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/ledger-first-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 장부 탭을 처음 열었을 때 나오는 안내 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:1.85%;width:93.60%;height:2.95%"><i>1</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="장부 캘린더 · 최초 진입 안내 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 1건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">상태 바</p>
+          <p class="loc">안내가 떠 있을 때 시각 · 신호 · 배터리</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">아이콘 · 시각 색</span><span class="v2"><span class="c">#000000</span><span class="ar">→</span><span class="n">#FFFFFF</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 3개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>어두운 배경 색</td><td class="v">#333333</td><td class="v">일치</td></tr>
+          <tr><td>닫기 아이콘 크기</td><td class="v">15 × 15</td><td class="v">14.6 × 14.6</td></tr>
+          <tr><td>탭~화살표 간격</td><td class="v">10</td><td class="v">10</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 장부 탭 최초 진입(한 번만 표시) · 피그마 1차출시_장부_캘린더_최초진입 2배 이미지와 비교<br>일정 · 장부 탭 모양과 크기는 장부 화면 9번과 같은 항목이에요. 안내 문구 가로 위치는 탭 크기가 바뀌면 함께 맞춰져요<br>제외: 뒤쪽에 비치는 장부 화면, 선택된 탭, 날짜 · 금액</p>
+    </details>
+  </section>
   <section class="screen" id="day-list" data-cat="home" data-menu="this-month-pl">
     <div class="s-top">
     <div class="crumb"><span>홈 / 매출 (오늘 얼마 벌었지) / 장부 캘린더 › 날짜 선택</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19412-23612" target="_blank" rel="noopener" title="1차출시_장부_리스트뷰 - 1">피그마 링크 ↗</a></div></div>
@@ -1472,6 +1542,158 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
         </tbody>
       </table></div>
       <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.01 · v0.0.9<br>화면: 장부 캘린더 › 12월 1일 › 카드매출 거래 · 피그마 1차출시_장부_카드매출 상세 (승인/매입) 2배 이미지와 비교<br>제외: 정산 정보 박스·금액 색처럼 거래 상태에 따라 바뀌는 부분, 카드번호·날짜</p>
+    </details>
+  </section>
+  <section class="screen" id="cost-detail" data-cat="home" data-menu="this-month-pl">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 매출 (오늘 얼마 벌었지) / 장부 캘린더 › 날짜 선택 › 비용 거래</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19282-45069" target="_blank" rel="noopener" title="1차출시_장부_자주 발생하는 비용">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>비용 상세</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/cost-detail-design.jpg" width="750" height="2192" alt="피그마 비용 상세 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:9.85%;width:93.60%;height:7.12%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:19.71%;width:29.87%;height:2.55%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:24.09%;width:93.60%;height:2.65%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:3.20%;top:42.34%;width:93.60%;height:39.60%"><i>4</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/cost-detail-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 장부 비용의 카드 거래를 눌러 연 개발 상세 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:13.91%;width:93.60%;height:9.23%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:26.46%;width:28.80%;height:3.45%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:32.49%;width:93.60%;height:3.45%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:3.20%;top:43.32%;width:93.60%;height:41.35%"><i>4</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="장부 캘린더 · 비용 상세 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 4건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">금액 영역 간격</p>
+          <p class="loc">비용 상세 › 거래처명 · 금액 · 토글 문구</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">거래처명~금액 간격</span><span class="v2"><span class="c">13.9</span><span class="ar">→</span><span class="n">16</span></span></div><div class="sr"><span class="k">금액~토글 문구 간격</span><span class="v2"><span class="c">42</span><span class="ar">→</span><span class="n">45</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">비용 합계 포함 문구</p>
+          <p class="loc">비용 상세 › 토글 왼쪽 문구</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">카테고리 설정</p>
+          <p class="loc">비용 상세 › 토글 아래 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">라벨 폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div><div class="sr"><span class="k">값 폰트</span><span class="v2"><span class="c">15 Medium</span><span class="ar">→</span><span class="n">16 Medium</span></span></div><div class="sr"><span class="k">화살표 크기</span><span class="v2"><span class="c">3.8 × 6.9</span><span class="ar">→</span><span class="n">6 × 11</span></span></div><div class="sr"><span class="k">화살표 색</span><span class="v2"><span class="c">#989898</span><span class="ar">→</span><span class="n">#777777</span></span></div></div></div></div>
+        <div class="f" data-n="4"><span class="no">4</span><div>
+          <p class="t">목록 텍스트</p>
+          <p class="loc">비용 상세 › 가맹점명 ~ 순매입액 모든 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">라벨 폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div><div class="sr"><span class="k">값 폰트</span><span class="v2"><span class="c">15 Medium</span><span class="ar">→</span><span class="n">16 Medium</span></span></div><div class="sr"><span class="k">금액 폰트</span><span class="v2"><span class="c">15 Bold</span><span class="ar">→</span><span class="n">16 Bold</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 6개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>금액 글자 높이</td><td class="v">28.5</td><td class="v">28.5</td></tr>
+          <tr><td>거래처명 색 · 금액 색</td><td class="v">#333333</td><td class="v">일치</td></tr>
+          <tr><td>라벨 색 · 값 색</td><td class="v">#777777 · #333333</td><td class="v">일치</td></tr>
+          <tr><td>카테고리 값 색</td><td class="v">#105AFF</td><td class="v">일치</td></tr>
+          <tr><td>목록 줄 간격</td><td class="v">48</td><td class="v">48.1</td></tr>
+          <tr><td>구분선 색</td><td class="v">#EDEDED</td><td class="v">일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 장부 › 비용 › 카드 거래 · 피그마 1차출시_장부_자주 발생하는 비용 2배 이미지와 비교<br>같은 틀을 쓰는 매입 세금계산서 상세도 문구 · 목록 폰트가 15로 같아요. 켜짐 토글 색은 거래 상세 2번과 같은 항목이라 여기서는 뺐어요<br>제외: 카테고리 일괄 변경 배너 · 메모 · 전표 정보 유무, 항목 구성, 거래처 · 금액 · 날짜</p>
+    </details>
+  </section>
+  <section class="screen" id="out-detail" data-cat="home" data-menu="this-month-pl">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 매출 (오늘 얼마 벌었지) / 장부 캘린더 › 날짜 선택 › 출금 거래</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19539-23676" target="_blank" rel="noopener" title="매입 세금계산서 상세 · 확인된 출금내역">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>출금 상세</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/out-detail-design.jpg" width="750" height="1980" alt="피그마 출금 상세 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:11.31%;width:45.33%;height:7.27%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:21.92%;width:29.87%;height:2.73%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:26.77%;width:93.60%;height:2.73%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:3.20%;top:35.66%;width:93.60%;height:26.87%"><i>4</i></div>
+            <div class="mk" data-n="5" style="left:0.00%;top:81.82%;width:100.00%;height:1.62%"><i>5</i></div>
+            <div class="mk" data-n="6" style="left:3.20%;top:85.25%;width:93.60%;height:10.30%"><i>6</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/out-detail-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 장부의 통장 출금 거래를 눌러 연 개발 상세 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:14.40%;width:48.27%;height:8.49%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:26.71%;width:28.80%;height:3.20%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:32.62%;width:93.60%;height:3.20%"><i>3</i></div>
+            <div class="mk" data-n="4" style="left:3.20%;top:43.45%;width:93.60%;height:26.95%"><i>4</i></div>
+            <div class="mk" data-n="5" style="left:0.00%;top:71.14%;width:100.00%;height:1.97%"><i>5</i></div>
+            <div class="mk" data-n="6" style="left:3.20%;top:75.45%;width:53.87%;height:11.20%"><i>6</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="장부 캘린더 · 출금 상세 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 6건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">금액 영역</p>
+          <p class="loc">출금 상세 › 거래 이름 · 금액 · 토글 문구</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">거래 이름~금액 간격</span><span class="v2"><span class="c">16.7</span><span class="ar">→</span><span class="n">18.5</span></span></div><div class="sr"><span class="k">금액~토글 문구 간격</span><span class="v2"><span class="c">42</span><span class="ar">→</span><span class="n">45</span></span></div><div class="sr"><span class="k">금액 색 (합계 제외 상태)</span><span class="v2"><span class="c">#989898</span><span class="ar">→</span><span class="n">#333333</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">비용 합계 포함 문구</p>
+          <p class="loc">출금 상세 › 토글 왼쪽 문구</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">메모</p>
+          <p class="loc">출금 상세 › 메모 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">라벨 · 안내 문구 폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div><div class="sr"><span class="k">화살표 크기</span><span class="v2"><span class="c">4.2 × 6.9</span><span class="ar">→</span><span class="n">6 × 11</span></span></div><div class="sr"><span class="k">화살표 색</span><span class="v2"><span class="c">#989898</span><span class="ar">→</span><span class="n">#777777</span></span></div></div></div></div>
+        <div class="f" data-n="4"><span class="no">4</span><div>
+          <p class="t">목록 텍스트</p>
+          <p class="loc">출금 상세 › 입금처 ~ 거래 후 잔액 모든 줄</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">라벨 폰트</span><span class="v2"><span class="c">15 Regular</span><span class="ar">→</span><span class="n">16 Regular</span></span></div><div class="sr"><span class="k">값 폰트</span><span class="v2"><span class="c">15 Medium</span><span class="ar">→</span><span class="n">16 Medium</span></span></div><div class="sr"><span class="k">거래 후 잔액 폰트</span><span class="v2"><span class="c">15 Medium</span><span class="ar">→</span><span class="n">16 Bold</span></span></div></div></div></div>
+        <div class="f" data-n="5"><span class="no">5</span><div>
+          <p class="t">구분 띠</p>
+          <p class="loc">출금 상세 › 매칭된 계산서 위 굵은 띠</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#F1F2F5</span><span class="ar">→</span><span class="n">#F7F8FA</span></span></div></div></div></div>
+        <div class="f" data-n="6"><span class="no">6</span><div>
+          <p class="t">매칭된 계산서</p>
+          <p class="loc">출금 상세 › 맨 아래 매칭된 매입 계산서</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">제목 폰트</span><span class="v2"><span class="c">15 Bold</span><span class="ar">→</span><span class="n">15 Regular</span></span></div><div class="sr"><span class="k">제목~아이콘 간격</span><span class="v2"><span class="c">28.9</span><span class="ar">→</span><span class="n">25</span></span></div><div class="sr"><span class="k">아이콘 박스</span><span class="v2"><span class="c">34</span><span class="ar">→</span><span class="n">32</span></span></div><div class="sr"><span class="k">아이콘 배경 색</span><span class="v2"><span class="c">#D6EDFF</span><span class="ar">→</span><span class="n">#E7EFFF</span></span></div><div class="sr"><span class="k">아이콘~텍스트 간격</span><span class="v2"><span class="c">12.5</span><span class="ar">→</span><span class="n">9</span></span></div><div class="sr"><span class="k">금액 폰트</span><span class="v2"><span class="c">15 Bold</span><span class="ar">→</span><span class="n">16 Bold</span></span></div><div class="sr"><span class="k">거래처 줄 폰트</span><span class="v2"><span class="c">12 Regular</span><span class="ar">→</span><span class="n">14 Regular</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 6개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>금액 글자 높이</td><td class="v">28.5</td><td class="v">28.5</td></tr>
+          <tr><td>거래 이름 글자 높이 · 색</td><td class="v">13.5 · #333333</td><td class="v">13.5 · 일치</td></tr>
+          <tr><td>토글 크기</td><td class="v">40 × 24</td><td class="v">39.9 × 24</td></tr>
+          <tr><td>안내 문구 색</td><td class="v">#989898</td><td class="v">일치</td></tr>
+          <tr><td>메모 아래 띠 높이 · 색</td><td class="v">8 · #F7F8FA</td><td class="v">8.3 · 일치</td></tr>
+          <tr><td>목록 줄 간격</td><td class="v">48</td><td class="v">48</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 장부 › 통장 출금 거래 · 피그마 매입 세금계산서 상세 · 확인된 출금내역 2배 이미지와 비교<br>같은 틀을 쓰는 입금 상세도 금액 간격 · 금액 색 · 목록 라벨 폰트 · 메모 화살표가 같아요<br>제외: 거래 이름 아이콘, 적요 · 전표 정보 유무, 매칭 목록 아이콘 종류와 문구, 거래처 · 계좌 · 금액 · 날짜</p>
     </details>
   </section>
 
@@ -1728,6 +1950,68 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
         </tbody>
       </table></div>
       <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.07<br>화면: 장부 캘린더 › 일정 › 일정 상세 · 피그마 1차출시_장부_일정 상세_풀케이스 2배 이미지와 비교<br>제외: 하루종일 상태에 따른 날짜 표시, 데이터 없는 반복·알림·첨부·연락처·장소 행, 그룹 색, 메모 값 색</p>
+    </details>
+  </section>
+  <section class="screen" id="tax-sched" data-cat="home" data-menu="this-month-pl">
+    <div class="s-top">
+    <div class="crumb"><span>홈 / 매출 (오늘 얼마 벌었지) / 장부 캘린더 › 일정 › 세무일정</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19542-60927" target="_blank" rel="noopener" title="1차출시_장부_세무일정 상세">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>세무일정 상세</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/tax-sched-design.jpg" width="750" height="1624" alt="피그마 세무일정 상세 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:17.24%;width:64.00%;height:4.43%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:4.27%;top:13.92%;width:5.87%;height:2.71%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:36.58%;width:83.20%;height:3.69%"><i>3</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/tax-sched-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 장부 일정의 원천세 신고납부를 눌러 연 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:15.63%;width:42.67%;height:4.18%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:12.68%;width:5.87%;height:2.83%"><i>2</i></div>
+            <div class="mk" data-n="3" style="left:3.20%;top:23.38%;width:83.20%;height:3.69%"><i>3</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="장부 캘린더 · 세무일정 상세 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 3건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">제목 영역 간격</p>
+          <p class="loc">세무일정 상세 › 뒤로가기 · 그룹명 · 제목</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">뒤로가기~그룹명 간격</span><span class="v2"><span class="c">26.2</span><span class="ar">→</span><span class="n">41.5</span></span></div><div class="sr"><span class="k">그룹명~제목 간격</span><span class="v2"><span class="c">13.9</span><span class="ar">→</span><span class="n">18.5</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">세무일정 색</p>
+          <p class="loc">세무일정 상세 › 그룹명 왼쪽 색상칩</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">색</span><span class="v2"><span class="c">#1C90FB</span><span class="ar">→</span><span class="n">#447CFC</span></span></div></div></div></div>
+        <div class="f" data-n="3"><span class="no">3</span><div>
+          <p class="t">날짜 줄 위치</p>
+          <p class="loc">세무일정 상세 › 시작일 · 화살표 · 종료일</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">화살표 좌측</span><span class="v2"><span class="c">176.5</span><span class="ar">→</span><span class="n">184.5</span></span></div><div class="sr"><span class="k">종료일 좌측</span><span class="v2"><span class="c">205.6</span><span class="ar">→</span><span class="n">213</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 4개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>제목 글자 높이 · 색</td><td class="v">22 · #333333</td><td class="v">21.9 · 일치</td></tr>
+          <tr><td>색상칩 크기</td><td class="v">14 × 14</td><td class="v">14.2 × 14.2</td></tr>
+          <tr><td>날짜 글자 높이 · 색</td><td class="v">20 · #333333</td><td class="v">20.1 · 일치</td></tr>
+          <tr><td>날짜 화살표 크기 · 색</td><td class="v">7.5 × 14 · #777777</td><td class="v">7.6 × 13.9 · 일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 장부 › 일정 › 원천세 신고납부 · 피그마 1차출시_장부_세무일정 상세 2배 이미지와 비교<br>색상칩 여백과 그룹명 폰트는 일정 상세 1번과 같은 항목이라 여기서는 뺐어요<br>제외: 더보기 · 신고서 · 하루종일 · 메모 · 세액 · 등록 정보 유무, 일정 이름 · 날짜</p>
     </details>
   </section>
   <section class="screen" id="ledger-info" data-cat="home" data-menu="this-month-pl">
@@ -4929,6 +5213,63 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">12/10 재검수: 앱 업데이트(v0.0.12) 뒤 다시 캡처. 아래 ‘암호를 분실했을 경우…’ 안내 문구가 빠져 2번을 간격 대신 문구 추가로 바꿨어요.<br>측정: iPhone 13 mini 시뮬레이터(375 × 812, iOS 26.5) 캡처 1080px 기준 2.88px = 1px로 직접 잼(2026.12.01, v0.0.9). 글자 크기는 같은 문구를 앱에 든 Pretendard 폰트로 그려 폭을 맞춰 역산. 상태 바 높이(13 mini 50 / 피그마 44) 차이는 빼고 비교.</p>
     </details>
   </section>
+  <section class="screen" id="lock" data-cat="config" data-menu="settings">
+    <div class="s-top">
+    <div class="crumb"><span>설정 / 앱 잠금 › 잠금 해제 비밀번호 입력</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19588-48366" target="_blank" rel="noopener" title="1차출시_앱 잠금 설정_비밀번호 오류(공통)">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>앱 잠금 해제</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/lock-design.jpg" width="750" height="1624" alt="피그마 앱 잠금 해제 비밀번호 입력 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:22.40%;top:22.29%;width:54.93%;height:7.76%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:33.87%;top:45.20%;width:31.73%;height:2.96%"><i>2</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/lock-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 앱 잠금 해제 비밀번호를 입력하기 전 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:22.40%;top:26.83%;width:55.47%;height:7.75%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:29.87%;top:43.45%;width:40.27%;height:6.28%"><i>2</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="설정 · 앱 잠금 해제 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 2건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">제목 위치</p>
+          <p class="loc">앱 잠금 해제 › 제목 · 동그라미 6개</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">제목~키패드 첫 줄 간격</span><span class="v2"><span class="c">283</span><span class="ar">→</span><span class="n">320</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">비밀번호를 잊었어요</p>
+          <p class="loc">앱 잠금 해제 › 동그라미 아래</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">모양</span><span class="v2"><span class="c">테두리 버튼</span><span class="ar">→</span><span class="n">밑줄 텍스트</span></span></div><div class="sr"><span class="k">폰트</span><span class="v2"><span class="c">15</span><span class="ar">→</span><span class="n">14</span></span></div><div class="sr"><span class="k">글자 색</span><span class="v2"><span class="c">#000000</span><span class="ar">→</span><span class="n">#777777</span></span></div><div class="sr"><span class="k">테두리</span><span class="v2"><span class="c">#D3D3D3</span><span class="ar">→</span><span class="n">없음</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 5개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>제목 글자 높이 · 색</td><td class="v">20 · #333333</td><td class="v">20.1 · 일치</td></tr>
+          <tr><td>동그라미 크기 · 빈 칸 색</td><td class="v">16 · #E4E7F0</td><td class="v">16.3 · 일치</td></tr>
+          <tr><td>키패드 첫 줄 위치</td><td class="v">507</td><td class="v">507.7</td></tr>
+          <tr><td>키패드 줄 간격</td><td class="v">75</td><td class="v">75</td></tr>
+          <tr><td>전체삭제 글자 너비 · 색</td><td class="v">46.5 · #333333</td><td class="v">46.2 · 일치</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 앱 잠금 해제 비밀번호 입력 전 · 피그마 1차출시_앱 잠금 설정_비밀번호 오류(공통) 2배 이미지와 비교<br>제외: 오류 문구(입력 전 상태), 숫자 배열(개발은 매번 섞임), 닫기 버튼 유무, 문구 띄어쓰기</p>
+    </details>
+  </section>
   <section class="screen" id="set-conn" data-cat="config" data-menu="settings">
     <div class="s-top">
     <div class="crumb"><span>설정 / 설정 / 데이터연결관리</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19285-100046" target="_blank" rel="noopener" title="데이터 연결관리_모든 정보 연결_Full case">피그마 링크 ↗</a></div></div>
@@ -6613,6 +6954,63 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden) close()
       <p class="method">12/10 재검수: 앱 업데이트(v0.0.12) 뒤 iPhone 13 mini 시뮬레이터(375pt)로 다시 캡처. 최근 사용 태그 글자는 13으로 고쳐져 2번을 지웠고, 바로가기 카드(테두리 · 높이 · 연결관리 아이콘)는 그대로라 1번을 남겼어요.<br>측정: iPhone 14 Pro 실기기(393 × 852, iOS 27.0.1) 캡처 3px = 1px · 2026.12.10 · 앱스토어 배포 버전<br>화면: 하단 전체 탭 · 화면이 길어 다섯 장을 이어 붙였어요 · 피그마 전체메뉴_최초진입_사업장 연결 full case 2배 이미지와 비교<br>폭: 기기 폭이 393이라 너비는 좌우 여백으로 비교<br>제외: 메뉴 구성 · 순서(세금 메뉴 추가, 세금계산서 · 교육 섹션 없음), 바로가기 개수(AI 챗봇 없음) · 배치, 닫기 버튼 · 알림 아이콘, 최근 사용 항목, 교육 배너, 상태 바</p>
     </details>
   </section>
+  <section class="screen" id="menu-search" data-cat="common" data-menu="all-menu">
+    <div class="s-top">
+    <div class="crumb"><span>전체 / 전체메뉴 › 검색 › 검색어 입력</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=21526-97621" target="_blank" rel="noopener" title="전체메뉴_검색 결과">피그마 링크 ↗</a></div></div>
+    <div class="s-tr"><h2>메뉴 검색 결과</h2></div>
+    </div>
+
+    <div class="s-body">
+      <div class="shots">
+        <div>
+          <h3>디자인 원본</h3>
+          <div class="shot">
+            <img src="img/menu-search-design.jpg" width="750" height="1624" alt="피그마 전체메뉴 검색 결과 디자인 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:3.20%;top:35.47%;width:28.27%;height:2.71%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:42.86%;width:28.27%;height:5.42%"><i>2</i></div>
+          </div>
+        </div>
+        <div>
+          <h3>현재 개발 화면</h3>
+          <div class="shot">
+            <img src="img/menu-search-dev.jpg" width="750" height="1625" alt="iPhone 13 mini 시뮬레이터에서 전체 메뉴 검색창에 세금을 입력한 개발 화면" loading="lazy">
+            <div class="mk" data-n="1" style="left:19.47%;top:21.54%;width:9.60%;height:2.83%"><i>1</i></div>
+            <div class="mk" data-n="2" style="left:3.20%;top:21.54%;width:15.47%;height:5.17%"><i>2</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" aria-label="전체 메뉴 · 검색 결과 검수 내역">
+        <div class="rv-h">
+          <h3>검수 내역</h3>
+          <span class="all">수정 필요 2건</span>
+        </div>
+        <div class="f" data-n="1"><span class="no">1</span><div>
+          <p class="t">검색어 강조</p>
+          <p class="loc">검색 결과 › 메뉴 이름 일부만 검색어와 같을 때</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">강조 글자 굵기</span><span class="v2"><span class="c">Bold</span><span class="ar">→</span><span class="n">Medium</span></span></div></div></div></div>
+        <div class="f" data-n="2"><span class="no">2</span><div>
+          <p class="t">메뉴 이름 · 상위 메뉴</p>
+          <p class="loc">검색 결과 › 두 줄짜리 항목</p>
+          <div class="spec"><div class="sh"><span>항목</span><span>개발 현재값 → 디자인 기준값</span></div><div class="sr"><span class="k">이름~상위 메뉴 간격</span><span class="v2"><span class="c">6.6</span><span class="ar">→</span><span class="n">9.5</span></span></div></div></div></div>
+      </div>
+    </div>
+
+    <details class="ok">
+      <summary>수치 일치 항목 5개 · 측정 방법</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>항목 (px)</th><th>디자인</th><th>개발</th></tr></thead>
+        <tbody>
+          <tr><td>검색창 높이 · 색</td><td class="v">40 · #F7F8FA</td><td class="v">일치</td></tr>
+          <tr><td>강조 색</td><td class="v">#105AFF</td><td class="v">일치</td></tr>
+          <tr><td>메뉴 이름 · 상위 메뉴 색</td><td class="v">#333333 · #777777</td><td class="v">일치</td></tr>
+          <tr><td>화살표 크기 · 색</td><td class="v">7.5 × 14 · #777777</td><td class="v">7.6 × 13.9 · 일치</td></tr>
+          <tr><td>항목 간격</td><td class="v">60</td><td class="v">60</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">측정: iPhone 13 mini 시뮬레이터 캡처, 2.88px = 1px 환산 · 2026.12.16 · v0.0.12<br>화면: 전체 탭 › 검색창 › ‘세금’ 입력 · 피그마 전체메뉴_검색 결과 2배 이미지와 비교<br>제외: 검색 결과 항목과 개수, 키보드, 상태 바</p>
+    </details>
+  </section>
   <section class="screen" id="biz-select" data-cat="common" data-menu="biz-connect">
     <div class="s-top">
     <div class="crumb"><span>홈 / 홈 메인 › 사업장 이름 ∨</span><div class="s-r"><a href="https://www.figma.com/design/Gq5JOqt2tgDeTU1dyIZ5ft/-%ED%98%91%EC%97%85%EC%9A%A9--WEHAGO-Q-Mobile?node-id=19554-21488" target="_blank" rel="noopener" title="1차출시_사업장 연결_사업장 선택 헤더(공통)">피그마 링크 ↗</a></div></div>
@@ -8122,4 +8520,238 @@ document.querySelectorAll('.proc .g-go[data-go]').forEach(b=>b.addEventListener(
 .proc details.gf .gs-need,.proc details.gf .gs-tip,.proc details.gf .gs-cmd:not(.pr){background:#f5f6f8}
 .proc details.gf>summary span.who{font-size:12px;font-weight:600;color:var(--blue);margin-left:2px}
 </style>
+<style id="card-size">
+/* 검수 화면: 글자 한 단계 키움 (2026-12-16) */
+.crumb,.s-r a,.crumb .cmp-l{font-size:14px}
+.shots h3{font-size:16px}
+.mk i{top:-9px;left:-9px;width:18px;height:18px;font-size:11px}
+.f{grid-template-columns:18px minmax(0,1fr);gap:8px;padding:18px;margin-top:8px;border-radius:12px}
+.f .no{width:18px;height:18px;font-size:11px}
+.f .t{font-size:16px}
+.f .sr{font-size:14px}
+.f .sr .ar{font-size:12px}
+.f .note{font-size:14px}
+.qa-chip,.qa-rin .l,.qa-rin input{font-size:13px}
+.qa-chip{border-radius:8px}
+.qa-act{top:14px}
+.rv-scope{font-size:13px}
+.screen details.ok summary{font-size:15px}
+.screen details.ok .tbl{border:1px solid var(--line);border-radius:12px}
+.screen details.ok .tbl table{font-size:14px}
+.screen details.ok .tbl :is(th,td){padding:9px 16px}
+.screen details.ok .tbl th{background:#f7f8fa;font-size:13px;font-weight:500;color:var(--sub)}
+.screen details.ok .tbl tbody tr:last-child td{border-bottom:0}
+@media (max-width:700px){.f{padding:16px}.qa-act{top:12px}}
+</style>
+<style id="time-page">
+/* 검수 소요 시간: 비교 페이지와 같은 톤 (2026-12-16) */
+.crumb .cmp-l{flex:none;margin:0 0 0 auto}
+.crumb .cmp-l:hover{text-decoration:underline;text-underline-offset:3px}
+.time-wrap{padding:24px 24px 28px}
+.time-sum{margin-bottom:24px}
+.time-sum div{padding:18px 20px;border-radius:16px;background:#f2f6ff}
+.time-sum small{font-size:14px;line-height:22px;color:var(--sub)}
+.time-sum b{margin-top:2px;font-size:22px;line-height:30px;letter-spacing:-.02em}
+.time-sum div:last-child b{color:var(--blue)}
+.time-wrap .tbl{margin-top:0;border:1px solid var(--line);border-radius:16px}
+.time-wrap .tbl table{width:100%;font-size:15px}
+.time-wrap .tbl th,.time-wrap .tbl td{padding:9px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+.time-wrap .tbl th{background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+.time-wrap .tbl tbody tr:last-child td{border-bottom:0}
+.time-wrap .tbl td:first-child{font-weight:500;color:var(--fg)}
+.time-wrap .tbl td small.rm{margin-top:0;font-size:13px;font-weight:400;line-height:18px;color:var(--mute)}
+.time-wrap .tbl :is(th,td):not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time-wrap .tbl td .dash{font-size:14px}
+.time-wrap .method{margin-top:14px;line-height:1.6}
+@media (max-width:700px){
+.time-wrap{padding:16px}
+.time-sum{gap:8px;margin-bottom:16px}
+.time-sum div{padding:14px 16px}
+.time-sum b{font-size:20px;line-height:28px}
+.time-wrap .tbl table{min-width:560px}
+.time-wrap .tbl th,.time-wrap .tbl td{padding:9px 14px}
+}
+</style>
+<style id="cmp-frame">
+/* 검수 방식 비교: 가이드와 같은 틀 (2026-12-16) · #cmp-ov 안에만 적용 */
+#cmp-ov #cmp-t{margin:0;padding-top:28px;font-size:32px;font-weight:700;line-height:44px;letter-spacing:-.02em;text-align:center;color:var(--g-ink)}
+#cmp-ov .lead{max-width:none;margin:6px 0 0;font-size:16px;line-height:24px;text-align:center;color:var(--g-ink2)}
+#cmp-ov .cv{margin-top:32px}
+#cmp-ov .cv li{display:flex;flex-direction:column;padding:24px 20px 20px;border-radius:20px}
+#cmp-ov .cv .t{font-size:16px;line-height:24px;color:var(--g-ink)}
+#cmp-ov .cv dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;margin:14px 0 0}
+#cmp-ov .cv dt{font-size:14px;line-height:22px;color:var(--g-ink2)}
+#cmp-ov .cv dd{margin:0;font-size:16px;line-height:24px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--g-ink2)}
+#cmp-ov .cv dt:has(+.hi){font-weight:600;color:var(--g-ink)}
+#cmp-ov .cv dd.hi{font-size:22px;font-weight:700;line-height:30px;letter-spacing:-.02em;color:var(--g-blue)}
+#cmp-ov .cv .d{margin-top:16px;padding:9px 12px;border-radius:10px;background:#fff;font-size:15px;font-weight:600;line-height:22px;text-align:center;color:#2b4380}
+#cmp-ov h3.sec{display:block;margin-top:72px;font-size:26px;line-height:36px}
+#cmp-ov .sec+.sum{margin-top:6px;font-size:16px}
+#cmp-ov .tbl{margin-top:24px;border:1px solid var(--g-line);border-radius:16px}
+#cmp-ov .tbl th,#cmp-ov .tbl td{padding:14px 20px}
+#cmp-ov .wk .who.c{background:#fbeee8;color:#c15f3c}
+#cmp-ov .wk .who:not(.c){background:#e1eaff;color:var(--g-blue)}
+#cmp-ov .vs th:nth-child(2){background:#6b7684;color:#fff;font-weight:600}
+#cmp-ov .vs th:nth-child(3){background:var(--g-blue);color:#fff;font-weight:600}
+#cmp-ov .vs th+th,#cmp-ov .vs tfoot td+td{text-align:center}
+#cmp-ov .vs td+td{border-left:1px solid var(--line)}
+#cmp-ov .vs tbody td:nth-child(3){background:#f2f6ff}
+#cmp-ov .vs tfoot td:nth-child(3){background:#e6edff}
+@media (max-width:760px){
+#cmp-ov #cmp-t{padding-top:8px;font-size:26px;line-height:36px}
+#cmp-ov .lead,#cmp-ov .sec+.sum{font-size:15px}
+#cmp-ov .cv li{padding:18px 20px}
+#cmp-ov h3.sec{margin-top:52px;font-size:22px;line-height:32px}
+#cmp-ov .tbl th,#cmp-ov .tbl td{padding:12px 16px}
+}
+</style>
+<style id="guide-css">
+/* 검수 가이드 개편 (2026-12-16): #proc-ov 안에만 적용 */
+#proc-ov .g-head{padding:28px 0 0;text-align:center}
+#proc-ov .g-head h2{margin:0;font-size:32px;font-weight:700;line-height:44px;letter-spacing:-.02em;color:var(--g-ink)}
+#proc-ov .g-head>p{margin:6px 0 0;font-size:16px;line-height:24px;color:var(--g-ink2)}
+#proc-ov .g-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:12px;margin-top:24px}
+#proc-ov .g-tabs button{padding:18px 16px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);font:inherit;text-align:center;color:var(--g-ink2);cursor:pointer}
+#proc-ov .g-tabs strong{display:block;font-size:18px;font-weight:700;line-height:27px;color:var(--g-ink)}
+#proc-ov .g-tabs span{display:block;margin-top:2px;font-size:14px;line-height:21px}
+#proc-ov .g-tabs button[aria-selected=true]{background:#eaf1ff;box-shadow:inset 0 0 0 1.5px var(--g-blue);color:#2b4380}
+#proc-ov .g-tabs button[aria-selected=true] strong{color:var(--g-blue)}
+#proc-ov .g-tabs button:focus-visible,#proc-ov .g-tile:focus-visible{outline:2px solid var(--g-blue);outline-offset:2px}
+#proc-ov #g-panel>h3.sec{display:block;margin-top:72px;font-size:26px;line-height:36px}
+#proc-ov .g-stage{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);margin-top:36px;border-radius:20px;background:#fff;box-shadow:0 6px 24px rgba(32,69,141,.1);overflow:hidden}
+#proc-ov .g-les{padding:32px 28px 34px}
+#proc-ov .g-les h3{margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--g-ink)}
+#proc-ov .g-les b{font-size:15px;font-weight:600;line-height:22px;color:var(--g-ink)}
+#proc-ov .g-les p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .g-les ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}
+#proc-ov .g-les li{position:relative;padding-left:32px;counter-increment:n}
+#proc-ov .g-les li+li{margin-top:16px}
+#proc-ov .g-les li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#eaf1ff;color:var(--g-blue);font-size:12px;font-weight:700;line-height:22px;text-align:center}
+#proc-ov .g-sw{display:flex;gap:6px;margin:16px 0 18px}
+#proc-ov .g-sw button{height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:17px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}
+#proc-ov .g-sw button[aria-pressed=true]{border-color:var(--g-blue);background:var(--g-blue);color:#fff}
+#proc-ov .g-cv{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:32px 36px;background:#eef3fd}
+#proc-ov .g-cv[hidden]{display:none}
+#proc-ov .g-cv .cap{margin-bottom:10px;font-size:13px;font-weight:600;color:#2b4380}
+#proc-ov .g-cv .g-sm{margin:18px 0 0;font-size:13px;line-height:1.55;color:var(--sub)}
+#proc-ov .g-eg .f{display:grid;margin:0;padding:18px 18px 16px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(32,69,141,.12);cursor:default}
+#proc-ov .g-eg .qa-act button{opacity:1}
+#proc-ov .g-cv pre.gs-cmd{margin:0;padding:18px 52px 18px 18px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(32,69,141,.12);white-space:pre-wrap}
+#proc-ov .g-cv pre.gs-cmd code{display:block;padding:0;background:none;font-family:inherit;font-size:14px;line-height:1.7;color:var(--g-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+#proc-ov .g-cv pre.gs-cmd::before{content:none}
+#proc-ov .g-cv pre.gs-cmd code,#proc-ov .g-cv pre.gs-cmd{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+#proc-ov .g-cv .gs-copy{color:var(--g-blue)}
+#proc-ov .g-pan a,#proc-ov .faq a{color:var(--g-blue);text-underline-offset:3px}
+#proc-ov .g-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#proc-ov .g-stage+.g-tiles,#proc-ov .g-tiles[hidden]+.g-tiles{margin-top:20px}
+#proc-ov .g-tiles[hidden],#proc-ov .g-stage[hidden],#proc-ov .g-pan[hidden],#proc-ov .faq[hidden]{display:none}
+#proc-ov .g-tile{position:relative;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 20px;border:0;border-radius:16px;background:#f5f6f8;font:inherit;text-align:left;cursor:pointer}
+#proc-ov .g-tile:hover,#proc-ov .g-tile[aria-expanded=true]{background:#eceef1}
+#proc-ov .g-tile svg{flex:none;box-sizing:border-box;width:32px;height:32px;padding:4px;border-radius:8px;background:#fff}
+#proc-ov .g-tile strong{display:block;font-size:16px;font-weight:600;line-height:24px;color:var(--g-ink)}
+#proc-ov .g-tile small{display:block;font-size:13px;line-height:20px;color:var(--sub)}
+#proc-ov .g-tile::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.6px solid var(--g-sub);border-bottom:1.6px solid var(--g-sub);transform:rotate(45deg);transition:transform .15s}
+#proc-ov .g-tile[aria-expanded=true]::after{margin-top:-2px;transform:rotate(-135deg)}
+#proc-ov .g-pan{grid-column:1/-1;order:1;padding:12px 0 8px;min-width:0}
+#proc-ov .g-pan>:first-child,#proc-ov .g-pan>.gf-in>h4:first-child,#proc-ov .g-pan>.gs-in>.gs-need{margin-top:0}
+#proc-ov .g-pan>.gs-in,#proc-ov .g-pan>.gf-in{padding:0;border:0}
+#proc-ov .g-tb{border:1px solid var(--g-line);border-radius:12px;overflow-x:auto}
+#proc-ov .g-tb table{width:100%;min-width:0;border-collapse:collapse;font-size:15px;line-height:1.5}
+#proc-ov .g-tb th,#proc-ov .g-tb td{padding:12px 16px;text-align:left;border-top:1px solid var(--g-line);color:var(--g-ink2)}
+#proc-ov .g-tb tbody tr:last-child td{border-bottom:0}
+#proc-ov .g-tb thead th{border-top:0;background:#f7f8fa;font-size:14px;font-weight:500;color:var(--sub)}
+#proc-ov .g-tb :is(th,td):first-child{width:136px}
+#proc-ov .g-tb :is(th,td):last-child{width:120px;white-space:nowrap}
+#proc-ov .g-cap{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .g-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:24px 0 0;padding:0}
+#proc-ov .g-flow>li{position:relative;display:flex;flex-direction:column;align-items:center;padding:24px 20px 26px;border-radius:20px;background:#f2f6ff}
+#proc-ov .g-flow>li+li::before{content:"";position:absolute;left:-27px;top:88px;width:22px;height:24px;background:linear-gradient(90deg,#cfe0ff,#6b9dff);clip-path:polygon(0 28%,46% 28%,46% 0,100% 50%,46% 100%,46% 72%,0 72%)}
+#proc-ov .g-flow .stp{height:24px;padding:0 10px;border-radius:12px;background:#4a80ff;color:#fff;font-size:13px;font-weight:600;line-height:24px}
+#proc-ov .g-flow .ic{display:grid;place-items:center;width:68px;height:68px;margin-top:14px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(32,69,141,.08)}
+#proc-ov .g-flow .ic svg{width:36px;height:36px}
+#proc-ov .g-flow h4{margin:12px 0 0;font-size:18px;font-weight:700;line-height:27px;color:var(--g-ink)}
+#proc-ov .g-flow ul.role{list-style:none;display:grid;gap:12px;width:100%;margin:14px 0 0;padding:0}
+#proc-ov .g-flow ul.role li{display:block;margin:0}
+#proc-ov .g-flow ul.role .who{min-width:0;margin:0;background:#fff}
+#proc-ov .g-flow ul.role .who.c{background:#fbeee8}
+#proc-ov .g-flow ul.role .who.d{background:#e1eaff}
+#proc-ov .g-flow ul.role p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--g-ink2)}
+#proc-ov .faq{margin-top:24px;border-top:1px solid var(--g-ink2)}
+#proc-ov .faq details{padding:0}
+#proc-ov .faq summary{min-height:60px;padding:14px 8px;font-size:16px;font-weight:600;color:var(--g-ink)}
+#proc-ov .faq summary::before{content:"Q.";width:20px;font-weight:700;color:var(--g-ink)}
+#proc-ov .faq p{position:relative;margin:0 0 16px;padding:18px 20px 18px 46px;border-radius:16px;background:#f2f4f7;font-size:15px;line-height:1.65;color:var(--g-ink)}
+#proc-ov .faq p::before{content:"A.";position:absolute;left:20px;font-weight:700;color:var(--g-blue)}
+#proc-ov .g-top{margin-top:24px;text-align:right}
+#proc-ov .g-ln{font-size:14px;font-weight:600;text-decoration:none}
+#proc-ov .g-ln.up::after{content:"↑";margin-left:4px}
+#proc-ov .g-ln:hover{text-decoration:underline}
+@media (max-width:760px){
+#proc-ov .g-head{padding-top:8px}
+#proc-ov .g-head h2{font-size:26px;line-height:36px}
+#proc-ov .g-head>p{font-size:15px}
+#proc-ov .g-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+#proc-ov .g-tabs button{padding:14px 10px}
+#proc-ov .g-tabs strong{font-size:16px;line-height:24px}
+#proc-ov .g-tabs span{font-size:13px;line-height:19px;word-break:keep-all}
+#proc-ov #g-panel>h3.sec{margin-top:52px;font-size:22px;line-height:32px}
+#proc-ov .g-stage{margin-top:20px}
+#proc-ov .g-flow{grid-template-columns:minmax(0,1fr);gap:34px}
+#proc-ov .g-flow>li+li::before{left:calc(50% - 11px);top:-29px;transform:rotate(90deg)}
+#proc-ov .faq p{padding:16px 16px 16px 40px}
+#proc-ov .faq p::before{left:16px}
+#proc-ov .g-stage,#proc-ov .g-tiles{grid-template-columns:minmax(0,1fr)}
+#proc-ov .g-les{padding:22px 18px 24px}
+#proc-ov .g-cv{padding:20px 16px}
+#proc-ov .g-pan{order:0;padding:8px 0 12px}
+#proc-ov .g-tb th,#proc-ov .g-tb td{padding:11px 10px}
+#proc-ov .g-tb :is(th,td):first-child{width:84px}
+#proc-ov .g-tb :is(th,td):last-child{width:60px}
+}
+</style>
+<script id="guide-tabs">
+/* 역할 탭 · 타일 · 요청 종류 전환. 주소(hash)는 건드리지 않음 */
+(()=>{const ov=document.getElementById('proc-ov'),$=q=>[...ov.querySelectorAll(q)],tabs=$('.g-tabs button'),tiles=$('.g-tile');
+const pan=b=>document.getElementById(b.getAttribute('aria-controls'));
+const open=t=>tiles.forEach(b=>{const on=b===t;b.setAttribute('aria-expanded',on);pan(b).hidden=!on;});
+const role=r=>{tabs.forEach(b=>{const on=b.dataset.role===r;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on) document.getElementById('g-panel').setAttribute('aria-labelledby',b.id);});$('[data-for]').forEach(e=>{e.hidden=e.dataset.for!==r;});};
+const mode=m=>{$('.g-sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('[data-mode]').forEach(e=>{e.hidden=e.dataset.mode!==m;});};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true') return;open(null);role(b.dataset.role);});
+b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;e.preventDefault();const n=tabs[1-i];n.click();n.focus();});});
+tiles.forEach(b=>b.addEventListener('click',()=>open(b.getAttribute('aria-expanded')==='true'?null:b)));
+$('.g-sw button').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.m)));
+/* 본문 링크: 이동하기 전에 대상이 있는 탭과 타일을 먼저 엶 */
+ov.addEventListener('click',e=>{const l=e.target.closest('.g-go[data-go]');if(!l) return;const t=document.getElementById(l.dataset.go);if(!t) return;
+const r=t.closest('[data-for]');if(r) role(r.dataset.for);if(t.id==='g-ask') mode('a');const b=tiles.find(x=>pan(x)===t);if(b) open(b);},true);
+})();
+</script>
+<script id="guide-demo">
+/* 가이드 예시 카드: 저장 코드와 분리된 연습용. 실제 카드 스타일만 사용 */
+document.querySelector('#proc-ov .g-ln.up').addEventListener('click',()=>document.getElementById('proc-ov').scrollTo({top:0,behavior:'smooth'}));
+(()=>{const root=document.getElementById('g-eg'); if(!root) return;
+const row=(k,c,n)=>`<div class="sr"><span class="k">${k}</span><span class="v2"><span class="c">${c}</span><span class="ar">→</span><span class="n">${n}</span></span></div>`;
+const btn=(c,d)=>`<button class="${c}" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip"></span></button>`;
+root.innerHTML=`<div class="f has-act"><span class="no">4</span><div><p class="t">자금 현황 카드</p><div class="spec">${row('행 높이',72,60)}${row('상하 패딩',14,8)}${row('카드 높이',284,260)}</div><div class="qa-st" aria-live="polite"></div></div><div class="qa-act">${btn('a-hold','M8 7v6M12 7v6')}${btn('a-done','M6.4 10.2l2.5 2.5 4.8-5.2')}</div></div>`;
+const f=root.firstElementChild,st=f.querySelector('.qa-st'),H=f.querySelector('.a-hold'),D=f.querySelector('.a-done');
+let s='todo',why='',edit=false;
+const d=new Date(),day=(d.getMonth()+1)+'/'+d.getDate();
+const lab=(b,t)=>{b.setAttribute('aria-label',t);b.querySelector('.tip').textContent=t;};
+const chip=(t,w)=>{const c=document.createElement('span'),x=document.createElement('span');c.className='qa-chip';c.textContent=t;x.className='w';x.textContent=w;c.append(x);return c;};
+function draw(){f.classList.toggle('hold',s==='hold');f.classList.toggle('done',s==='done');
+H.classList.toggle('on',s==='hold');D.classList.toggle('on',s==='done');
+lab(H,s==='hold'?'보류 해제':'보류로 표시');lab(D,s==='done'?'반영 완료 취소':'반영 완료로 표시');
+st.replaceChildren();
+if(s==='done') st.append(chip('반영 완료','내 이름 · '+day));
+else if(s==='hold'&&edit){const w=document.createElement('label');w.className='qa-rin';w.innerHTML='<span class="l">보류</span><input type="text" maxlength="200" placeholder="보류 사유 입력" aria-label="보류 사유">';
+const i=w.querySelector('input');i.value=why;st.append(w);let end=false;
+const fin=ok=>{if(end) return;end=true;if(ok) why=i.value.trim();edit=false;draw();};
+i.addEventListener('keydown',e=>{if(e.isComposing) return;if(e.key==='Enter'){e.preventDefault();fin(true);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false);}});
+i.addEventListener('blur',()=>{if(s==='hold') fin(true);});i.focus({preventScroll:true});}
+else if(s==='hold'){const c=chip('보류',['내 이름',day,why].filter(Boolean).join(' · '));c.classList.add('ed');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',why?'보류 사유 수정: '+why:'보류 사유 입력');
+const go=()=>{edit=true;draw();};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});st.append(c);}}
+[H,D].forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+H.addEventListener('click',()=>{edit=s!=='hold';s=s==='hold'?'todo':'hold';why='';draw();});
+D.addEventListener('click',()=>{edit=false;s=s==='done'?'todo':'done';why='';draw();});
+draw();})();
+</script>
 </body></html>
